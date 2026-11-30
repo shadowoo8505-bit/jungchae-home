@@ -1,0 +1,1 @@
+import"./quick_login-D2sZdzXs.js";import{n as e,t}from"./logo_mark-CeyeJsaP.js";var n=22;for(let r of document.querySelectorAll(`a.brand`))r.setAttribute(`aria-label`,`정채 디자인, 처음으로`),r.innerHTML=`<img src="`+t+`" alt="" width="`+Math.round(n*e)+`" height="22"><span class="bsub" aria-hidden="true">Design</span>`;
