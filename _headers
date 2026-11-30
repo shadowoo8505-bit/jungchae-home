@@ -1,0 +1,15 @@
+# 호스팅(Cloudflare Pages·Netlify)에 올리면 이 머리가 붙는다. 다른 호스팅이면 같은 값을 그 설정에 넣는다. (2026-11-30)
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=(), camera=(self)
+  Cross-Origin-Opener-Policy: same-origin
+/admin/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+/my/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
