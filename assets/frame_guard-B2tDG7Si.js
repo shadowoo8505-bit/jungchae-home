@@ -1,0 +1,1 @@
+if(window.top!==window.self){document.documentElement.style.display=`none`;try{window.top.location.replace(window.location.href)}catch{}throw Error(`정채 화면은 다른 사이트 안에서 열 수 없습니다.`)}

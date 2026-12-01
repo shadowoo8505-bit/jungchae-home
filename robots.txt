@@ -1,3 +1,35 @@
+# Jungchae homepage robots.txt (2026-12-01)
+# Search engines: public pages only. Login, staff, customer portal and survey are not indexed.
+# AI training crawlers are blocked. Automated collection is also prohibited by the terms (art. 6).
+# Must be served at the domain root (https://<domain>/robots.txt) to take effect.
+
 User-agent: *
+Allow: /
 Disallow: /admin/
 Disallow: /my/
+Disallow: /join/
+Disallow: /survey/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
