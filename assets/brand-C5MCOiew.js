@@ -1,0 +1,1 @@
+import{c as e,o as t,s as n}from"./quick_login-DoUSsbTD.js";var r=22;for(let i of document.querySelectorAll(`a.brand`)){i.setAttribute(`aria-label`,`정채 디자인, 처음으로`);let a=` alt="" width="`+Math.round(r*e)+`" height="22">`;i.innerHTML=`<img class="bink" src="`+t+`"`+a+`<img class="bpaper" src="`+n+`"`+a+`<span class="bsub" aria-hidden="true">Design</span>`}
