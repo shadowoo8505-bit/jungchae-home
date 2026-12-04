@@ -126,6 +126,15 @@ window.SURVEY_STAGES = [
       "value": "사내 커뮤니티"
      },
      {
+      "value": "네이버 블로그·검색"
+     },
+     {
+      "value": "동탄 지역 카페"
+     },
+     {
+      "value": "공인중개사 소개"
+     },
+     {
       "value": "기타"
      }
     ]
