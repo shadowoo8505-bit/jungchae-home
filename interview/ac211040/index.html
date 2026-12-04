@@ -23,12 +23,13 @@
  <h1>손님이 되어 집 한 곳을 봅니다</h1>
  <p>우리 고객은 집을 사면서 처음 인테리어를 생각합니다. 그 순간에 무엇이 막막하고, 부동산이 무슨 말을 하고, 누가 업체를 권하는지 직접 겪어 보는 날입니다.</p>
  <ul class="flow" aria-label="이 기록이 채우는 고객의 이야기">
-  <li class="on">집 찾기</li><li class="on">이 집 상태</li><li class="on">사면 얼마 들까</li><li class="on">잔금과 입주</li><li class="on">업체를 어떻게 만나나</li><li class="on">공사 규정</li><li>살면서</li>
+  <li class="on">집 찾기</li><li class="on">이 집 상태</li><li class="on">고치면 얼마 (견적·실행비)</li><li class="on">단지 시장 크기</li><li class="on">잔금과 입주</li><li class="on">업체를 어떻게 만나나</li><li class="on">공사 규정</li><li>살면서</li>
  </ul>
  <div class="rules"><b>가기 전에</b><ul>
   <li>손님으로 갑니다. 인테리어 회사를 한다는 말은 먼저 꺼내지 않습니다. 부동산이 인테리어 이야기를 언제, 어떻게 꺼내는지가 오늘 가장 중요한 기록입니다.</li>
   <li>녹음하지 않습니다. 집을 볼 때 사진은 집주인이나 중개사에게 물어보고 찍습니다. 나와서 바로 적으세요.</li>
   <li>파란 칸은 손님이 실제로 할 만한 말입니다. 그대로 읽듯이 하지 말고, 대화 흐름에 섞어 묻습니다.</li>
+  <li>눈은 업자의 눈으로 봅니다. 샷시·결로·보일러·누수·벽 구조를 보고, 나와서 이 집을 고치면 견적이 얼마고 우리 실행비가 얼마인지 가늠표를 채웁니다. 단지에서는 균열과 한 동의 새 샷시 집 수를 셉니다.</li>
   <li>집을 두 곳 이상 보면, 한 곳마다 보내고 "다음 부동산 새로 적기"를 누릅니다.</li>
  </ul></div>
 </div>
@@ -55,12 +56,73 @@
 </section>
 
 <section class="part">
- <div class="stage">이 집 상태</div>
- <h2>집 안에서 볼 것</h2>
- <p class="intro">손님인 척 둘러보며 확인합니다. 수리를 안 한 집이면 가장 좋은 공부입니다.</p>
- <div class="q" data-t="m1" data-radio="수리 상태" data-opts="입주 때 그대로|부분 수리 (도배·바닥 정도)|욕실·주방까지 수리|전체 수리"><span class="l">이 집의 수리 상태</span></div>
- <div class="q" data-t="m1" data-check="눈에 띈 것" data-opts="샷시 바꾼 집|샷시 그대로|창가·벽 모서리 결로 자국|곰팡이|분배기 녹·누수 흔적|욕실 줄눈·실리콘 낡음|욕실 환풍기 약함|주방 상판·문짝 낡음|확장한 방 바닥이 차가움|문틀·몰딩 낡음|냄새 (담배·반려동물·하수)"><span class="l">눈에 띈 것</span></div>
- <div class="q" data-t="m1"><span class="l">고쳐야겠다 싶은 곳과 얼마 들 것 같은지 (대표의 눈으로)</span><textarea name="대표가 본 고칠 곳" maxlength="1000" placeholder="공간마다 한 줄. 예: 욕실 2곳 전체, 샷시 전체 교체, 안방 결로 단열 보강"></textarea></div>
+ <div class="stage">이 집 상태 · 업자의 눈</div>
+ <h2>집 진단: 와꾸 보기</h2>
+ <p class="intro">손님 얼굴로 둘러보지만 눈은 시공하는 사람의 눈으로 봅니다. 여기서 본 것으로 아래 견적 가늠표를 채웁니다. 열고 만지고 두드리는 것은 "한번 봐도 될까요?" 하고 양해를 구한 뒤에 합니다.</p>
+ <div class="card"><b>챙길 것</b>줄자, 휴대폰 손전등. 있으면 습도계, 열화상 카메라(휴대폰용), 수평계 앱.</div>
+
+ <h3 class="sub">샷시</h3>
+ <div class="q" data-t="m1" data-radio="샷시 상태" data-opts="이미 교체됨 (새것)|원래 것, 쓸 만함|원래 것, 낡음|일부만 교체됨"><span class="l">샷시 상태</span></div>
+ <div class="q" data-t="m1" data-check="샷시에서 본 것" data-opts="닫아도 틈새 바람|잠금 헐거움·잘 안 닫힘|레일·바퀴 뻑뻑함|고무(모헤어) 삭음|창틀 아래 결로 물자국|유리 사이 김 서림|홑유리|복층유리|로이유리 표기 있음"><span class="l">샷시에서 본 것</span><span class="h">유리 모서리 스티커나 창틀 안쪽에 상표·제조 연도가 있는지 봅니다.</span></div>
+ <div class="q"><label class="l" for="q_sash">샷시 메모 (상표, 창 개수, 거실 이중창인지)</label><input type="text" id="q_sash" name="샷시 메모" maxlength="200" placeholder="예: KCC 원래 것 2015, 거실 이중창, 창 9개"></div>
+
+ <h3 class="sub">결로·곰팡이·누수</h3>
+ <div class="q" data-t="m1" data-check="결로·곰팡이 자리" data-opts="안방 창가|작은방 외벽 모서리|확장한 발코니 쪽 벽·천장|붙박이장 뒤|욕실 천장|현관·신발장|주방 창 주변|천장 누수 얼룩"><span class="l">결로·곰팡이 자리</span><span class="h">새 도배나 가구로 가려졌으면 모서리 걸레받이 위, 장 안쪽 벽을 봅니다. 새 도배 냄새가 나면 덮은 것일 수 있습니다.</span></div>
+ <div class="q" data-radio="결로 정도" data-opts="없음|자국만 (닦으면 됨)|도배 들뜸·검은 곰팡이|단열 보강이 필요해 보임"><span class="l">결로 정도</span></div>
+ <div class="q"><span class="l">습도·온도 (재 봤으면)</span><div class="two"><label>실내 습도 %<input type="number" name="실내 습도" min="0" max="100" inputmode="numeric"></label><label>외벽 모서리와 방 가운데 온도 차 ℃<input type="number" name="외벽 온도 차" step="0.1" inputmode="decimal"></label></div></div>
+
+ <h3 class="sub">벽 구조: 내력벽과 가벽</h3>
+ <div class="card"><b>현장에서 가리는 법</b>
+  <ul><li>두드려 보기: 통통 울리면 석고보드 가벽(경량벽), 손이 아프게 둔탁하면 콘크리트입니다. 벽돌 쌓은 조적벽은 단단하지만 콘크리트보다 덜 둔탁합니다.</li>
+  <li>문틀 두께 재기: 방문을 열고 문틀 옆 벽 두께를 줄자로 잽니다. 대략 180mm 넘으면 콘크리트일 가능성이 크고, 100~130mm 안팎이면 가벽·조적일 가능성이 큽니다 (마감 두께는 빼고 봅니다).</li>
+  <li>콘센트·스위치 뒤가 비어 있는 느낌이거나 벽 위 천장 몰딩 쪽에 석고 이음 자국이 보이면 가벽 쪽입니다.</li>
+  <li>동탄 아파트는 대부분 벽식 구조라 세대 안 벽도 내력벽인 경우가 많습니다. 여기서 본 것은 가늠일 뿐이고, 철거·이동은 관리사무소의 구조도면으로 꼭 확인합니다. 내력벽은 허물 수 없습니다.</li></ul></div>
+ <div class="q" data-t="m1"><span class="l">벽마다 본 것</span><span class="h">허물거나 옮기고 싶은 벽만 적습니다.</span>
+  <div class="walls">
+   <div class="wall"><input type="text" name="벽1 위치" maxlength="40" placeholder="예: 거실-작은방"><input type="number" name="벽1 두께 mm" placeholder="두께 mm" inputmode="numeric"><select name="벽1 판단"><option value="">판단</option><option>콘크리트 내력벽 같음</option><option>석고 가벽 같음</option><option>조적벽 같음</option><option>모름</option></select></div>
+   <div class="wall"><input type="text" name="벽2 위치" maxlength="40" placeholder="예: 주방-거실"><input type="number" name="벽2 두께 mm" placeholder="두께 mm" inputmode="numeric"><select name="벽2 판단"><option value="">판단</option><option>콘크리트 내력벽 같음</option><option>석고 가벽 같음</option><option>조적벽 같음</option><option>모름</option></select></div>
+   <div class="wall"><input type="text" name="벽3 위치" maxlength="40" placeholder="예: 안방-드레스룸"><input type="number" name="벽3 두께 mm" placeholder="두께 mm" inputmode="numeric"><select name="벽3 판단"><option value="">판단</option><option>콘크리트 내력벽 같음</option><option>석고 가벽 같음</option><option>조적벽 같음</option><option>모름</option></select></div>
+  </div></div>
+ <div class="q" data-radio="발코니 확장" data-opts="거실·방 모두 확장|일부만 확장|확장 안 함"><span class="l">발코니 확장</span></div>
+ <div class="q" data-check="확장한 곳에서 본 것" data-opts="확장한 쪽 바닥이 차가움|창 아래 결로|천장 단열 얼룩|확장부 턱·바닥 높이 차이"><span class="l">확장한 곳에서 본 것</span></div>
+
+ <h3 class="sub">보일러</h3>
+ <div class="q" data-t="m1" data-radio="보일러 위치" data-opts="다용도실|주방 뒤 발코니|세탁실|현관 옆 창고|확장한 발코니 안 (방 쪽)" data-other="1"><span class="l">보일러 위치</span><span class="h">확장한 발코니 안쪽이나 방과 붙은 곳이면 소음·동파·연통을 같이 봅니다. 위치를 옮기고 싶은 집이면 공사가 커집니다.</span></div>
+ <div class="q" data-t="m1"><span class="l">보일러 제조 연월과 상표</span><span class="h">보일러 옆면이나 아래 이름표에 있습니다. 10년이 넘었으면 교체를 견적에 넣습니다.</span><input type="text" name="보일러 연월·상표" maxlength="60" placeholder="예: 경동 2014.03"></div>
+ <div class="q" data-t="m1" data-check="보일러에서 본 것" data-opts="본체 녹|아래 배관 물방울·물자국|바닥에 물받이·걸레|배관 보온재 삭음|연통 이음새 벌어짐|콘덴싱 (응축수 배관 있음)|최근 교체한 것 같음|작동 소리 큼"><span class="l">보일러에서 본 것</span></div>
+
+ <h3 class="sub">누수</h3>
+ <div class="q" data-t="m1" data-check="누수 흔적" data-opts="천장 얼룩 (욕실 앞·주방 위)|분배기 주변 물자국|싱크대 하부장 바닥 부풂|욕실 문틀 아래 부풂|걸레받이 들뜸|발코니 벽 물자국·백화|창틀 아래 물 흘러내린 자국"><span class="l">슬쩍 본 누수 흔적</span><span class="h">하부장 문을 열고, 욕실 문틀 아래와 걸레받이를 손끝으로 눌러 봅니다. 마루가 까맣게 변했거나 부풀었으면 아래에 물이 있었던 자리입니다.</span></div>
+ <div class="q" data-t="m1"><span class="l">누수와 수리 이력 묻기</span><span class="say">혹시 살면서 물 샌 적 있었어요? 아래층이나 위층하고요. 보일러는 언제 바꾸셨어요?</span><textarea name="누수·보일러 이력 들은 것" maxlength="600" placeholder="누가 뭐라고 했는지 (집주인, 세입자, 중개사), 고친 적이 있는지, 보험 처리했는지"></textarea></div>
+
+ <h3 class="sub">설비·전기·마감</h3>
+ <div class="q" data-t="m1" data-check="설비에서 본 것" data-opts="분배기 녹|분배기 밸브 교체 흔적|욕실 줄눈·실리콘 검게 변함|욕실 타일 들뜸·금|배수 느림·하수 냄새|주방 배관 녹|욕실 환풍기 약함"><span class="l">설비에서 본 것</span><span class="h">분배기는 싱크대 아래나 다용도실 쪽에 있습니다.</span></div>
+ <div class="q" data-check="전기에서 본 것" data-opts="차단기 오래됨·누전차단기 없음|콘센트 모자람|콘센트 그을림|조명 원래 것 (형광등)|인터넷 단자 거실에만"><span class="l">전기</span></div>
+ <div class="q" data-check="마감에서 본 것" data-opts="바닥 강마루|바닥 장판|바닥 타일|바닥 들뜸·소리남|우물천장|몰딩 두꺼운 원래 것|문·문틀 원래 것|붙박이장 쓸 만함|주방 상판 원래 것"><span class="l">바닥·천장·문·가구</span></div>
+ <div class="q"><label class="l" for="q_ceil">천장 높이 (거실, mm)</label><input type="number" id="q_ceil" name="천장 높이 mm" inputmode="numeric" placeholder="예: 2300"></div>
+
+ <h3 class="sub">단지 둘러보기 (들어가고 나오는 길에)</h3>
+ <div class="q" data-t="m1" data-check="단지에서 본 균열·흔적" data-opts="외벽 가로·세로 금|외벽 도색 들뜸|복도·계단 벽 금|지하주차장 천장·벽 금|지하주차장 백화 (흰 줄)·물 떨어짐|옥상·최상층 누수 이야기|현관 앞 바닥 금|보수 공사 흔적 (금 메운 자국)"><span class="l">단지에서 본 균열·흔적</span><span class="h">지하주차장 천장과 기둥 이음, 엘리베이터 앞 복도 벽이 잘 보입니다. 머리카락 굵기 금은 흔하고, 물이 배어 나오거나 하얀 자국이 흘러내린 금을 따로 적습니다.</span></div>
+ <div class="q" data-t="m1"><span class="l">한 동 세어 보기: 샷시 새것인 집</span><span class="h">본 집이 있는 동을 밖에서 올려다보고 셉니다. 프레임 색이 하얗게 새것이거나 유리·창 모양이 다른 집을 새 샷시로 보고, 그 집은 올수리한 집으로 칩니다.</span>
+  <div class="two"><label>센 세대 수<input type="number" id="c_all" name="한 동 센 세대" min="0" max="400" inputmode="numeric"></label><label>샷시 새것 세대<input type="number" id="c_new" name="한 동 샷시 새것 세대" min="0" max="400" inputmode="numeric"></label></div>
+  <input type="text" id="c_rate" name="한 동 올수리 추정" readonly class="other" placeholder="올수리 비율과 남은 집 (자동)">
+  <span class="h" style="margin-top:6px">샷시가 원래 것인 집은 앞으로 올수리할 수 있는 집, 곧 우리 시장입니다. 단지 세대 수에 이 비율을 곱하면 단지 하나의 남은 시장이 나옵니다.</span>
+  <input type="number" id="c_total" name="단지 전체 세대 (알면)" min="0" max="5000" inputmode="numeric" class="other" placeholder="단지 전체 세대 수 (알면)">
+  <input type="text" id="c_market" name="단지 남은 시장 추정" readonly class="other" placeholder="단지에서 아직 올수리 안 된 집 (자동)"></div>
+ <div class="q" data-t="f8"><span class="l">단지 보수 이야기</span><span class="say">이 단지 외벽 도색이나 방수 공사 한 적 있어요? 장기수선 충당금으로 할 공사 잡혀 있나요?</span><textarea name="단지 보수 이야기" maxlength="500"></textarea></div>
+</section>
+
+<section class="part">
+ <div class="stage">사면 얼마 들까 · 업자의 계산</div>
+ <h2>견적 가늠: 이 집은 얼마, 우리 실행비는 얼마</h2>
+ <p class="intro">본 것으로 공정마다 정도를 고르고, 고객에게 낼 견적가와 우리가 실제로 쓸 실행비(자재+외주)를 만 원 단위로 적습니다. 합계와 남는 돈은 자동으로 계산됩니다. 이 숫자는 관리자만 봅니다.</p>
+ <div class="q" data-radio="이 집 공사 등급" data-opts="부분 수리 (도배·바닥 위주)|기본 전체 (욕실·주방 포함)|전체 + 샷시·확장 보강|1억급 (구조 변경·고급 마감)"><span class="l">이 집은 어느 공사가 맞나</span></div>
+ <div class="est" id="est"></div>
+ <div class="sum" id="sum" aria-live="polite"></div>
+ <input type="hidden" name="견적 합계(만원)" id="s_quote"><input type="hidden" name="실행비 합계(만원)" id="s_cost"><input type="hidden" name="남는 돈(만원)" id="s_gap">
+ <div class="q"><span class="l">공사 기간 가늠</span><div class="two"><label>일수<input type="number" name="공사 기간 가늠(일)" min="1" max="120" inputmode="numeric"></label><label>평당 견적 (자동)<input type="text" id="s_py" name="평당 견적(만원)" readonly></label></div></div>
+ <div class="q"><label class="l" for="q_risk">견적이 흔들릴 곳 (뜯어 봐야 아는 것)</label><textarea id="q_risk" name="견적이 흔들릴 곳" maxlength="800" placeholder="예: 욕실 방수 재시공 여부, 확장부 단열 상태, 분배기 아래 배관"></textarea></div>
+ <div class="q"><label class="l" for="q_point">고객에게 먼저 말할 것 (이 집의 진단 한 줄)</label><textarea id="q_point" name="이 집 진단 한 줄" maxlength="400" placeholder="예: 샷시는 바꿀 때가 됐고, 작은방 외벽 결로는 단열 보강 없이 도배만 하면 다시 납니다."></textarea></div>
 </section>
 
 <section class="part">
@@ -98,6 +160,33 @@
 </div>
 </form>
 </main>
+<script>
+/* 견적 가늠표와 한 동 세기 (이 페이지만). 우리 단가는 넣지 않는다: 숫자는 대표가 적고, 보내면 관리자만 읽는 표에 들어간다.
+   kit.js 보다 먼저 돌아 칸을 만들어 둔다 (kit.js 가 저장된 값을 채우고 진행률을 센다). */
+{
+  const W = ['철거', '샷시', '확장·단열 보강', '설비·방수', '보일러·분배기', '전기·조명', '목공 (천장·벽·문)', '욕실', '주방', '타일', '도배·도장', '바닥', '붙박이 가구', '필름', '기타'];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const box = document.getElementById('est');
+  box.innerHTML = '<div class="eh"><span>공정</span><span>정도</span><span>견적가</span><span>실행비</span></div>' + W.map((w) => '<div class="er"><span class="en">' + esc(w) + '</span>'
+    + '<select name="견적 · ' + esc(w) + ' 정도" aria-label="' + esc(w) + ' 정도"><option value="">안 함</option><option>부분</option><option>전체</option></select>'
+    + '<input type="number" name="견적 · ' + esc(w) + ' 견적가" aria-label="' + esc(w) + ' 견적가 (만 원)" inputmode="numeric" min="0" placeholder="만 원">'
+    + '<input type="number" name="견적 · ' + esc(w) + ' 실행비" aria-label="' + esc(w) + ' 실행비 (만 원)" inputmode="numeric" min="0" placeholder="만 원"></div>').join('');
+  const f = document.getElementById('f'), num = (el) => Number(el && el.value) || 0, won = (v) => v.toLocaleString('ko-KR') + '만';
+  function calc() {
+    let q = 0, c = 0;
+    for (const w of W) { q += num(f.elements['견적 · ' + w + ' 견적가']); c += num(f.elements['견적 · ' + w + ' 실행비']); }
+    const gap = q - c, py = parseFloat(String(f.elements['평형'].value).replace(/[^0-9.]/g, '')) || 0;
+    document.getElementById('s_quote').value = q || ''; document.getElementById('s_cost').value = c || ''; document.getElementById('s_gap').value = q ? gap : '';
+    document.getElementById('s_py').value = q && py ? Math.round(q / py) + '만 원 (' + py + '평)' : '';
+    document.getElementById('sum').innerHTML = q || c ? '<div><span>견적 합계</span><b>' + won(q) + ' 원</b></div><div><span>실행비 합계</span><b>' + won(c) + ' 원</b></div><div><span>남는 돈</span><b class="' + (gap < 0 ? 'neg' : '') + '">' + won(gap) + ' 원' + (q ? ' · ' + Math.round(100 * gap / q) + '%' : '') + '</b></div>' : '';
+    const all = num(document.getElementById('c_all')), nw = num(document.getElementById('c_new')), tot = num(document.getElementById('c_total'));
+    document.getElementById('c_rate').value = all ? '올수리 ' + Math.round(100 * nw / all) + '% · 아직 안 된 집 ' + (all - nw) + '세대 (' + (100 - Math.round(100 * nw / all)) + '%)' : '';
+    document.getElementById('c_market').value = all && tot ? '단지에서 아직 올수리 안 된 집 약 ' + Math.round(tot * (all - nw) / all).toLocaleString('ko-KR') + '세대' : '';
+  }
+  f.addEventListener('input', calc, true); f.addEventListener('change', calc, true);
+  window.addEventListener('load', calc);
+}
+</script>
 <script src="../kit.js"></script>
 </body>
 </html>

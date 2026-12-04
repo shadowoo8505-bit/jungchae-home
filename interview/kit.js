@@ -56,6 +56,7 @@ fresh.onclick = () => {
   if (!confirm('지금 적은 것을 지우고 새로 적을까요? 보내지 않은 내용은 사라집니다.')) return;
   form.reset(); try { localStorage.removeItem(STORE); } catch (e) { /* 저장 못 함 */ }
   if (day) day.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  form.dispatchEvent(new Event('change'));
   m.className = 'msg'; go.textContent = '기록 보내기'; progress(); window.scrollTo(0, 0);
 };
 
