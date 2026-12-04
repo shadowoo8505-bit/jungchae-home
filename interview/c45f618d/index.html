@@ -12,8 +12,8 @@
   주소를 아는 사람만 연다 (검색에 안 나오게 noindex, robots.txt 에서도 막음). 페이지 안에는 대상자의 개인 정보를 적지 않는다.
   답은 presurveys 표에 넣는다 (로그인 없이 넣기만 되고 읽기는 관리자만, SQL 002·013). payload.kind = 'interview', 답의 열쇠는 질문 문장 그대로라
   관리자 화면 설문 응답의 "그 밖의 답"에 읽기 좋게 나온다. 이름 칸은 "[인터뷰] 호칭", 연락처 칸은 "메일 인터뷰".
-  취향 찾기 체험은 상담도구(rust/sangdam-app/ui/taste.js)의 흐름을 줄인 것이다. 사진은 효인 대표의 시공 사진(결과물 이미지) 16장 = 분위기 8가지 x 2장 (img/, 720x540 webp).
-  상담도구의 취향 사진 세트는 다른 업체 사진이라 공개 페이지에 쓰지 않는다.
+  취향 찾기 체험은 상담도구(rust/sangdam-app/ui/taste.js)의 흐름을 줄인 것이다. 사진은 상담도구 취향 세트(data/taste.json)의 검수된 거실 사진 16장
+  (도구의 스타일 판정 8가지 x 2장, img/ 720x540 webp). 저작권은 각 업체에 있어 사진마다 "참고 사진 · 업체" 로 출처를 밝힌다 (12-04 고문 결정).
 -->
 <style>
 :root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
@@ -62,7 +62,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 .room.on{border-color:var(--mark)}
 .room img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--faint)}
 .rooms.three .room:last-child{grid-column:1/-1}
-.room span{display:block;font-size:14px;padding:6px 4px 2px}
+.room span{display:block;font-size:14px;padding:6px 4px 0}
+.room .src{display:block;font-size:12px;color:var(--sub);padding:0 4px 2px}
 .demo .res{background:var(--tint);border-radius:10px;padding:14px 16px;margin-top:4px}
 .demo .res b{font-size:18px}
 .demo .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -148,7 +149,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 
 <section class="part" data-part>
  <h2>5. 취향 찾기, 한번 해 보세요</h2>
- <p class="intro">상담 때는 공간마다 수십 장의 사진으로 합니다. 여기서는 정채 대표가 직접 시공한 집의 사진 16장(분위기 8가지)으로 줄였습니다. 세 번만 골라 보세요.</p>
+ <p class="intro">상담 때는 공간마다 수십 장의 사진으로 합니다. 여기서는 저희 상담 도구에 들어 있는 거실 사진 가운데 분위기 8가지를 2장씩, 16장으로 줄였습니다. 세 번만 골라 보세요. 사진은 여러 인테리어 업체가 시공한 참고 사진입니다.</p>
  <div class="demo" id="demo" aria-live="polite"></div>
  <div class="q" data-scale="취향 찾기가 도움이 될까" data-ends="별로|아주 도움"><span class="l">이런 방식이 내 취향을 정리하는 데 도움이 될 것 같으세요?</span></div>
  <div class="q" data-radio="취향 찾기가 업체 고르기에 주는 영향" data-opts="이런 상담을 하는 업체를 고르겠다|조금 끌리지만 결정은 다른 것으로|별 영향 없다"><span class="l">업체를 고를 때 이런 상담이 있다면</span></div>
@@ -217,22 +218,17 @@ function load() {
 }
 form.addEventListener('input', save); form.addEventListener('change', save);
 
-/* 취향 찾기 체험 (사진 16장 = 분위기 8가지 × 2장, 정채 대표가 시공한 집).
+/* 취향 찾기 체험: 상담도구 취향 사진 세트(data/taste.json)에서 사람이 검수한 거실 사진 가운데 도구의 스타일 판정으로 8가지 × 2장 = 16장.
+   설명 말은 도구의 스타일 말(STYLE_SAY)과 그 사진들의 라벨(톤·소재·조명)로 만든 것. 사진 저작권은 각 업체에 있다 (참고 사진으로 출처를 밝힌다).
    1회: 서로 다른 분위기 넷 → 2회: 고른 분위기의 다른 사진 + 닮은 분위기 둘 + 다른 분위기 하나 → 3회: 앞의 두 장 + 아직 안 본 닮은 사진 하나 → 정리.
-   어느 길로 골라도 같은 사진이 두 번 나오지 않는다 (한 번에 많아야 9장을 쓴다). */
-const LOOK = {
-  a: { say: '밝고 넓은 화이트 거실', why: '빛이 많이 드는 밝은 바탕과 비운 벽', tip: '흰 벽 + 밝은 그레이 바닥, 천장 라인 조명' },
-  b: { say: '원목과 패브릭의 포근한 거실', why: '둥근 원목 테이블과 부드러운 패브릭 의자', tip: '원목 가구 + 크림 패브릭, 스탠드 조명' },
-  c: { say: '월넛과 스톤의 주방', why: '짙은 월넛 장과 무늬가 큰 스톤 벽', tip: '월넛 무늬목 + 대형 스톤 타일, 숨긴 간접등' },
-  d: { say: '어두운 대리석 욕실', why: '물결무늬 대리석과 낮은 조도', tip: '포세린 대리석 + 무광 블랙 수전' },
-  e: { say: '차콜 타일의 단정한 욕실', why: '짙은 회색 타일과 흰 도기의 대비', tip: '차콜 대형 타일 + 사각 도기, 선반 간접등' },
-  f: { say: '호텔 같은 침실', why: '머리맡 패널과 은은한 띠 조명', tip: '헤드 패널 + 커튼 박스 간접등, 리넨 침구' },
-  g: { say: '갤러리 같은 현관·복도', why: '빛으로 그린 듯한 벽과 비워 둔 공간', tip: '라인 조명 + 매립 수납, 오브제 한 점' },
-  h: { say: '원목 수납이 보이는 드레스룸', why: '문 없이 드러낸 원목 선반', tip: '오픈 원목 선반 + 러그, 매입 다운라이트' },
-};
-const NEAR = { a: ['f', 'g', 'b'], b: ['c', 'f', 'h'], c: ['b', 'h', 'd'], d: ['e', 'c', 'g'], e: ['d', 'g', 'c'], f: ['a', 'b', 'g'], g: ['a', 'd', 'e'], h: ['c', 'b', 'f'] };
+   어느 길로 골라도 같은 사진이 두 번 나오지 않는다 (4×4×3 = 48 길을 모두 시험함). */
+const LOOK = {"a": {"say": "군더더기 없이 깔끔한 화이트", "why": "클린 화이트 바탕, 곡선, 아트월, 대형 타일"}, "b": {"say": "선이 단정한 모던 미니멀", "why": "그레이지 뉴트럴 바탕, 곡선, 유리 소재, 부드러운 패브릭"}, "c": {"say": "나무결이 따뜻한 내추럴", "why": "크림 아이보리 바탕, 밝은 우드, 부드러운 패브릭, 식물"}, "d": {"say": "덜어 내고 낮게 앉힌 재팬디", "why": "크림 아이보리 바탕, 부드러운 패브릭, 밝은 우드, 식물"}, "e": {"say": "호텔처럼 고급스러운 마감", "why": "모카·카라멜의 웜톤 바탕, 숨긴 간접조명, 곡선, 부드러운 패브릭"}, "f": {"say": "어둡고 시크한 분위기", "why": "딥 차콜 바탕, 손에 잡히는 소재감, 대리석·스톤, 아트월"}, "g": {"say": "월넛 가구의 미드센추리", "why": "모카·카라멜의 웜톤 바탕, 색 포인트, 펜던트 조명, 부드러운 패브릭"}, "h": {"say": "색으로 힘을 준 공간", "why": "그레이지 뉴트럴 바탕, 색 포인트, 대형 타일, 곡선"}};
+const SRC = {"a1": "일하다디자인", "a2": "무아공간", "b1": "무아공간", "b2": "로멘토디자인", "c1": "무아공간", "c2": "로멘토디자인", "d1": "일하다디자인", "d2": "무아공간", "e1": "아울디자인", "e2": "일하다디자인", "f1": "일하다디자인", "f2": "무아공간", "g1": "무아공간", "g2": "로멘토디자인", "h1": "817디자인스페이스", "h2": "로멘토디자인"};
+// 닮은 분위기 (a 화이트깔끔, b 모던미니멀, c 내추럴우드, d 재팬디, e 호텔럭셔리, f 다크시크, g 미드센추리, h 컬러포인트)
+const NEAR = { a: ['b', 'd', 'e'], b: ['a', 'f', 'e'], c: ['d', 'g', 'a'], d: ['c', 'a', 'g'], e: ['b', 'f', 'a'], f: ['e', 'b', 'g'], g: ['c', 'h', 'f'], h: ['g', 'c', 'a'] };
 const D = { r: 0, picks: [], shown: [], seen: new Set(), done: false, say: '' };
 const IMG = (id) => 'img/' + id + '.webp';
+const josa = (w) => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '을' : '를');
 function shuffle(a) { return a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]); }
 const fresh = (k) => [k + '1', k + '2'].find((id) => !D.seen.has(id));
 function drawDemo() {
@@ -240,16 +236,16 @@ function drawDemo() {
   if (D.done) {
     const last = D.picks[2][0], first = D.picks[0][0], mid = D.picks[1][0];
     const keep = new Set([first, mid, last]).size === 1;
-    el.innerHTML = '<div class="step">정리</div><div class="res"><img src="' + IMG(D.picks[2]) + '" alt="" style="width:100%;border-radius:8px;margin-bottom:10px"><b>' + esc(LOOK[last].say) + '</b>'
-      + '<p style="margin:8px 0 0">' + (keep ? '세 번 모두 같은 분위기를 고르셨습니다. 취향이 뚜렷한 편입니다.' : '처음에는 ' + esc(LOOK[first].say) + ', 두 번째는 ' + esc(LOOK[mid].say) + ((LOOK[mid].say.charCodeAt(LOOK[mid].say.length - 1) - 0xac00) % 28 ? '을' : '를') + ' 고르셨고, 마지막에 이쪽으로 좁혀졌습니다.') + '</p>'
-      + '<p style="margin:8px 0 0">끌린 까닭으로 보이는 것: ' + esc(LOOK[last].why) + '.<br>상담 때 준비할 자재: ' + esc(LOOK[last].tip) + '.</p>'
-      + '<p style="margin:8px 0 0;font-size:14px;color:var(--sub)">실제 상담에서는 공간마다 이렇게 고르고, 고른 사진의 색·나무 톤·소재·조명을 모아 공간별 정리와 자재 샘플 목록을 만듭니다.</p></div>'
+    el.innerHTML = '<div class="step">정리</div><div class="res"><img src="' + IMG(D.picks[2]) + '" alt="" style="width:100%;border-radius:8px;margin-bottom:10px"><b>거실은 ' + esc(LOOK[last].say) + '</b>'
+      + '<p style="margin:8px 0 0">' + (keep ? '세 번 모두 같은 분위기를 고르셨습니다. 취향이 뚜렷한 편입니다.' : '처음에는 ' + esc(LOOK[first].say) + ', 두 번째는 ' + esc(LOOK[mid].say) + josa(LOOK[mid].say) + ' 고르셨고, 마지막에 이쪽으로 좁혀졌습니다.') + '</p>'
+      + '<p style="margin:8px 0 0">이 거실의 포인트: ' + esc(LOOK[last].why) + '.</p>'
+      + '<p style="margin:8px 0 0;font-size:14px;color:var(--sub)">실제 상담에서는 거실·주방·침실·욕실마다 이렇게 고르고, 고른 사진의 색·나무 톤·소재·조명을 모아 공간별 정리와 자재 샘플 목록을 만듭니다.</p></div>'
       + '<div class="row"><button type="button" class="btn line" id="again">다시 해 보기</button></div>';
     $('#again').onclick = () => { Object.assign(D, { r: 0, picks: [], shown: [], seen: new Set(), done: false, say: '' }); drawDemo(); save(); };
     return;
   }
   let set;
-  if (D.r === 0) set = ['a1', 'c1', 'd1', 'f1'];
+  if (D.r === 0) set = ['a1', 'c1', 'e1', 'f1'];
   else if (D.r === 1) {
     const p = D.picks[0][0];
     const far = shuffle(Object.keys(LOOK).filter((k) => k !== p && !NEAR[p].includes(k)))[0];
@@ -260,9 +256,9 @@ function drawDemo() {
   }
   set.forEach((id) => D.seen.add(id));
   D.shown[D.r] = set;
-  const ask = ['서로 다른 분위기 넷입니다. 가장 끌리는 사진을 골라 주세요.', '방금 고르신 것과 닮은 사진들에 다른 분위기 하나를 섞었습니다. 다시 골라 보세요.', '결승입니다. 앞에서 고르신 두 장과 새로 한 장. 마지막으로 하나만.'][D.r];
+  const ask = ['서로 다른 분위기 넷입니다. 가장 끌리는 거실을 골라 주세요.', '방금 고르신 것과 닮은 사진들에 다른 분위기 하나를 섞었습니다. 다시 골라 보세요.', '결승입니다. 앞에서 고르신 두 장과 새로 한 장. 마지막으로 하나만.'][D.r];
   el.innerHTML = '<div class="step">' + (D.r + 1) + ' / 3 번째 고르기</div><div class="ask">' + ask + '</div><div class="rooms' + (set.length === 3 ? ' three' : '') + '">'
-    + set.map((id) => '<button type="button" class="room" data-k="' + id + '"><img src="' + IMG(id) + '" alt="' + esc(LOOK[id[0]].say) + '" width="360" height="270"><span>' + esc(LOOK[id[0]].say) + '</span></button>').join('') + '</div>';
+    + set.map((id) => '<button type="button" class="room" data-k="' + id + '"><img src="' + IMG(id) + '" alt="' + esc(LOOK[id[0]].say) + '" width="360" height="270"><span>' + esc(LOOK[id[0]].say) + '</span><small class="src">참고 사진 · ' + esc(SRC[id]) + '</small></button>').join('') + '</div>';
   for (const b of $$('.room', el)) b.onclick = () => {
     D.picks[D.r] = b.dataset.k; b.classList.add('on');
     setTimeout(() => { D.r++; if (D.r === 3) { D.done = true; D.say = D.picks.map((id) => LOOK[id[0]].say).join(' → '); } drawDemo(); if (D.done) save(); }, 220);
