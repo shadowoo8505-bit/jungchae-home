@@ -179,9 +179,6 @@
     document.getElementById('s_quote').value = q || ''; document.getElementById('s_cost').value = c || ''; document.getElementById('s_gap').value = q ? gap : '';
     document.getElementById('s_py').value = q && py ? Math.round(q / py) + '만 원 (' + py + '평)' : '';
     document.getElementById('sum').innerHTML = q || c ? '<div><span>견적 합계</span><b>' + won(q) + ' 원</b></div><div><span>실행비 합계</span><b>' + won(c) + ' 원</b></div><div><span>남는 돈</span><b class="' + (gap < 0 ? 'neg' : '') + '">' + won(gap) + ' 원' + (q ? ' · ' + Math.round(100 * gap / q) + '%' : '') + '</b></div>' : '';
-    const all = num(document.getElementById('c_all')), nw = num(document.getElementById('c_new')), tot = num(document.getElementById('c_total'));
-    document.getElementById('c_rate').value = all ? '올수리 ' + Math.round(100 * nw / all) + '% · 아직 안 된 집 ' + (all - nw) + '세대 (' + (100 - Math.round(100 * nw / all)) + '%)' : '';
-    document.getElementById('c_market').value = all && tot ? '단지에서 아직 올수리 안 된 집 약 ' + Math.round(tot * (all - nw) / all).toLocaleString('ko-KR') + '세대' : '';
   }
   f.addEventListener('input', calc, true); f.addEventListener('change', calc, true);
   window.addEventListener('load', calc);

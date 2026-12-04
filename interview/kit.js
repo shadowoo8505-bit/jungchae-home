@@ -46,8 +46,17 @@ function load() {
   }
 }
 form.addEventListener('input', save); form.addEventListener('change', save);
+/* 한 동 세기 (칸이 있는 페이지만): 샷시 새것인 집 = 올수리한 집, 나머지 = 앞으로 올수리할 수 있는 집 (우리 시장) */
+function countBlock() {
+  const g = (id) => document.getElementById(id); if (!g('c_all')) return;
+  const all = Number(g('c_all').value) || 0, nw = Number(g('c_new').value) || 0, tot = Number(g('c_total').value) || 0, r = all ? Math.round(100 * nw / all) : 0;
+  g('c_rate').value = all ? '올수리 ' + r + '% · 아직 안 된 집 ' + (all - nw) + '세대 (' + (100 - r) + '%)' : '';
+  g('c_market').value = all && tot ? '단지에서 아직 올수리 안 된 집 약 ' + Math.round(tot * (all - nw) / all).toLocaleString('ko-KR') + '세대' : '';
+}
+form.addEventListener('input', countBlock, true); form.addEventListener('change', countBlock, true);
 const day = $('input[type=date]', form);
 load();
+countBlock();
 if (day && !day.value) day.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 progress();
 

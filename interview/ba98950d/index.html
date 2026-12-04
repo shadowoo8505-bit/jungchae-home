@@ -23,7 +23,7 @@
  <h1>사무실 자리를 보러 부동산에 갑니다</h1>
  <p>상가 자리를 묻는 것이 첫째입니다. 그 자리에 앉아 계신 김에, 이 동네 집이 어떻게 팔리고 어떻게 고쳐지는지도 들어 옵니다. 중개사는 고객이 집을 사는 순간을 가장 가까이에서 보는 사람입니다.</p>
  <ul class="flow" aria-label="이 기록이 채우는 고객의 이야기">
-  <li class="on">사무실 자리</li><li class="on">누가 집을 사나</li><li class="on">사고 나서 고치나</li><li class="on">잔금과 입주</li><li class="on">업체를 어떻게 만나나</li><li>공사</li><li>살면서</li>
+  <li class="on">사무실 자리</li><li class="on">누가 집을 사나</li><li class="on">사고 나서 고치나</li><li class="on">잔금과 입주</li><li class="on">업체를 어떻게 만나나</li><li class="on">남은 시장</li><li>공사</li><li>살면서</li>
  </ul>
  <div class="rules"><b>가기 전에</b><ul>
   <li>사무실을 구한다는 것은 그대로 말해도 됩니다. 인테리어 회사라는 것도 괜찮습니다 (등록 요건을 물어야 하니까요).</li>
@@ -99,6 +99,21 @@
  <div class="q" data-t="m6" data-radio="소개 사례비 이야기" data-opts="스스로 말했다|물어보니 있다고 했다|없다고 했다|묻지 못했다"><span class="l">소개 사례비</span></div>
  <div class="q" data-t="m6"><span class="l">새 업체가 소개를 받으려면</span><span class="say">새로 생긴 업체가 사장님께 손님 소개받으려면 뭘 보여 드리면 돼요?</span><textarea name="새 업체가 소개받으려면" maxlength="600"></textarea></div>
  <div class="q" data-t="m8"><span class="l">손님들이 업체에 대해 하는 말</span><span class="say">공사하고 나서 손님들이 업체 때문에 속상해하는 얘기 들으신 적 있어요?</span><textarea name="업체에 대한 손님들 말" maxlength="800"></textarea></div>
+</section>
+
+<section class="part">
+ <div class="stage">단지 상태 · 시장 크기</div>
+ <h2>오가는 길에 근처 단지 하나 보기</h2>
+ <p class="intro">부동산 앞 단지나 사무실 후보와 가까운 단지 하나를 골라 들어가 봅니다. 이 동네에 앞으로 고칠 집이 얼마나 남았는지 가늠하는 칸입니다.</p>
+ <div class="q"><label class="l" for="q_cx">본 단지</label><input type="text" id="q_cx" name="본 단지" maxlength="80" placeholder="예: 반송동 ○○마을 ○○단지 (입주 2008)"></div>
+ <div class="q" data-t="m1" data-check="단지에서 본 균열·흔적" data-opts="외벽 가로·세로 금|외벽 도색 들뜸|복도·계단 벽 금|지하주차장 천장·벽 금|지하주차장 백화 (흰 줄)·물 떨어짐|옥상·최상층 누수 이야기|현관 앞 바닥 금|보수 공사 흔적 (금 메운 자국)"><span class="l">단지에서 본 균열·흔적</span><span class="h">지하주차장 천장과 기둥 이음, 엘리베이터 앞 복도 벽이 잘 보입니다. 머리카락 굵기 금은 흔하고, 물이 배어 나오거나 하얀 자국이 흘러내린 금을 따로 적습니다.</span></div>
+ <div class="q" data-t="m1"><span class="l">한 동 세어 보기: 샷시 새것인 집</span><span class="h">한 동을 밖에서 올려다보고 셉니다. 프레임 색이 하얗게 새것이거나 유리·창 모양이 다른 집을 새 샷시로 보고, 그 집은 올수리한 집으로 칩니다.</span>
+  <div class="two"><label>센 세대 수<input type="number" id="c_all" name="한 동 센 세대" min="0" max="400" inputmode="numeric"></label><label>샷시 새것 세대<input type="number" id="c_new" name="한 동 샷시 새것 세대" min="0" max="400" inputmode="numeric"></label></div>
+  <input type="text" id="c_rate" name="한 동 올수리 추정" readonly class="other" placeholder="올수리 비율과 남은 집 (자동)">
+  <span class="h" style="margin-top:6px">샷시가 원래 것인 집은 앞으로 올수리할 수 있는 집, 곧 우리 시장입니다. 단지 세대 수를 넣으면 단지 하나의 남은 시장이 나옵니다.</span>
+  <input type="number" id="c_total" name="단지 전체 세대 (알면)" min="0" max="5000" inputmode="numeric" class="other" placeholder="단지 전체 세대 수 (알면)">
+  <input type="text" id="c_market" name="단지 남은 시장 추정" readonly class="other" placeholder="단지에서 아직 올수리 안 된 집 (자동)"></div>
+ <div class="q" data-t="f8"><span class="l">단지 보수 이야기</span><span class="say">이 앞 단지는 외벽 도색이나 방수 공사 한 적 있어요? 요즘 엘리베이터에 인테리어 공사 안내문 많이 붙어요?</span><textarea name="단지 보수 이야기" maxlength="500"></textarea></div>
 </section>
 
 <section class="part">
