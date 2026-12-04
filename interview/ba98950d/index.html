@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 사무실 자리 부동산 기록</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="../kit.css">
+<!--
+  대표용 현장 기록지 (2026-12-04 고문). 한 대표가 사무실 후보 동네의 부동산에 가서 상가 자리를 묻고, 그 김에 그 동네 집 거래와 수리 이야기를 듣는다.
+  질문 출처: docs/리서치/사무실_위치/ 03(등록 요건·임대)·05(후보 A·B)·04(H3·H5), 인터뷰 지도 시장 축(m2·m3·m4·m5·m6·m8, docs/고객조사/동탄_조사_지도.json).
+  주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음). 답은 presurveys 표 (kind 'interview'), 공통 동작은 ../kit.js.
+-->
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>현장 기록</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>사무실 자리를 보러 부동산에 갑니다</h1>
+ <p>상가 자리를 묻는 것이 첫째입니다. 그 자리에 앉아 계신 김에, 이 동네 집이 어떻게 팔리고 어떻게 고쳐지는지도 들어 옵니다. 중개사는 고객이 집을 사는 순간을 가장 가까이에서 보는 사람입니다.</p>
+ <ul class="flow" aria-label="이 기록이 채우는 고객의 이야기">
+  <li class="on">사무실 자리</li><li class="on">누가 집을 사나</li><li class="on">사고 나서 고치나</li><li class="on">잔금과 입주</li><li class="on">업체를 어떻게 만나나</li><li>공사</li><li>살면서</li>
+ </ul>
+ <div class="rules"><b>가기 전에</b><ul>
+  <li>사무실을 구한다는 것은 그대로 말해도 됩니다. 인테리어 회사라는 것도 괜찮습니다 (등록 요건을 물어야 하니까요).</li>
+  <li>녹음은 하지 않습니다. 나와서 차에서 바로 적으세요. 파란 칸은 그대로 읽어도 되는 물음입니다.</li>
+  <li>숫자는 "대충 몇 퍼센트쯤이요?"처럼 되물어 받아 옵니다. 모른다고 하면 "모름"이 답입니다.</li>
+  <li>부동산을 여러 곳 다니면, 한 곳마다 보내고 "다음 부동산 새로 적기"를 누릅니다.</li>
+ </ul></div>
+</div>
+
+<form id="f" novalidate data-who="ba98950d" data-label="사무실 부동산" data-place-key="부동산 동네">
+<section class="part">
+ <div class="stage">기본</div>
+ <h2>어디, 누구</h2>
+ <div class="q" data-radio="적는 사람" data-opts="백효인|김승윤"><span class="l">적는 사람</span></div>
+ <div class="q"><label class="l" for="q_day">간 날</label><input type="date" id="q_day" name="간 날"></div>
+ <div class="q" data-radio="부동산 동네" data-opts="A. 석우동·반송동 쪽 (동탄1)|B. 청계동 시범단지·동탄역 북쪽|동탄2 호수공원·업무지구|영천동 지식산업센터 쪽" data-other="1"><span class="l">부동산이 있는 동네</span><span class="h">A·B 는 고객 집이 몰린 두 덩이 사이에서 고른 1차 후보입니다.</span></div>
+ <div class="q"><label class="l" for="q_office">부동산 이름 (다시 연락할 때 쓰려고)</label><input type="text" id="q_office" name="부동산 이름" maxlength="60" placeholder="예: ○○공인중개사, 시범한빛 상가 1층"></div>
+ <div class="q" data-radio="주로 다루는 것" data-opts="아파트 위주|상가 위주|둘 다"><span class="l">이 부동산이 주로 다루는 것</span></div>
+ <div class="q" data-radio="이 동네에서 한 해" data-opts="3년 안|3~10년|10년 넘게 (입주 때부터)"><span class="l">이 동네에서 일한 햇수</span></div>
+</section>
+
+<section class="part">
+ <div class="stage">사무실 자리</div>
+ <h2>상가 자리 묻기</h2>
+ <p class="intro">찾는 것: 2층 이상, 독립된 호실 10~20평 (샘플까지 두면 25~35평), 주차 쉬운 곳. 1층은 비교용으로만 값을 들어 둡니다.</p>
+ <div class="q"><span class="l">지금 나와 있는 자리</span><span class="say">2층 이상에 15평에서 30평쯤 되는 사무실 자리 있을까요? 주차 편한 곳이면 좋겠습니다.</span>
+  <textarea name="나와 있는 자리" maxlength="1500" placeholder="자리마다 한 줄: 건물·층·전용 평수 / 보증금·월세 / 관리비 / 주차 / 권리금&#10;예: ○○프라자 3층 18평 / 1000·75 / 관리비 15 / 주차 2대 / 권리금 없음"></textarea></div>
+ <div class="q" data-t="h3"><span class="l">같은 동네 1층 값 (견주기용)</span><textarea name="1층 값" maxlength="600" placeholder="예: 20평 1층 3000·200, 권리금 2000"></textarea></div>
+ <div class="q" data-check="건물 종류" data-opts="근린생활시설 상가|지식산업센터|오피스텔|업무시설" data-other="1"><span class="l">들은 자리의 건물 종류</span></div>
+ <div class="q" data-t="reg"><span class="l">실내건축공사업 등록이 되는 자리인가</span><span class="say">인테리어 공사업 등록을 해야 해서요. 벽으로 나뉜 독립 호실이고, 전용면적 적힌 계약서가 나오는 자리일까요? 지식산업센터는 건설업이 들어갈 수 있나요?</span>
+  <textarea name="등록 되는 자리인가" maxlength="800" placeholder="독립 호실인지, 전대(재임대)인지, 지산 입주 업종 제한이 있는지"></textarea></div>
+ <div class="q" data-radio="인테리어 업체가 들어온 적" data-opts="이 건물에 있다|근처에 있다|없다|모름"><span class="l">이 근처에 인테리어 업체 사무실이 있나</span><span class="say">이 근처에 인테리어 하시는 분들 사무실 많이 들어와 있나요? 요즘 새로 들어오거나 나간 곳은요?</span><input class="other" type="text" name="인테리어 업체 들고 난 이야기" maxlength="300" placeholder="들은 이야기 (업체 이름 말고 몇 곳·몇 층·언제)"></div>
+ <div class="q" data-check="계약 조건" data-opts="무상 임대 기간(렌트프리) 있음|간판 달 수 있음|자재 들이고 낼 수 있음 (화물 엘리베이터·하역)|주말에도 열 수 있음|계약 2년 넘게 가능" data-other="1"><span class="l">들은 계약 조건</span></div>
+</section>
+
+<section class="part">
+ <div class="stage">사무실 자리</div>
+ <h2>건물과 동선, 눈으로 보기</h2>
+ <p class="intro">고객이 주말에 아이와 같이 와서 샘플을 보고 앉아서 이야기하는 장면을 떠올리며 봅니다.</p>
+ <div class="q" data-t="h3" data-radio="주차" data-opts="건물 주차장 넉넉|건물 주차 있지만 빠듯|길가·공영 주차|주차 어려움"><span class="l">주차</span></div>
+ <div class="q" data-t="h3" data-check="건물에서 본 것" data-opts="엘리베이터 있음|화장실 깨끗함|아이와 와도 될 분위기|층이 조용함|창밖이 밝음|간판이 길에서 보임|건물 입구가 찾기 쉬움"><span class="l">건물에서 본 것</span></div>
+ <div class="q" data-t="h5"><span class="l">고객 덩이까지 차로 몇 분 (내비로 재 보기)</span>
+  <div class="two"><label>동탄1 반송·석우까지 (분)<input type="number" name="반송·석우까지 분" min="0" max="90" inputmode="numeric"></label><label>청계동 시범단지까지 (분)<input type="number" name="시범단지까지 분" min="0" max="90" inputmode="numeric"></label></div></div>
+ <div class="q" data-t="h5"><span class="l">고객이 여기 오기 쉬운 길, 어려운 길</span><span class="say">이 상가는 손님들이 주로 어디서 차로 오세요? 주말엔 어때요?</span><textarea name="오는 길" maxlength="600"></textarea></div>
+</section>
+
+<section class="part">
+ <div class="stage">누가 집을 사나</div>
+ <h2>이 동네 집을 사는 사람</h2>
+ <p class="intro">"아파트 쪽은 요즘 어때요?"로 자연스럽게 넘어갑니다. 상가만 하시는 분이면 이 칸부터는 아는 만큼만 받습니다.</p>
+ <div class="q" data-t="m5"><span class="l">사는 사람 가운데 삼성 다니는 집</span><span class="say">요즘 이 동네 아파트 사시는 분들, 삼성 다니시는 분들이 많아요?</span>
+  <textarea name="삼성 다니는 사람 비율" maxlength="400" placeholder="대충 몇 퍼센트, 어느 단지를 특히 찾는지"></textarea></div>
+ <div class="q" data-t="m5" data-radio="실거주와 투자" data-opts="실거주가 훨씬 많다|반반|전세·투자가 많다|모름"><span class="l">직접 사는 집과 전세·투자</span></div>
+ <div class="q" data-t="m5" data-check="사는 사람 모습" data-opts="30대 부부|40대 가족|아이 어린 집|아이 초중등|갈아타는 집 (작은 평형에서)|성과급 철에 몰림"><span class="l">사는 사람 모습</span></div>
+</section>
+
+<section class="part">
+ <div class="stage">사고 나서 고치나 · 잔금과 입주</div>
+ <h2>집을 사고 나서</h2>
+ <div class="q" data-t="m2"><span class="l">사고 나서 고치고 들어가는 집</span><span class="say">사신 분들 보면 고치고 들어가는 집이 얼마나 돼요? 전체로 하는 집, 부분만 하는 집은요?</span>
+  <textarea name="고치고 들어가는 비율" maxlength="500" placeholder="예: 열 집에 여섯, 전체는 그중 둘"></textarea></div>
+ <div class="q" data-t="m2"><span class="l">보통 쓰는 돈</span><textarea name="수리에 쓰는 돈" maxlength="400" placeholder="평형별로 들은 대로. 예: 34평 전체 6~8천"></textarea></div>
+ <div class="q" data-t="m3"><span class="l">고친 집과 안 고친 집 값 차이</span><span class="say">같은 단지에서 고친 집이랑 안 고친 집이 값 차이가 나요? 고친 집이 더 빨리 나가요?</span><textarea name="고친 집 값 차이" maxlength="500"></textarea></div>
+ <div class="q" data-t="m4"><span class="l">잔금부터 입주까지</span><span class="say">잔금하고 들어가기까지 보통 며칠 두세요? 공사 때문에 잔금일을 미루기도 하나요?</span><textarea name="잔금부터 입주까지" maxlength="500" placeholder="예: 보통 2~4주, 공사하면 집주인과 협의해서 잔금 전에 들어가기도"></textarea></div>
+</section>
+
+<section class="part">
+ <div class="stage">업체를 어떻게 만나나</div>
+ <h2>부동산과 인테리어 업체</h2>
+ <p class="intro">이 부분이 우리 고객을 만나는 통로가 될 수 있는지 봅니다. 사례비를 먼저 꺼내지는 않습니다.</p>
+ <div class="q" data-t="m6"><span class="l">손님이 업체를 물으면</span><span class="say">손님들이 인테리어 어디서 하냐고 물어보면 어떻게 하세요? 아시는 데 소개해 주세요?</span>
+  <textarea name="업체를 물으면" maxlength="600" placeholder="소개하는 곳이 있나, 그곳 사무실은 어느 동네인가, 왜 그곳인가 (업체 이름은 적지 않음)"></textarea></div>
+ <div class="q" data-t="m6" data-radio="소개 사례비 이야기" data-opts="스스로 말했다|물어보니 있다고 했다|없다고 했다|묻지 못했다"><span class="l">소개 사례비</span></div>
+ <div class="q" data-t="m6"><span class="l">새 업체가 소개를 받으려면</span><span class="say">새로 생긴 업체가 사장님께 손님 소개받으려면 뭘 보여 드리면 돼요?</span><textarea name="새 업체가 소개받으려면" maxlength="600"></textarea></div>
+ <div class="q" data-t="m8"><span class="l">손님들이 업체에 대해 하는 말</span><span class="say">공사하고 나서 손님들이 업체 때문에 속상해하는 얘기 들으신 적 있어요?</span><textarea name="업체에 대한 손님들 말" maxlength="800"></textarea></div>
+</section>
+
+<section class="part">
+ <div class="stage">정리</div>
+ <h2>나와서</h2>
+ <div class="q" data-radio="이 자리 점수" data-opts="계약 후보|다시 볼 만함|아님"><span class="l">들은 자리 가운데 가장 나은 곳</span></div>
+ <div class="q"><label class="l" for="q_feel">느낀 점</label><span class="h">예상과 다른 말, 숫자, 다음에 꼭 다시 물을 것</span><textarea id="q_feel" name="느낀 점" maxlength="2000"></textarea></div>
+ <div class="q"><label class="l" for="q_next">다음에 할 일</label><textarea id="q_next" name="다음에 할 일" maxlength="800" placeholder="예: ○○프라자 3층 주말에 다시 보기, 지산 입주 업종 관리사무소에 묻기"></textarea></div>
+</section>
+
+<div class="send">
+ <div class="row"><button class="btn" type="submit" id="go">기록 보내기</button><button class="btn line" type="button" id="fresh">다음 부동산 새로 적기</button></div>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+<script src="../kit.js"></script>
+</body>
+</html>
