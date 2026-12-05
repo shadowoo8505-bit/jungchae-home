@@ -88,7 +88,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 <main class="wrap">
 <div class="hero">
  <h1>작년에 집을 고치신 이야기를 여쭙고 싶습니다</h1>
- <p>안녕하세요, 동탄에서 아파트 인테리어 회사를 준비하고 있는 정채입니다. 직접 뵙기 어렵다고 하셔서 이 페이지로 여쭙니다.</p>
+ <p>안녕하세요, 정채입니다. 서울·분당권에서 하이엔드 인테리어를 해 온 두 대표가 이번에 동탄으로 옮겨 사무실을 새로 냅니다. 직접 뵙기 어렵다고 하셔서 이 페이지로 여쭙니다.</p>
  <p class="lead">반셀프로 고치시면서 무엇을 직접 하고 무엇을 맡기셨는지, 왜 그렇게 하셨는지가 저희에게 가장 큰 공부가 됩니다. 정답은 없습니다. 생각나시는 대로, 짧게 적으셔도 됩니다.</p>
  <div class="facts"><span>20분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장되어, 나중에 이어서 쓰실 수 있습니다</span></div>
 </div>
@@ -166,10 +166,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <h2>6. 마지막으로</h2>
  <div class="q"><label class="l" for="q_note">동탄에서 집을 고치려는 분들께 꼭 하고 싶은 말, 또는 저희에게 하고 싶은 말</label><textarea id="q_note" name="하고 싶은 말" maxlength="2000"></textarea></div>
  <div class="q" data-radio="메일로 더 여쭤봐도 될까" data-opts="네, 괜찮습니다|아니요"><span class="l">답을 읽고 궁금한 것이 생기면 메일로 한두 가지 더 여쭤봐도 될까요?</span></div>
+ <div class="q"><label class="l" for="q_tel">연락처</label><span class="h">010-0000-0000 처럼 적어 주세요. 답을 정리하며 여쭐 것이 있을 때만 씁니다.</span><input type="tel" id="q_tel" name="연락처" maxlength="13" inputmode="numeric" autocomplete="tel" pattern="01[0-9]-[0-9]{3,4}-[0-9]{4}" placeholder="010-0000-0000"></div>
 </section>
 
 <div class="send">
- <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 회사 방향을 정하는 데에만 씁니다. 이름은 밖에 내지 않고, 다른 곳에 넘기지 않습니다. 이에 동의합니다.</span></label>
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 회사 방향을 정하는 데에만 씁니다. 이름과 연락처는 밖에 내지 않고, 다른 곳에 넘기지 않습니다. 이에 동의합니다.</span></label>
  <button class="btn" type="submit" id="go">답 보내기</button>
  <div class="msg" id="msg" role="status"></div>
 </div>
@@ -221,6 +222,8 @@ function load() {
     if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
   }
 }
+/* 연락처: 숫자만 쳐도 010-0000-0000 으로 맞춘다 (12-06 고문) */
+$('#q_tel').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); });
 form.addEventListener('input', save); form.addEventListener('change', save);
 
 /* 취향 찾기 체험: 상담도구 취향 사진 세트(data/taste.json)에서 사람이 검수한 거실 사진 가운데 도구의 스타일 판정으로 8가지 × 2장 = 16장.
@@ -278,10 +281,11 @@ form.addEventListener('submit', async (e) => {
   const m = $('#msg'), go = $('#go');
   if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
   const a = answers();
+  if (a['연락처'] && !/^01[0-9]-[0-9]{3,4}-[0-9]{4}$/.test(a['연락처'])) { m.className = 'msg err'; m.textContent = '연락처는 010-0000-0000 처럼 적어 주세요.'; $('#q_tel').focus(); return; }
   if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 적어 주시면 큰 도움이 됩니다.'; return; }
   go.disabled = true; go.textContent = '보내는 중…';
   const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
-  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || '메일 인터뷰')).slice(0, 60), phone: '메일 인터뷰', complex: (a['단지·평형'] || '동탄역 시범단지').slice(0, 120), home_type: null, unit: null,
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || '메일 인터뷰')).slice(0, 60), phone: a['연락처'] || '메일 인터뷰', complex: (a['단지·평형'] || '동탄역 시범단지').slice(0, 120), home_type: null, unit: null,
     payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, note: a['하고 싶은 말'] || '' } };
   try {
     const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
