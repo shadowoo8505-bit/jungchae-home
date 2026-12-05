@@ -1,0 +1,1 @@
+import"./api-CkCitCD6.js";/\/admin\/?$/.test(location.pathname);
