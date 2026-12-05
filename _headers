@@ -13,3 +13,6 @@
 /my/*
   Cache-Control: no-store
   Referrer-Policy: no-referrer
+/work/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
