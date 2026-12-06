@@ -54,9 +54,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 .card ol,.card ul{margin:8px 0 0;padding-left:1.2em}.card li{margin-bottom:8px}
 .card strong{font-weight:700}
 /* 몰딩 있음·없음 그림 */
-.mold{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+.mold{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 12px}
 .mold figure{margin:0;background:#fff;border:1px solid var(--faint);border-radius:10px;padding:10px}
-.mold svg{display:block;width:100%;height:auto}
+.mold img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--faint)}
+.mold .src{display:block;font-size:12px;color:var(--sub);margin-top:2px}
 .mold figcaption{font-size:14px;margin-top:6px}.mold figcaption b{display:inline;margin:0}
 .btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
 .btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
@@ -68,7 +69,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
 .consent input{width:22px;height:22px;margin-top:2px;flex:none}
 .saved{font-size:13px;color:var(--sub)}
-@media (max-width:480px){.mold{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -128,16 +128,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 
 <section class="part" data-part>
  <h2>4. 눈에 잘 안 보이는 깔끔함, 돈을 더 낼 만할까요</h2>
- <p class="intro">"무몰딩"이라는 마감을 예로 여쭙습니다.</p>
- <div class="card"><b>몰딩과 무몰딩</b>
-  몰딩은 천장과 벽이 만나는 곳, 바닥과 벽이 만나는 곳(걸레받이)에 덧대는 띠입니다. 이음매를 가려 주지만 선이 하나 더 생깁니다. <strong>무몰딩</strong>은 이 띠를 없애 벽이 천장과 바닥에 바로 붙어 보이게 하는 마감입니다.
-  <div class="mold" aria-hidden="true">
-   <figure><svg viewBox="0 0 200 140"><rect x="0" y="0" width="200" height="22" fill="#e7e5e4"/><rect x="0" y="22" width="200" height="96" fill="#fafaf9"/><rect x="0" y="22" width="200" height="12" fill="#d6d3d1"/><rect x="0" y="104" width="200" height="14" fill="#d6d3d1"/><rect x="0" y="118" width="200" height="22" fill="#c8b8a2"/></svg><figcaption><b>몰딩 있음</b> · 위아래에 띠가 보임</figcaption></figure>
-   <figure><svg viewBox="0 0 200 140"><rect x="0" y="0" width="200" height="22" fill="#e7e5e4"/><rect x="0" y="22" width="200" height="96" fill="#fafaf9"/><line x1="0" y1="22" x2="200" y2="22" stroke="#a8a29e" stroke-width="1"/><line x1="0" y1="118" x2="200" y2="118" stroke="#a8a29e" stroke-width="1"/><rect x="0" y="118" width="200" height="22" fill="#c8b8a2"/></svg><figcaption><b>무몰딩</b> · 선이 하나로 깔끔함</figcaption></figure>
+ <p class="intro">"무몰딩"과 "마이너스 몰딩"을 예로 여쭙습니다.</p>
+ <div class="card"><b>몰딩, 무몰딩, 마이너스 몰딩</b>
+  천장과 벽이 만나는 곳을 어떻게 마감하느냐의 차이입니다.
+  <div class="mold">
+   <figure><img src="img/mold.webp" width="720" height="400" alt="천장과 벽 사이에 장식 띠(몰딩)를 두른 방" loading="lazy"><figcaption><b>몰딩</b> · 천장과 벽 사이에 띠를 둘러 이음매를 가립니다. 가장 흔한 방식입니다.</figcaption><small class="src">참고 사진 · 로멘토디자인</small></figure>
+   <figure><img src="img/nomold.webp" width="720" height="405" alt="띠 없이 벽이 천장에 바로 붙은 거실" loading="lazy"><figcaption><b>무몰딩</b> · 띠를 없애 벽이 천장에 바로 붙어 보입니다. 선이 하나로 깔끔합니다.</figcaption><small class="src">참고 사진 · 무아공간</small></figure>
+   <figure><img src="img/minus.webp" width="720" height="405" alt="천장과 벽 사이에 가는 홈이 들어간 거실" loading="lazy"><figcaption><b>마이너스 몰딩</b> · 띠 대신 가는 홈을 안으로 파 넣어, 벽과 천장 사이에 그림자 선이 생깁니다.</figcaption><small class="src">참고 사진 · 817디자인스페이스</small></figure>
   </div>
-  띠로 가릴 수 없으니 목수가 벽과 천장 끝을 mm 단위로 맞춰야 해서, 목공 일이 늘고 공사비가 더 듭니다.</div>
- <div class="q" data-radio="몰딩 차이가 눈에 띄는지" data-opts="차이가 확 보인다|들으니 알겠지만 크게 신경 안 쓰일 것 같다|잘 모르겠다"><span class="l">몰딩이 있고 없고의 차이, 눈에 띄실 것 같으세요?</span></div>
- <div class="q" data-radio="무몰딩에 더 낼 수 있는 돈" data-opts="더 내지 않겠다|100만 원 안쪽이면|100만~300만 원|300만~500만 원|500만 원 넘어도 하고 싶다"><span class="l">30평대 집 전체를 무몰딩으로 하는 데 돈이 더 든다면, 얼마까지 더 내실 수 있을까요?</span></div>
+  무몰딩과 마이너스 몰딩은 띠로 가릴 수 없어, 목수가 벽과 천장 끝을 mm 단위로 맞춰야 합니다. 그래서 목공 일이 늘고 공사비가 더 듭니다. 사진은 여러 인테리어 업체가 시공한 참고 사진입니다.</div>
+ <div class="q" data-radio="몰딩 차이가 눈에 띄는지" data-opts="차이가 확 보인다|들으니 알겠지만 크게 신경 안 쓰일 것 같다|잘 모르겠다"><span class="l">세 사진의 차이, 눈에 띄실 것 같으세요?</span></div>
+ <div class="q" data-radio="가장 마음에 드는 마감" data-opts="몰딩|무몰딩|마이너스 몰딩|상관없다"><span class="l">셋 가운데 가장 마음에 드는 것</span></div>
+ <div class="q" data-radio="무몰딩에 더 낼 수 있는 돈" data-opts="더 내지 않겠다|100만 원 안쪽이면|100만~300만 원|300만~500만 원|500만 원 넘어도 하고 싶다"><span class="l">30평대 집 전체를 무몰딩이나 마이너스 몰딩으로 하는 데 돈이 더 든다면, 얼마까지 더 내실 수 있을까요?</span></div>
  <div class="q" data-radio="보이는 깔끔함과 쓰는 편함" data-opts="보기에 깔끔한 쪽에 더 쓰겠다|살기 편한 쪽에 더 쓰겠다|둘 다 비슷하게"><span class="l">같은 돈이라면 어느 쪽에 더 쓰시겠어요?</span></div>
  <div class="q"><label class="l" for="q_mold">무몰딩처럼 "돈을 더 들여 손이 많이 가는 마감"에 대한 생각</label><textarea id="q_mold" name="무몰딩에 대한 생각" maxlength="1000"></textarea></div>
 </section>
