@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 셀프 공사와 욕실 수리 이야기</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<!--
+  메일 인터뷰 페이지 (2026-12-07 고문). 대상: 셀프로 집을 고치며 욕실 하나를 뺐다가, 그 욕실이 문제가 되어 따로 수리한 분 (고문의 회사 선배).
+  알고 싶은 것: 셀프로 한 까닭, 욕실을 뺀 까닭, 생긴 문제(누수·아랫집), 다시 고친 돈과 수고, 처음에 같이 했다면,
+  "빼면 안 되는 것은 빼지 않는다"(욕실 방수·전기·단열) 원칙에 대한 생각, 셀프 대신 맡길 수 있는 값.
+  fed0dc58 과 같은 틀 (모양·저장·보내기 코드는 그대로). 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
+  페이지 안에 대상자의 개인 정보를 적지 않는다. 답은 presurveys (kind 'interview'). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
+-->
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--faint)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo small{font-weight:300;margin-left:6px;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;color:var(--sub)}
+.bar .track{flex:1;height:4px;background:var(--faint);border-radius:2px;overflow:hidden}.bar .track i{display:block;height:100%;width:0;background:var(--mark);transition:width .3s}
+.hero{padding:40px 0 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+section.part{padding:36px 0 12px;border-top:1px solid var(--faint)}
+.part>.intro{color:var(--sub);margin-bottom:22px}
+.q{margin:0 0 28px}
+.q>.l{display:block;font-weight:600;margin-bottom:8px}
+.q>.h{display:block;font-size:14px;color:var(--sub);margin:-4px 0 8px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(161,98,7,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{justify-content:center;border-radius:10px;padding:8px 4px;text-align:center}
+.scale+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+.other{margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px;margin:0 0 24px;background:var(--tint)}
+.card b{display:block;margin-bottom:6px}
+.card ol,.card ul{margin:8px 0 0;padding-left:1.2em}.card li{margin-bottom:8px}
+.card strong{font-weight:700}
+/* 몰딩 있음·없음 그림 */
+.mold{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 12px}
+.mold figure{margin:0;background:#fff;border:1px solid var(--faint);border-radius:10px;padding:10px}
+.mold img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--faint)}
+.mold .zoom{display:block;font-size:12px;color:var(--sub);margin:6px 0}
+.mold .note{font-size:14px;margin:8px 0 8px;padding:8px 10px;background:var(--tint);border-radius:6px}
+.mold .note+img{margin-top:4px}
+.mold .src+img{margin-top:10px}
+.mold .src{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.mold figcaption{font-size:14px;margin-top:6px}.mold figcaption b{display:inline;margin:0}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.send{padding:30px 0 60px;border-top:1px solid var(--faint)}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.msg.err{display:block;background:#fef2f2;color:#991b1b}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.saved{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>직접 고치시고, 욕실 하나를 나중에 따로 고치신 이야기를 여쭙고 싶습니다</h1>
+ <p>안녕하세요, 정채입니다. 서울·분당에서 하이엔드 주거 인테리어를 해 온 두 대표가 동탄에서 새로 시작합니다.</p>
+ <p class="lead">셀프로 집을 고쳐 보신 분, 특히 처음에 빼 둔 곳이 나중에 문제가 되어 다시 손보신 분의 이야기가 저희에게 가장 귀합니다. 무엇을 왜 빼셨는지, 그 뒤에 어떤 일이 있었는지, 돌아보면 어땠는지 편하게 적어 주세요. 맞고 틀린 답은 없습니다.</p>
+ <div class="facts"><span>15분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장되어, 나중에 이어서 쓰실 수 있습니다</span></div>
+</div>
+
+<form id="f" novalidate>
+<section class="part" data-part>
+ <h2>1. 집과 처음 공사</h2>
+ <p class="intro">편하게 답할 수 있는 것만 적어 주세요.</p>
+ <div class="q"><label class="l" for="q_name">어떻게 불러 드리면 될까요?</label><input type="text" id="q_name" name="호칭" maxlength="40" placeholder="예: 김OO 님"></div>
+ <div class="q"><label class="l" for="q_apt">단지(또는 동네)와 평형</label><input type="text" id="q_apt" name="단지·평형" maxlength="80" placeholder="예: 동탄 OO 32평"></div>
+ <div class="q" data-radio="아파트 연차" data-opts="5년 안쪽|5~10년|10~15년|15~20년|20년 넘음"><span class="l">처음 고칠 때 아파트는 지은 지 몇 년쯤이었나요?</span></div>
+ <div class="q" data-radio="욕실 수" data-opts="1개|2개|3개"><span class="l">욕실은 몇 개인가요?</span></div>
+ <div class="q" data-radio="처음 공사한 해" data-opts="2026년|2025년|2024년|2023년|2022년 또는 그 전"><span class="l">처음 고친 때</span></div>
+ <div class="q" data-radio="입주와 공사" data-opts="들어가기 전에 비워 두고|살면서 고침|일부는 들어가기 전, 일부는 살면서"><span class="l">처음 공사는</span></div>
+ <div class="q" data-check="처음에 고친 곳" data-opts="도배|바닥|욕실 (하나만)|주방|조명|필름|중문|붙박이장·수납|창호·샷시|시스템 에어컨|발코니" data-other="1"><span class="l">처음에 고친 곳 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-radio="처음 공사 금액" data-opts="1천만 원 아래|1천만~2천만 원|2천만~3천만 원|3천만~5천만 원|5천만 원 넘게"><span class="l">처음 공사에 쓰신 돈은 대략</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>2. 셀프로 하신 까닭</h2>
+ <div class="q" data-check="셀프로 한 까닭" data-opts="돈을 아끼려고|업체 견적이 너무 비싸서|내 손으로 하고 싶어서|업체를 믿기 어려워서|필요한 곳만 고치고 싶어서|급하게 들어가야 해서" data-other="1"><span class="l">업체에 통째로 맡기지 않고 셀프로 하신 까닭 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-check="공정마다 기술자를 찾은 곳" data-opts="숨고|오늘의집|셀인카페·맘카페|지인 소개|동네 업체|아파트 상가 업체|블로그" data-other="1"><span class="l">공정마다 기술자는 어디서 찾으셨나요?</span></div>
+ <div class="q" data-scale="셀프 공사 만족" data-ends="다시는 셀프로 안 한다|다시 해도 셀프로 한다"><span class="l">돌아보면 셀프로 한 것, 얼마나 만족하세요?</span></div>
+ <div class="q"><label class="l" for="q_self">셀프로 하면서 가장 힘들었던 것</label><textarea id="q_self" name="셀프로 힘들었던 것" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>3. 욕실 하나를 뺀 까닭</h2>
+ <p class="intro">처음에 고치지 않은 욕실 이야기입니다.</p>
+ <div class="q" data-radio="뺀 욕실" data-opts="거실 쪽 공용 욕실|안방 욕실|그 밖"><span class="l">고치지 않은 욕실은</span></div>
+ <div class="q" data-check="욕실을 뺀 까닭" data-opts="돈이 모자라서|그때는 멀쩡해 보여서|덜 쓰는 욕실이라|욕실 공사가 오래 걸려서|기술자가 굳이 안 해도 된다고 해서|나중에 하려고" data-other="1"><span class="l">그 욕실을 뺀 까닭 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-radio="그때 욕실 공사 견적" data-opts="받아 보지 않았다|300만 원 아래|300만~500만 원|500만~800만 원|800만 원 넘게"><span class="l">그때 그 욕실까지 고친다면 얼마가 더 든다고 들으셨나요?</span></div>
+ <div class="q" data-radio="누가 말렸나" data-opts="아무도 말리지 않았다|기술자가 같이 하라고 했다|가족이 같이 하라고 했다|나도 고민했지만 뺐다"><span class="l">그때 그 욕실도 같이 하라고 권한 사람이 있었나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>4. 그 욕실에서 생긴 일</h2>
+ <div class="q" data-radio="문제가 보인 때" data-opts="입주하고 6개월 안|6개월~1년|1~2년|2년 넘어서"><span class="l">문제가 보인 것은 처음 공사하고 얼마 뒤였나요?</span></div>
+ <div class="q" data-check="생긴 문제" data-opts="아랫집으로 물이 샘|벽·바닥 타일이 깨지거나 들뜸|줄눈이 갈라지고 곰팡이|배수가 막히거나 냄새|수전·배관 고장|욕실 옆 방·복도 벽지가 젖음|천장에서 물이 떨어짐" data-other="1"><span class="l">어떤 문제였나요? (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-radio="아랫집·관리사무소" data-opts="우리 집 안에서만 생긴 일|아랫집에서 연락이 왔다|관리사무소가 끼었다|보험(일상배상 등)으로 처리했다"><span class="l">아랫집이나 관리사무소와 얽혔나요?</span></div>
+ <div class="q"><label class="l" for="q_what">무슨 일이 있었는지 조금 더 (처음 알게 된 때, 원인이 뭐였는지 등)</label><textarea id="q_what" name="그 욕실에서 생긴 일" maxlength="1500"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>5. 다시 고친 과정</h2>
+ <div class="q" data-check="수리 업체를 찾은 곳" data-opts="처음 공사한 기술자|숨고|오늘의집|카페·지인 소개|아파트 상가 업체|관리사무소 소개|보험사 연결" data-other="1"><span class="l">욕실 수리는 어디에 맡기셨나요?</span></div>
+ <div class="q" data-check="수리한 범위" data-opts="방수부터 다시 (바닥 철거)|타일만 다시|줄눈·실리콘만|배관 교체|수전·도기 교체|천장·욕실장 교체" data-other="1"><span class="l">어디까지 다시 하셨나요?</span></div>
+ <div class="q" data-radio="수리 금액" data-opts="100만 원 아래|100만~300만 원|300만~500만 원|500만~800만 원|800만 원 넘게"><span class="l">수리에 든 돈은 (아랫집 배상까지 합쳐)</span></div>
+ <div class="q" data-radio="처음에 같이 했다면" data-opts="처음에 같이 했으면 더 쌌을 것|비슷했을 것|따로 한 게 오히려 쌌다|잘 모르겠다"><span class="l">처음 공사 때 같이 했다면 견줘서</span></div>
+ <div class="q" data-check="돈 말고 든 것" data-opts="공사 동안 욕실을 못 씀|살면서 공사라 먼지·소음|휴가·반차를 냄|아랫집과 관계|다른 곳 마감과 색이 안 맞음|업체를 다시 알아보는 수고" data-other="1"><span class="l">돈 말고 들었던 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-radio="새 욕실과 기존 마감" data-opts="잘 어울린다|조금 어색하다|확실히 따로 논다"><span class="l">새로 고친 욕실이 처음 고친 곳들과 잘 어울리나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>6. 돌아보면</h2>
+ <div class="q"><label class="l" for="q_back">그때로 돌아간다면 무엇을 다르게 하시겠어요?</label><textarea id="q_back" name="돌아간다면 다르게 할 것" maxlength="1000"></textarea></div>
+ <div class="q" data-check="절대 빼면 안 되는 것" data-opts="욕실 방수|배관·배수|전기 배선·분전함|창호·단열|바닥 수평|딱히 없다" data-other="1"><span class="l">집을 고칠 때 "이건 돈을 아껴도 빼면 안 된다" 싶은 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="card"><b>정채는 이렇게 하려고 합니다</b>
+  <ol>
+   <li><strong>미팅 전에 집부터 살펴봅니다.</strong> 단지의 평면도와 그동안의 누수·결로 이야기를 먼저 찾아, 고쳐야 할 곳 목록을 들고 갑니다.</li>
+   <li><strong>빼면 안 되는 것은 빼지 않습니다.</strong> 욕실 방수, 전기 배선, 외벽 단열은 예산을 줄일 때도 빼지 않고, 그 까닭을 단지 자료로 보여 드립니다.</li>
+   <li><strong>값을 두 갈래로 나눠 정합니다.</strong> 철거·설비·전기·목공처럼 집의 바탕은 계약 때 값을 묶어 나중에 늘지 않게 합니다. 마감재·조명·가구는 기본안 값을 먼저 보여 드리고, 더 하고 싶으신 만큼만 더합니다.</li>
+   <li><strong>나중에 할 곳은 "언제, 얼마, 무엇이 생길 수 있는지"를 글로 남깁니다.</strong></li>
+  </ol></div>
+ <div class="q" data-scale="빼지 않는 원칙의 가치" data-ends="필요한 곳만 내가 고르고 싶다|이렇게 말려 주는 업체가 좋다"><span class="l">"빼면 안 되는 것은 빼지 않는다"는 방식, 어떻게 느끼세요?</span></div>
+ <div class="q" data-radio="그때 이런 업체가 있었다면" data-opts="맡겼을 것 같다|일부 공정만 맡겼을 것 같다|그래도 셀프로 했을 것 같다"><span class="l">그때 이런 업체가 있었다면</span></div>
+ <div class="q" data-radio="셀프 대신 맡길 수 있는 값" data-opts="셀프보다 10% 안쪽 더|10~20% 더|20~30% 더|30% 넘게 더라도|더 낼 생각은 없다"><span class="l">셀프로 할 때보다 얼마까지 더 내고 맡길 수 있을까요?</span></div>
+ <div class="q"><label class="l" for="q_trust">셀프를 고민하는 사람이 업체에 맡기려면 무엇이 있어야 할까요?</label><textarea id="q_trust" name="맡기게 하려면" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>7. 마지막으로</h2>
+ <div class="q"><label class="l" for="q_note">셀프로 고치려는 사람이나 저희에게 하고 싶은 말</label><textarea id="q_note" name="하고 싶은 말" maxlength="2000"></textarea></div>
+ <div class="q" data-radio="더 여쭤봐도 될까" data-opts="네, 괜찮습니다|아니요"><span class="l">답을 읽고 궁금한 것이 생기면 한두 가지 더 여쭤봐도 될까요?</span></div>
+ <div class="q" data-radio="사진 보여 주기" data-opts="네, 수리 전후 사진을 보여 줄 수 있다|아니요"><span class="l">괜찮으시다면, 그 욕실의 수리 전후 사진을 나중에 보여 주실 수 있을까요?</span></div>
+ <div class="q"><label class="l" for="q_tel">연락처</label><span class="h">감사의 마음을 담아 소정의 선물을 전달하고자 합니다. 010-0000-0000 처럼 적어 주세요.</span><input type="tel" id="q_tel" name="연락처" maxlength="13" inputmode="numeric" autocomplete="tel" pattern="01[0-9]-[0-9]{3,4}-[0-9]{4}" placeholder="010-0000-0000"></div>
+</section>
+
+<div class="send">
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 회사 방향을 정하는 데에만 씁니다. 이름과 연락처는 밖에 내지 않고, 다른 곳에 넘기지 않습니다. 이에 동의합니다.</span></label>
+ <button class="btn" type="submit" id="go">답 보내기</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+
+<script>
+{
+const URL_ = 'https://ovfwranulqnuxtwuqqdw.supabase.co', KEY = 'sb_publishable_mBt4vdtprHIskTYw4jxuEg_lxl5XgEA';
+const WHO = '6fe8852d', STORE = 'jc-iv-' + WHO;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let n = 0;
+const opt = (type, name, v) => { const id = 'o' + (++n); return '<label for="' + id + '"><input type="' + type + '" id="' + id + '" name="' + esc(name) + '" value="' + esc(v) + '">' + esc(v) + '</label>'; };
+for (const q of $$('[data-radio]')) q.insertAdjacentHTML('beforeend', '<div class="opts" role="radiogroup">' + q.dataset.opts.split('|').map((v) => opt('radio', q.dataset.radio, v)).join('') + '</div>');
+for (const q of $$('[data-check]')) {
+  q.insertAdjacentHTML('beforeend', '<div class="opts">' + q.dataset.opts.split('|').map((v) => opt('checkbox', q.dataset.check, v)).join('') + '</div>'
+    + (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(q.dataset.check) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : ''));
+}
+for (const q of $$('[data-scale]')) {
+  const e = q.dataset.ends.split('|');
+  q.insertAdjacentHTML('beforeend', '<div class="opts scale" role="radiogroup">' + [1, 2, 3, 4, 5].map((v) => opt('radio', q.dataset.scale, String(v))).join('') + '</div><div class="ends"><span>1 ' + esc(e[0]) + '</span><span>5 ' + esc(e[1]) + '</span></div>');
+}
+
+/* "두 개까지" 고르기 */
+const two = $$('input[name="가장 믿음이 가는 것"]');
+for (const b of two) b.addEventListener('change', () => { if (two.filter((x) => x.checked).length > 2) b.checked = false; });
+
+const form = $('#f');
+function answers() {
+  const a = {};
+  for (const el of form.elements) {
+    if (!el.name || el.id === 'agree') continue;
+    if ((el.type === 'radio' || el.type === 'checkbox')) { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
+    else if (el.value.trim()) a[el.name] = el.value.trim();
+  }
+  return a;
+}
+function progress() {
+  const qs = $$('.q', form), done = qs.filter((q) => $$('input,textarea', q).some((el) => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim())).length;
+  $('#pg').textContent = done + ' / ' + qs.length; $('#pgb').style.width = (100 * done / qs.length) + '%';
+}
+let t = 0;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify({ a: answers(), at: Date.now() })); $('#sv').textContent = '저장됨'; } catch (e) { $('#sv').textContent = ''; } }, 400); progress(); }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { s = null; }
+  if (!s || !s.a) return;
+  for (const el of form.elements) {
+    if (!el.name || !(el.name in s.a)) continue;
+    const v = s.a[el.name];
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
+  }
+}
+$('#q_tel').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); });
+form.addEventListener('input', save); form.addEventListener('change', save);
+load(); progress();
+
+/* 보내기: presurveys 에 넣기만 한다 (읽기는 관리자만). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049) */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#msg'), go = $('#go');
+  if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
+  const a = answers();
+  if (a['연락처'] && !/^01[0-9]-[0-9]{3,4}-[0-9]{4}$/.test(a['연락처'])) { m.className = 'msg err'; m.textContent = '연락처는 010-0000-0000 처럼 적어 주세요.'; $('#q_tel').focus(); return; }
+  if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 골라 주셔도 큰 도움이 됩니다.'; return; }
+  go.disabled = true; go.textContent = '보내는 중…';
+  const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || '메일 인터뷰')).slice(0, 60), phone: a['연락처'] || '메일 인터뷰', complex: (a['단지·평형'] || '셀프 공사와 욕실 수리').slice(0, 120), home_type: null, unit: null,
+    payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, note: a['하고 싶은 말'] || '' } };
+  try {
+    const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (!r.ok) throw new Error(r.status);
+    m.className = 'msg ok'; m.textContent = '잘 받았습니다. 시간 내어 적어 주셔서 정말 감사합니다. 고치시고 싶은 답이 있으면 다시 보내셔도 됩니다.';
+    go.textContent = '다시 보내기'; go.disabled = false;
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적으신 답은 이 기기에 남아 있습니다.';
+    go.textContent = '답 보내기'; go.disabled = false;
+  }
+});
+}
+</script>
+</body>
+</html>
