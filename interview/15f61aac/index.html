@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 무몰딩 공사 경험 여쭙기</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<!--
+  메일 인터뷰 페이지 (2026-12-07 고문). 대상: 삼성에 다니는 부부, 하이엔드로 무몰딩 공사를 해 본 분.
+  알고 싶은 것: 부부가 누가 무엇을 정했나(결정하는 사람들), 업체를 어떻게 골랐나(견적에서 본 것, 사무실 방문),
+  무몰딩·디자인 공사에 더 든 돈과 살아 보니 값어치·하자, 정채 방식과 첫 미팅에서 보고 싶은 근거.
+  fed0dc58 과 같은 틀 (모양·저장·보내기 코드는 그대로). 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
+  페이지 안에 대상자의 개인 정보를 적지 않는다. 답은 presurveys (kind 'interview'). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
+-->
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--faint)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo small{font-weight:300;margin-left:6px;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;color:var(--sub)}
+.bar .track{flex:1;height:4px;background:var(--faint);border-radius:2px;overflow:hidden}.bar .track i{display:block;height:100%;width:0;background:var(--mark);transition:width .3s}
+.hero{padding:40px 0 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+section.part{padding:36px 0 12px;border-top:1px solid var(--faint)}
+.part>.intro{color:var(--sub);margin-bottom:22px}
+.q{margin:0 0 28px}
+.q>.l{display:block;font-weight:600;margin-bottom:8px}
+.q>.h{display:block;font-size:14px;color:var(--sub);margin:-4px 0 8px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(161,98,7,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{justify-content:center;border-radius:10px;padding:8px 4px;text-align:center}
+.scale+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+.other{margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px;margin:0 0 24px;background:var(--tint)}
+.card b{display:block;margin-bottom:6px}
+.card ol,.card ul{margin:8px 0 0;padding-left:1.2em}.card li{margin-bottom:8px}
+.card strong{font-weight:700}
+/* 몰딩 있음·없음 그림 */
+.mold{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 12px}
+.mold figure{margin:0;background:#fff;border:1px solid var(--faint);border-radius:10px;padding:10px}
+.mold img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--faint)}
+.mold .zoom{display:block;font-size:12px;color:var(--sub);margin:6px 0}
+.mold .note{font-size:14px;margin:8px 0 8px;padding:8px 10px;background:var(--tint);border-radius:6px}
+.mold .note+img{margin-top:4px}
+.mold .src+img{margin-top:10px}
+.mold .src{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.mold figcaption{font-size:14px;margin-top:6px}.mold figcaption b{display:inline;margin:0}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.send{padding:30px 0 60px;border-top:1px solid var(--faint)}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.msg.err{display:block;background:#fef2f2;color:#991b1b}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.saved{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>무몰딩으로 집을 고치신 경험을 여쭙고 싶습니다</h1>
+ <p>안녕하세요, 정채입니다. 서울·분당에서 하이엔드 주거 인테리어를 해 온 두 대표가 동탄에서 새로 시작합니다.</p>
+ <p class="lead">손이 많이 가는 마감으로 집을 고쳐 보신 분의 이야기가 저희에게 가장 귀합니다. 업체를 어떻게 고르셨는지, 두 분이 어떻게 정하셨는지, 살아 보니 어떤지 편하게 적어 주세요. 맞고 틀린 답은 없습니다.</p>
+ <div class="facts"><span>20분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>두 분이 같이 적으셔도, 한 분만 적으셔도 됩니다</span><span>적는 대로 이 기기에 저장되어, 나중에 이어서 쓰실 수 있습니다</span></div>
+</div>
+
+<form id="f" novalidate>
+<section class="part" data-part>
+ <h2>1. 집과 공사</h2>
+ <p class="intro">편하게 답할 수 있는 것만 적어 주세요.</p>
+ <div class="q"><label class="l" for="q_name">어떻게 불러 드리면 될까요?</label><input type="text" id="q_name" name="호칭" maxlength="40" placeholder="예: 김OO 님 부부"></div>
+ <div class="q" data-radio="누가 적었나" data-opts="남편|아내|두 분이 같이"><span class="l">지금 적으시는 분은</span></div>
+ <div class="q"><label class="l" for="q_apt">단지와 평형</label><input type="text" id="q_apt" name="단지·평형" maxlength="80" placeholder="예: 동탄역 OO 34평"></div>
+ <div class="q" data-radio="집에 들어온 방법" data-opts="새로 사서 들어옴|살던 집을 고침|전세·월세"><span class="l">그 집에는</span></div>
+ <div class="q" data-radio="공사한 해" data-opts="2026년|2025년|2024년|2023년|2022년 또는 그 전"><span class="l">공사는 언제 하셨나요?</span></div>
+ <div class="q" data-radio="공사 기간" data-opts="4주 안쪽|5~6주|7~8주|8주 넘게"><span class="l">공사 기간은</span></div>
+ <div class="q" data-check="고친 곳" data-opts="집 전체|욕실|주방|바닥|벽·도배·도장|천장·조명|창호·샷시|붙박이장·수납|중문·현관|시스템 에어컨|발코니 확장" data-other="1"><span class="l">고친 곳 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-radio="전체 공사 금액" data-opts="5천만 원 아래|5천만~8천만 원|8천만~1억 원|1억~1억 5천만 원|1억 5천만~2억 원|2억 원 넘게"><span class="l">전체 공사 금액은 대략 (가전·가구 빼고)</span></div>
+ <div class="q" data-radio="처음 예산과 견주어" data-opts="예산 안에서 끝남|10% 안쪽으로 넘음|10~30% 넘음|30% 넘게 넘음"><span class="l">처음 생각한 예산과 견주면</span></div>
+ <div class="q"><label class="l" for="q_over">예산이 늘었다면, 어디서 늘었나요?</label><textarea id="q_over" name="예산이 늘어난 곳" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>2. 두 분은 어떻게 정하셨나요</h2>
+ <p class="intro">집을 고칠 때는 누가 먼저 꺼내고, 누가 알아보고, 누가 돈을 정하는지가 집집마다 다릅니다. 저희가 상담을 준비할 때 꼭 알고 싶은 부분입니다.</p>
+ <div class="q" data-radio="처음 고치자고 한 사람" data-opts="남편|아내|둘이 같이|그 밖 (부모님 등)"><span class="l">처음 "고치자"고 꺼낸 분은</span></div>
+ <div class="q" data-radio="업체를 알아본 사람" data-opts="남편이 주로|아내가 주로|둘이 나눠서"><span class="l">업체를 주로 알아본 분은</span></div>
+ <div class="q" data-radio="디자인·마감을 정한 사람" data-opts="남편이 주로|아내가 주로|둘이 같이"><span class="l">디자인과 마감(색·자재·조명)을 주로 정한 분은</span></div>
+ <div class="q" data-radio="금액을 정한 사람" data-opts="남편이 주로|아내가 주로|둘이 같이"><span class="l">전체 금액과 계약을 최종으로 정한 분은</span></div>
+ <div class="q" data-check="두 분이 다르게 본 것" data-opts="전체 예산|무몰딩처럼 돈이 더 드는 마감|색·분위기|수납·동선|업체 선택|공사 기간·이사 날짜|딱히 없었다" data-other="1"><span class="l">두 분 생각이 달랐던 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q"><label class="l" for="q_agree">생각이 달랐을 때 무엇으로 맞추셨나요? (예: 업체가 보여 준 그림, 견적을 나눠 본 것, 실제 현장 방문)</label><textarea id="q_agree" name="생각을 맞춘 방법" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>3. 업체는 어떻게 고르셨나요</h2>
+ <div class="q" data-check="업체를 찾은 곳" data-opts="지인 소개|회사 동료|동네 카페·맘카페|네이버 블로그|인스타그램|유튜브|오늘의집|부동산 소개|브랜드 매장 (LX·한샘 등)" data-other="1"><span class="l">업체를 어디서 찾으셨나요?</span></div>
+ <div class="q" data-radio="견적 받은 곳 수" data-opts="1곳|2곳|3곳|4곳 넘게"><span class="l">견적은 몇 곳에서 받으셨나요?</span></div>
+ <div class="q" data-check="견적에서 확인한 것" data-opts="공정별로 나눈 금액|자재 이름·품번·규격|평면도·3D 그림|공정표 (날짜별)|추가금이 생기는 경우|하자 보수 기간·방법|업체가 한 비슷한 현장 사진|직접 가 본 현장"><span class="l">견적을 견줄 때 꼼꼼히 보신 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q"><label class="l" for="q_pick">마지막에 그 업체를 고른 가장 큰 까닭</label><textarea id="q_pick" name="그 업체를 고른 까닭" maxlength="1000"></textarea></div>
+ <div class="q"><label class="l" for="q_drop">떨어뜨린 업체는 무엇 때문이었나요?</label><textarea id="q_drop" name="다른 업체를 뺀 까닭" maxlength="1000"></textarea></div>
+ <div class="q" data-radio="업체 사무실 방문" data-opts="여러 번 갔다|한 번 갔다|가지 않았다 (집이나 온라인으로만)"><span class="l">계약 전에 업체 사무실에 가 보셨나요?</span></div>
+ <div class="q" data-radio="사무실이 필요했나" data-opts="꼭 있어야 믿음이 간다|있으면 좋지만 꼭은 아니다|상관없다"><span class="l">1억 원 넘는 공사라면, 업체가 동네에 사무실을 두고 있어야 할까요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>4. 무몰딩, 해 보니 어떠셨나요</h2>
+ <div class="q" data-radio="무몰딩 종류" data-opts="무몰딩 (벽이 천장에 바로 닿음)|마이너스 몰딩 (가는 홈)|곳에 따라 섞음|잘 모르겠다"><span class="l">어떤 방식으로 하셨나요?</span></div>
+ <div class="q" data-check="무몰딩을 고른 까닭" data-opts="선이 깔끔해서|라인 조명·매입등을 넣으려고|사진·레퍼런스에서 보고|업체가 권해서|주변에서 많이 해서|집값·되팔 때를 생각해서" data-other="1"><span class="l">무몰딩을 고른 까닭 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-check="같이 한 디자인 공사" data-opts="라인 조명|마그네틱 조명|매입등 (다운라이트)|간접 조명 (우물천장 등)|히든 도어·문틀 없는 문|걸레받이 없애거나 숨김|도장 (페인트) 벽|천장 에어컨 매립|커튼 박스 매입" data-other="1"><span class="l">무몰딩과 함께 하신 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-radio="무몰딩으로 더 든 돈" data-opts="잘 모르겠다 (나눠 받지 않음)|100만 원 안쪽|100만~300만 원|300만~500만 원|500만~1천만 원|1천만 원 넘게"><span class="l">무몰딩(과 함께 한 천장 공사) 때문에 더 든 돈은 대략</span></div>
+ <div class="q" data-scale="무몰딩의 값어치" data-ends="돈만 더 들었다|다시 해도 꼭 한다"><span class="l">살아 보니, 무몰딩은 그 돈만큼 값어치가 있었나요?</span></div>
+ <div class="q" data-check="살아 보니 생긴 일" data-opts="벽과 천장 사이 실금·크랙|도배·도장이 들뜨거나 갈라짐|모서리 틈이 벌어짐|먼지가 쌓이는 곳이 생김|조명 고장·교체가 어려움|아무 일 없었다" data-other="1"><span class="l">살면서 생긴 일 (여러 개 골라도 됩니다)</span></div>
+ <div class="q"><label class="l" for="q_mold">무몰딩을 고민하는 사람에게 해 주고 싶은 말 (이건 꼭 확인하라, 이건 안 해도 된다 등)</label><textarea id="q_mold" name="무몰딩 조언" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>5. 살아 보니</h2>
+ <div class="q" data-scale="전체 만족" data-ends="아쉽다|아주 만족"><span class="l">고친 집, 전체로 얼마나 만족하세요?</span></div>
+ <div class="q"><label class="l" for="q_best">가장 잘했다 싶은 것</label><textarea id="q_best" name="가장 잘한 것" maxlength="1000"></textarea></div>
+ <div class="q"><label class="l" for="q_regret">다시 한다면 바꾸고 싶은 것</label><textarea id="q_regret" name="다시 한다면 바꿀 것" maxlength="1000"></textarea></div>
+ <div class="q" data-radio="하자·AS" data-opts="하자가 없었다|하자가 있었고 업체가 잘 고쳐 줬다|하자가 있었는데 고치는 데 애먹었다|하자가 있었는데 아직 못 고쳤다"><span class="l">끝나고 하자와 AS는</span></div>
+ <div class="q"><label class="l" for="q_as">하자·AS 이야기가 있다면 (무엇이, 언제, 어떻게)</label><textarea id="q_as" name="하자·AS 이야기" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>6. 정채의 방식을 보시면</h2>
+ <div class="card"><b>정채는 이렇게 일하려고 합니다</b>
+  <ol>
+   <li><strong>미팅 전에 집부터 살펴봅니다.</strong> 단지의 평면도와 그동안의 누수·결로 이야기를 먼저 찾아, 고쳐야 할 곳 목록을 들고 갑니다.</li>
+   <li><strong>값을 두 갈래로 나눠 정합니다.</strong> 철거·설비·전기·목공처럼 집의 바탕은 계약 때 값을 묶어 나중에 늘지 않게 합니다. 마감재·조명·가구는 기본안 값을 먼저 보여 드리고, 더 하고 싶으신 만큼만 더합니다.</li>
+   <li><strong>들어가는 것과 빠지는 것을 계약 전에 글로 남깁니다.</strong> 뜯어 봐야 아는 일은 "많아야 얼마까지"를 미리 적어 둡니다.</li>
+   <li><strong>공사 중에는 앱으로 보여 드립니다.</strong> 매일 사진과 일정, 바뀐 것이 있으면 바뀐 값을 앱에서 보실 수 있습니다.</li>
+   <li><strong>끝나고도 다시 찾아갑니다.</strong> 1개월·3개월·12개월에 집 전체를 청소하고 점검합니다.</li>
+  </ol></div>
+ <div class="q" data-scale="이런 방식이면 믿을 수 있을까" data-ends="별로 믿음이 안 간다|이러면 믿고 맡기겠다"><span class="l">그때 이런 업체가 있었다면 믿고 맡기셨을 것 같나요?</span></div>
+ <div class="q" data-check="가장 믿음이 가는 것" data-opts="미팅 전에 집부터 살펴봄|바탕 공사 값을 계약 때 묶음|계약 전에 글로 남김|공사 중 앱으로 보여 줌|끝나고 다시 찾아옴"><span class="l">그중 가장 믿음이 가는 것 (두 개까지 골라 주세요)</span></div>
+ <div class="q" data-check="첫 미팅에서 보고 싶은 근거" data-opts="우리 단지의 하자·누수 이력|비슷한 평형 실제 공사 금액|자재별 등급과 값 차이|공정표와 공정별 기간|3D 그림|시공한 집 직접 방문|하자 보수 기록" data-other="1"><span class="l">첫 미팅에서 이런 걸 보여 주면 마음이 기울겠다 싶은 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q"><label class="l" for="q_eng">엔지니어로서, 인테리어 업체에 "이건 숫자나 근거로 보여 달라" 싶었던 것</label><textarea id="q_eng" name="근거로 보고 싶은 것" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>7. 마지막으로</h2>
+ <div class="q"><label class="l" for="q_note">저희에게 하고 싶은 말 (하이엔드 인테리어를 해 본 사람으로서 바라는 것, 아쉬웠던 것 무엇이든)</label><textarea id="q_note" name="하고 싶은 말" maxlength="2000"></textarea></div>
+ <div class="q" data-radio="더 여쭤봐도 될까" data-opts="네, 괜찮습니다|아니요"><span class="l">답을 읽고 궁금한 것이 생기면 한두 가지 더 여쭤봐도 될까요?</span></div>
+ <div class="q" data-radio="집 구경" data-opts="네, 한번 와 보셔도 됩니다|사진이면 괜찮습니다|아니요"><span class="l">괜찮으시다면, 고친 집을 한번 보여 주실 수 있을까요? (나중에 따로 여쭙겠습니다)</span></div>
+ <div class="q"><label class="l" for="q_tel">연락처</label><span class="h">감사의 마음을 담아 소정의 선물을 전달하고자 합니다. 010-0000-0000 처럼 적어 주세요.</span><input type="tel" id="q_tel" name="연락처" maxlength="13" inputmode="numeric" autocomplete="tel" pattern="01[0-9]-[0-9]{3,4}-[0-9]{4}" placeholder="010-0000-0000"></div>
+</section>
+
+<div class="send">
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 회사 방향을 정하는 데에만 씁니다. 이름과 연락처는 밖에 내지 않고, 다른 곳에 넘기지 않습니다. 이에 동의합니다.</span></label>
+ <button class="btn" type="submit" id="go">답 보내기</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+
+<script>
+{
+const URL_ = 'https://ovfwranulqnuxtwuqqdw.supabase.co', KEY = 'sb_publishable_mBt4vdtprHIskTYw4jxuEg_lxl5XgEA';
+const WHO = '15f61aac', STORE = 'jc-iv-' + WHO;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let n = 0;
+const opt = (type, name, v) => { const id = 'o' + (++n); return '<label for="' + id + '"><input type="' + type + '" id="' + id + '" name="' + esc(name) + '" value="' + esc(v) + '">' + esc(v) + '</label>'; };
+for (const q of $$('[data-radio]')) q.insertAdjacentHTML('beforeend', '<div class="opts" role="radiogroup">' + q.dataset.opts.split('|').map((v) => opt('radio', q.dataset.radio, v)).join('') + '</div>');
+for (const q of $$('[data-check]')) {
+  q.insertAdjacentHTML('beforeend', '<div class="opts">' + q.dataset.opts.split('|').map((v) => opt('checkbox', q.dataset.check, v)).join('') + '</div>'
+    + (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(q.dataset.check) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : ''));
+}
+for (const q of $$('[data-scale]')) {
+  const e = q.dataset.ends.split('|');
+  q.insertAdjacentHTML('beforeend', '<div class="opts scale" role="radiogroup">' + [1, 2, 3, 4, 5].map((v) => opt('radio', q.dataset.scale, String(v))).join('') + '</div><div class="ends"><span>1 ' + esc(e[0]) + '</span><span>5 ' + esc(e[1]) + '</span></div>');
+}
+
+/* "두 개까지" 고르기 */
+const two = $$('input[name="가장 믿음이 가는 것"]');
+for (const b of two) b.addEventListener('change', () => { if (two.filter((x) => x.checked).length > 2) b.checked = false; });
+
+const form = $('#f');
+function answers() {
+  const a = {};
+  for (const el of form.elements) {
+    if (!el.name || el.id === 'agree') continue;
+    if ((el.type === 'radio' || el.type === 'checkbox')) { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
+    else if (el.value.trim()) a[el.name] = el.value.trim();
+  }
+  return a;
+}
+function progress() {
+  const qs = $$('.q', form), done = qs.filter((q) => $$('input,textarea', q).some((el) => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim())).length;
+  $('#pg').textContent = done + ' / ' + qs.length; $('#pgb').style.width = (100 * done / qs.length) + '%';
+}
+let t = 0;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify({ a: answers(), at: Date.now() })); $('#sv').textContent = '저장됨'; } catch (e) { $('#sv').textContent = ''; } }, 400); progress(); }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { s = null; }
+  if (!s || !s.a) return;
+  for (const el of form.elements) {
+    if (!el.name || !(el.name in s.a)) continue;
+    const v = s.a[el.name];
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
+  }
+}
+$('#q_tel').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); });
+form.addEventListener('input', save); form.addEventListener('change', save);
+load(); progress();
+
+/* 보내기: presurveys 에 넣기만 한다 (읽기는 관리자만). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049) */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#msg'), go = $('#go');
+  if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
+  const a = answers();
+  if (a['연락처'] && !/^01[0-9]-[0-9]{3,4}-[0-9]{4}$/.test(a['연락처'])) { m.className = 'msg err'; m.textContent = '연락처는 010-0000-0000 처럼 적어 주세요.'; $('#q_tel').focus(); return; }
+  if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 골라 주셔도 큰 도움이 됩니다.'; return; }
+  go.disabled = true; go.textContent = '보내는 중…';
+  const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || '메일 인터뷰')).slice(0, 60), phone: a['연락처'] || '메일 인터뷰', complex: (a['단지·평형'] || '무몰딩 공사 경험').slice(0, 120), home_type: null, unit: null,
+    payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, note: a['하고 싶은 말'] || '' } };
+  try {
+    const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (!r.ok) throw new Error(r.status);
+    m.className = 'msg ok'; m.textContent = '잘 받았습니다. 시간 내어 적어 주셔서 정말 감사합니다. 고치시고 싶은 답이 있으면 다시 보내셔도 됩니다.';
+    go.textContent = '다시 보내기'; go.disabled = false;
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적으신 답은 이 기기에 남아 있습니다.';
+    go.textContent = '답 보내기'; go.disabled = false;
+  }
+});
+}
+</script>
+</body>
+</html>
