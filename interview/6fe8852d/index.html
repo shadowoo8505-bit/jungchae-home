@@ -74,6 +74,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 .saved{font-size:13px;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="../taste/taste.css">
 </head>
 <body>
 <header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
@@ -153,8 +154,26 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <div class="q"><label class="l" for="q_trust">셀프를 고민하는 사람이 업체에 맡기려면 무엇이 있어야 할까요?</label><textarea id="q_trust" name="맡기게 하려면" maxlength="1000"></textarea></div>
 </section>
 
+<section class="part" data-part data-jc-base="방향·취향">
+ <h2>7. 정채가 가려는 방향, 그리고 취향 찾기</h2>
+ <div class="card"><b>공사비를 두 갈래로 나눠 보여 드립니다</b>정채라는 이름의 두 글자가 곧 일하는 방식입니다.
+  <ul><li><strong>正 바르게</strong>: 철거·설비·전기·목공. 집을 재서 정하고, 계약 때 값을 묶습니다.</li>
+  <li><strong>彩 아름답게</strong>: 마감재·조명·가구. 기본안 값을 먼저 보여 드리고, 고르시는 만큼만 오르내립니다.</li></ul>
+  <figure class="cost" aria-label="공사비 구조: 바르게는 계약 때 묶고, 아름답게는 기본안에서 고르시는 만큼 오르내림"><div class="cbar"><div class="cseg cfix"><span class="ct"><i>正</i>바르게</span><span class="cw">철거·설비·전기·목공</span><span class="cv">계약 때 값을 묶음</span></div><div class="cseg cbase"><span class="ct"><i>彩</i>아름답게</span><span class="cw">마감재·조명·가구</span><span class="cv">기본안 값</span></div><div class="cseg cflex"><span class="cv">− 고르시는 만큼 +</span></div></div><div class="cnote"><span class="cli"><span class="ckey cfixk"></span>여기까지는 계약 금액 그대로</span><span class="cli"><span class="ckey cflexk"></span>고르실 때마다 합계를 보여 드림</span></div><figcaption>뜯어 봐야 아는 일(방수층·배관·바닥 들뜸)은 바르게 쪽에 항목·단가·많아야 얼마까지를 계약 전에 적어 둡니다.</figcaption></figure></div>
+ <div class="q" data-scale="바르게·아름답게로 나눈 견적" data-ends="별로|아주 좋다"><span class="l">공사비를 이렇게 둘로 나눠 보여 드리는 것은 어떠세요?</span></div>
+ <div class="q" data-radio="공사 때 돈이 늘어난 쪽" data-opts="바르게 쪽 (철거·설비·전기·목공)|아름답게 쪽 (마감재·조명·가구)|둘 다 비슷하게|늘어나지 않았다"><span class="l">집을 고치실 때 생각보다 돈이 더 든 쪽은 어디였나요?</span></div>
+ <div class="q" data-radio="더 돈을 쓰고 싶은 쪽" data-opts="살기 편한 집 (냄새·소리·결로·수납)|보기 좋은 집 (디자인·자재·조명)|둘 다 비슷하게"><span class="l">같은 돈이라면 어느 쪽에 더 쓰고 싶으세요?</span></div>
+ <div class="q"><label class="l" for="q_jc_split">이렇게 나누면 좋을 점이나, 헷갈리거나 걱정되는 점</label><textarea id="q_jc_split" name="바르게·아름답게 의견" maxlength="800"></textarea></div>
+ <p class="intro" style="margin-top:26px"><b>취향 찾기, 한번 해 보세요.</b> 상담 때는 공간마다 수십 장의 사진으로 합니다. 여기서는 거실 사진 가운데 분위기 8가지를 2장씩, 16장으로 줄였습니다. 세 번만 골라 보세요. 사진은 여러 인테리어 업체가 시공한 참고 사진입니다.</p>
+ <div class="demo" id="demo" aria-live="polite"></div>
+ <div class="q" data-scale="취향 찾기가 도움이 될까" data-ends="별로|아주 도움"><span class="l">이런 방식이 내 취향을 정리하는 데 도움이 될 것 같으세요?</span></div>
+ <div class="q" data-radio="취향 찾기가 업체 고르기에 주는 영향" data-opts="이런 상담을 하는 업체를 고르겠다|조금 끌리지만 결정은 다른 것으로|별 영향 없다"><span class="l">업체를 고를 때 이런 상담이 있다면</span></div>
+ <div class="q" data-check="취향 찾기 뒤에 받고 싶은 것" data-opts="공간별 취향 정리 글|고른 것에 맞는 자재 샘플 목록|우리 집 평면에 넣은 3D 그림|그 취향의 예산 범위|비슷한 집 시공 사례" data-other="1"><span class="l">고르고 나서 무엇을 받으면 좋을까요?</span></div>
+ <div class="q"><label class="l" for="q_jc_taste">아쉽거나 불편할 것 같은 점</label><textarea id="q_jc_taste" name="취향 찾기 의견" maxlength="1000"></textarea></div>
+</section>
+
 <section class="part" data-part>
- <h2>7. 마지막으로</h2>
+ <h2>8. 마지막으로</h2>
  <div class="q"><label class="l" for="q_note">셀프로 고치려는 사람이나 저희에게 하고 싶은 말</label><textarea id="q_note" name="하고 싶은 말" maxlength="2000"></textarea></div>
  <div class="q" data-radio="더 여쭤봐도 될까" data-opts="네, 괜찮습니다|아니요"><span class="l">답을 읽고 궁금한 것이 생기면 한두 가지 더 여쭤봐도 될까요?</span></div>
  <div class="q" data-radio="사진 보여 주기" data-opts="네, 수리 전후 사진을 보여 줄 수 있다|아니요"><span class="l">괜찮으시다면, 그 욕실의 수리 전후 사진을 나중에 보여 주실 수 있을까요?</span></div>
@@ -199,6 +218,7 @@ function answers() {
     if ((el.type === 'radio' || el.type === 'checkbox')) { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
     else if (el.value.trim()) a[el.name] = el.value.trim();
   }
+  if (window.jcTaste && window.jcTaste.done) a['취향 찾기 체험 결과'] = window.jcTaste.say;
   return a;
 }
 function progress() {
@@ -244,5 +264,6 @@ form.addEventListener('submit', async (e) => {
 });
 }
 </script>
+<script src="../taste/taste.js" defer></script>
 </body>
 </html>
