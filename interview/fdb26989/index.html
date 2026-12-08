@@ -10,10 +10,11 @@
 <!--
   메일 인터뷰 페이지 2판 (2026-12-08 고문). 대상: 15f61aac(1판)에 답한 부부. 1판은 그대로 두고(답이 이미 들어옴) 새 주소로 2판을 보낸다.
   1판 답에서 비거나 '부분'으로 남은 마스터 지도 13판의 칸: c2 업체 찾기(아내분), c4 미팅 횟수, c5 집을 먼저 볼 때 한 것·진단 값어치·하자 걱정 출처,
-  c3·c6 수익 %·처음 예산·바르게 쪽 늘어난 돈, c21 몰딩(1판에서 '잘 모르겠다' → 사진으로 다시), c8·c10 후드, c16 취향(호텔↔재팬디 흔들림, 두 분 각각),
+  c3·c6 수익 %·처음 예산·바르게 쪽 늘어난 돈, c21 몰딩 설명·값 차이(1판에서 종류는 '잘 모르겠다', 사진은 설명용), c8·c10 후드, c16 취향(호텔↔재팬디 흔들림, 두 분 각각),
   c7 잔금~입주, c25 몰라서 못 물은 것, c22 재작업·AS. 그림: 취향 세트 사진(../taste), 몰딩 사진(../fed0dc58/img), 공사비 두 갈래 그림(taste.css), 진단 한 장 예시.
   주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음). 페이지 안에 대상자의 개인 정보를 적지 않는다.
   답은 presurveys (kind 'interview'). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
+  1판에서 이미 물은 것(예산이 늘어난 곳, 몰딩 종류, 취향 찾기 체험, 하자·AS 이야기 등)은 다시 묻지 않는다 (12-08 고문).
 -->
 <style>
 :root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
@@ -148,20 +149,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
   <figure class="cost" aria-label="공사비 구조: 바르게는 계약 때 묶고, 아름답게는 기본안에서 고르시는 만큼 오르내림"><div class="cbar"><div class="cseg cfix"><span class="ct"><i>正</i>바르게</span><span class="cw">철거·설비·전기·목공</span><span class="cv">계약 때 값을 묶음</span></div><div class="cseg cbase"><span class="ct"><i>彩</i>아름답게</span><span class="cw">마감재·조명·가구</span><span class="cv">기본안 값</span></div><div class="cseg cflex"><span class="cv">− 고르시는 만큼 +</span></div></div><div class="cnote"><span class="cli"><span class="ckey cfixk"></span>여기까지는 계약 금액 그대로</span><span class="cli"><span class="ckey cflexk"></span>고르실 때마다 합계를 보여 드림</span></div><figcaption>지난번에 "공사 때 돈이 늘어난 쪽은 바르게 쪽"이라고 하셨습니다. 저희가 계약 때 값을 묶으려는 바로 그쪽입니다.</figcaption></figure></div>
  <div class="q" data-radio="처음 예산" data-opts="5천만 원 아래|5천만~6천만 원|6천만~7천만 원|7천만~8천만 원|8천만 원 넘게"><span class="l">처음에 생각하신 예산은 얼마쯤이었나요?</span></div>
  <div class="q" data-radio="바르게 쪽에서 늘어난 돈" data-opts="100만 원 안쪽|100만~300만 원|300만~500만 원|500만 원 넘게|잘 모르겠다"><span class="l">바르게 쪽(철거·설비·전기·목공)에서 늘어난 돈은 얼마쯤이었나요?</span></div>
- <div class="q" data-check="늘어난 공정" data-opts="철거|설비 (배관·방수)|전기|목공|뜯어 보니 나온 문제|그 밖" ><span class="l">어느 공정에서 늘었나요? (여러 개 골라도 됩니다)</span></div>
  <div class="q" data-check="늘어난 까닭" data-opts="뜯어 보니 문제가 있었다|우리가 더 하기로 했다|처음 견적에 빠져 있었다|자재 값이 올랐다|업체가 더 권했다" data-other="1"><span class="l">왜 늘었나요?</span></div>
  <div class="q" data-radio="예산 안에서 끝난 까닭" data-opts="처음부터 여유를 두었다|다른 데서 줄였다|늘어난 만큼 업체가 맞춰 줬다|그 밖"><span class="l">그래도 예산 안에서 끝난 것은</span></div>
 </section>
 
 <section class="part" data-part>
  <h2>5. 천장과 벽이 만나는 곳</h2>
- <p class="intro">지난번에 무몰딩 종류를 "잘 모르겠다"고 하셨습니다. 저희 질문이 어려웠던 것 같아 사진으로 다시 여쭙니다. 아래 세 가지 가운데 우리 집 거실은 어느 쪽에 가까운가요?</p>
+ <p class="intro">지난번에 무몰딩 종류를 "잘 모르겠다"고 하셨습니다. 저희 질문이 어려웠던 것 같아, 세 가지 방식을 사진으로 보여 드립니다. 이번에는 종류 말고, 공사 때 어떤 이야기를 들으셨는지 여쭙니다.</p>
  <div class="mold">
   <figure><img src="../fed0dc58/img/mold_room.webp" width="720" height="405" alt="천장과 벽 사이에 장식 띠를 두른 침실" loading="lazy"><img src="../fed0dc58/img/mold.webp" width="720" height="405" alt="벽 위에 두른 장식 띠(몰딩)를 가까이 본 모습" loading="lazy"><figcaption><b>① 몰딩</b> · 천장과 벽 사이에 띠를 둘러 이음매를 가립니다. 가장 흔한 방식입니다.</figcaption><small class="src">참고 사진 · 로멘토디자인</small></figure>
   <figure><img src="../fed0dc58/img/nomold_room.webp" width="720" height="405" alt="띠 없이 벽이 천장에 바로 붙은 거실" loading="lazy"><img src="../fed0dc58/img/nomold.webp" width="720" height="405" alt="띠 없이 벽 판이 천장에 바로 닿은 모서리를 가까이 본 모습" loading="lazy"><figcaption><b>② 무몰딩</b> · 띠를 없애 벽이 천장에 바로 붙어 보입니다.</figcaption><small class="src">참고 사진 · 일하다디자인</small></figure>
   <figure><img src="../fed0dc58/img/minus_room.webp" width="720" height="405" alt="마이너스 몰딩으로 마감한 주방과 거실" loading="lazy"><img src="../fed0dc58/img/minus.webp" width="720" height="405" alt="벽 위 끝을 안으로 파 홈을 낸 천장 모서리를 가까이 본 모습" loading="lazy"><figcaption><b>③ 마이너스 몰딩</b> · 띠 대신 가는 홈을 안으로 파 넣어 그림자 선이 생깁니다.</figcaption><small class="src">참고 사진 · 인테리어쇼</small></figure>
  </div>
- <div class="q" data-radio="우리 집 거실 천장 모서리" data-opts="① 몰딩|② 무몰딩|③ 마이너스 몰딩|방마다 다르다|사진으로 봐도 잘 모르겠다"><span class="l">우리 집 거실은</span></div>
  <div class="q" data-radio="몰딩 설명을 들었나" data-opts="업체가 세 가지를 견줘 설명해 줬다|업체가 하나만 권했다|우리가 먼저 말했다|이야기가 없었다"><span class="l">공사 때 업체와 몰딩 이야기를 하셨나요?</span></div>
  <div class="q" data-radio="몰딩에 따라 달라진 돈" data-opts="견적에 따로 적혀 있었다|말로 들었다|들은 적 없다"><span class="l">②·③처럼 하면 천장 목공이 더해져 돈이 더 듭니다. 그 차이를 들어 보셨나요?</span></div>
 </section>
@@ -180,9 +179,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <div class="q" data-imgpick="남편분이 마음이 가는 사진" data-imgs="e1:호텔처럼 고급스러운 마감|e2:호텔처럼 고급스러운 마감|d1:덜어 내고 낮게 앉힌 재팬디|d2:덜어 내고 낮게 앉힌 재팬디"><span class="l">남편분이 고르신다면</span></div>
  <div class="q" data-imgpick="아내분이 마음이 가는 사진" data-imgs="e1:호텔처럼 고급스러운 마감|e2:호텔처럼 고급스러운 마감|d1:덜어 내고 낮게 앉힌 재팬디|d2:덜어 내고 낮게 앉힌 재팬디"><span class="l">아내분이 고르신다면</span></div>
  <div class="q"><label class="l" for="q_sway">재팬디 쪽으로 마음이 흔들렸던 것은 무엇 때문이었나요? (나무 색, 낮은 가구, 비어 있는 느낌 등)</label><textarea id="q_sway" name="재팬디로 흔들린 까닭" maxlength="800"></textarea></div>
- <p class="intro" style="margin-top:26px"><b>지난번에 안 해 보신 분이 한번 해 보세요.</b> 거실 사진 가운데 분위기 8가지를 2장씩, 16장에서 세 번만 고르면 됩니다. 사진은 여러 인테리어 업체가 시공한 참고 사진입니다.</p>
- <div class="demo" id="demo" aria-live="polite"></div>
- <div class="q" data-radio="두 분 취향이 같은가" data-opts="거의 같다|비슷하지만 조금 다르다|꽤 다르다"><span class="l">두 분의 결과를 견주어 보니</span></div>
 </section>
 
 <section class="part" data-part>
@@ -197,7 +193,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <p class="intro">"일반인은 몰라서 못 묻는 것이 많다"고 하셨습니다. 저희가 먼저 알려 드릴 목록을 만들려고 합니다.</p>
  <div class="q" data-check="미리 알았으면 좋았을 것" data-opts="공정 순서와 공정별 기간|자재 등급에 따른 값 차이|추가금이 생기는 조건|하자 보수 기간과 범위|후드·환기 같은 설비 크기|콘센트·스위치 자리|가전·가구 치수 맞추기|단지 공사 규정·이웃 동의|공사 중 집에 와 봐도 되는지" data-other="1"><span class="l">공사가 끝나고 보니 "미리 알았으면 좋았을 것" (여러 개 골라도 됩니다)</span></div>
  <div class="q"><label class="l" for="q_unknown">그 가운데 하나만 꼽는다면, 무엇이고 왜인가요?</label><textarea id="q_unknown" name="가장 미리 알고 싶었던 것" maxlength="800"></textarea></div>
- <div class="q" data-radio="재작업까지 걸린 날" data-opts="알린 다음 날|2~3일 뒤|일주일쯤 뒤|그보다 늦게"><span class="l">도배 하자를 알리신 뒤, 업체는 며칠 만에 와서 고쳤나요?</span></div>
  <div class="q" data-radio="하자 보수 기간 안내" data-opts="계약서에 적혀 있었다|말로 들었다|들은 적 없다"><span class="l">하자를 몇 년까지 봐 주는지 들으셨나요?</span></div>
 </section>
 
