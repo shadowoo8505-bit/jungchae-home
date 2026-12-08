@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../kit.css">
 <!--
   대표용 현장 기록지 (2026-12-04 고문). 한 대표가 집을 사려는 손님으로 부동산에 가서 집 한 곳을 보고, 우리 고객이 겪는 과정을 직접 겪고 적는다.
-  질문 출처: 인터뷰 지도 시장 축 (m1 집 상태, m2 수리 수요, m3 값 차이, m4 잔금·입주, m5 사는 사람, m6 업체 소개, m7 공사 업체, m9 손님으로 겪은 것)
+  질문 출처: 인터뷰 지도 시장 축 (m1 집 상태, m2 수리 수요, m3 값 차이, m4 잔금·입주, m5 사는 사람, m6 업체 소개, m7 공사 업체, m9 손님으로 겪은 것. 12-08 창호 칸 더함: c19 창 교체, 한 동 세기 셋째 동까지)
   과 고객 축 c1·c6·c7 (docs/고객조사/동탄_조사_지도.json). 주소를 아는 사람만 연다 (noindex, robots.txt). 답은 presurveys (kind 'interview'), 공통 동작은 ../kit.js.
 -->
 </head>
@@ -66,6 +66,9 @@
  <div class="q" data-t="m1" data-check="샷시에서 본 것" data-opts="닫아도 틈새 바람|잠금 헐거움·잘 안 닫힘|레일·바퀴 뻑뻑함|고무(모헤어) 삭음|창틀 아래 결로 물자국|유리 사이 김 서림|홑유리|복층유리|로이유리 표기 있음"><span class="l">샷시에서 본 것</span><span class="h">유리 모서리 스티커나 창틀 안쪽에 상표·제조 연도가 있는지 봅니다.</span></div>
  <div class="q"><label class="l" for="q_sash">샷시 메모 (상표, 창 개수, 거실 이중창인지)</label><input type="text" id="q_sash" name="샷시 메모" maxlength="200" placeholder="예: KCC 원래 것 2015, 거실 이중창, 창 9개"></div>
 
+ <div class="q" data-t="c19" data-radio="이 집 샷시 판단" data-opts="바꿔야 한다|거실만 바꾸면 된다|안 바꿔도 된다|모르겠다"><span class="l">이 집 샷시, 바꿔야 하나</span><span class="h">12-08 더함. 12/12 회의에서 창호를 기본 묶음에 넣을지 정하는 근거입니다.</span></div>
+ <div class="q" data-t="c19" data-check="샷시를 바꿀 까닭" data-opts="결로·곰팡이|틈새 바람·추위|바깥 소리|잠금·레일 고장|홑유리|모양·색이 낡아 보임|확장부 창이 약함"><span class="l">바꾼다면 까닭</span></div>
+
  <h3 class="sub">결로·곰팡이·누수</h3>
  <div class="q" data-t="m1" data-check="결로·곰팡이 자리" data-opts="안방 창가|작은방 외벽 모서리|확장한 발코니 쪽 벽·천장|붙박이장 뒤|욕실 천장|현관·신발장|주방 창 주변|천장 누수 얼룩"><span class="l">결로·곰팡이 자리</span><span class="h">새 도배나 가구로 가려졌으면 모서리 걸레받이 위, 장 안쪽 벽을 봅니다. 새 도배 냄새가 나면 덮은 것일 수 있습니다.</span></div>
  <div class="q" data-radio="결로 정도" data-opts="없음|자국만 (닦으면 됨)|도배 들뜸·검은 곰팡이|단열 보강이 필요해 보임"><span class="l">결로 정도</span></div>
@@ -104,7 +107,10 @@
  <h3 class="sub">단지 둘러보기 (들어가고 나오는 길에)</h3>
  <div class="q" data-t="m1" data-check="단지에서 본 균열·흔적" data-opts="외벽 가로·세로 금|외벽 도색 들뜸|복도·계단 벽 금|지하주차장 천장·벽 금|지하주차장 백화 (흰 줄)·물 떨어짐|옥상·최상층 누수 이야기|현관 앞 바닥 금|보수 공사 흔적 (금 메운 자국)"><span class="l">단지에서 본 균열·흔적</span><span class="h">지하주차장 천장과 기둥 이음, 엘리베이터 앞 복도 벽이 잘 보입니다. 머리카락 굵기 금은 흔하고, 물이 배어 나오거나 하얀 자국이 흘러내린 금을 따로 적습니다.</span></div>
  <div class="q" data-t="m1"><span class="l">한 동 세어 보기: 샷시 새것인 집</span><span class="h">본 집이 있는 동을 밖에서 올려다보고 셉니다. 프레임 색이 하얗게 새것이거나 유리·창 모양이 다른 집을 새 샷시로 보고, 그 집은 올수리한 집으로 칩니다.</span>
+  <span class="h">다른 동도 두 개까지 더 세면 비율이 덜 흔들립니다 (남쪽 앞면만 세도 됩니다). 합쳐서 계산합니다.</span>
   <div class="two"><label>센 세대 수<input type="number" id="c_all" name="한 동 센 세대" min="0" max="400" inputmode="numeric"></label><label>샷시 새것 세대<input type="number" id="c_new" name="한 동 샷시 새것 세대" min="0" max="400" inputmode="numeric"></label></div>
+  <div class="two"><label>둘째 동 센 세대<input type="number" id="c_all2" name="둘째 동 센 세대" min="0" max="400" inputmode="numeric"></label><label>둘째 동 샷시 새것<input type="number" id="c_new2" name="둘째 동 샷시 새것 세대" min="0" max="400" inputmode="numeric"></label></div>
+  <div class="two"><label>셋째 동 센 세대<input type="number" id="c_all3" name="셋째 동 센 세대" min="0" max="400" inputmode="numeric"></label><label>셋째 동 샷시 새것<input type="number" id="c_new3" name="셋째 동 샷시 새것 세대" min="0" max="400" inputmode="numeric"></label></div>
   <input type="text" id="c_rate" name="한 동 올수리 추정" readonly class="other" placeholder="올수리 비율과 남은 집 (자동)">
   <span class="h" style="margin-top:6px">샷시가 원래 것인 집은 앞으로 올수리할 수 있는 집, 곧 우리 시장입니다. 단지 세대 수에 이 비율을 곱하면 단지 하나의 남은 시장이 나옵니다.</span>
   <input type="number" id="c_total" name="단지 전체 세대 (알면)" min="0" max="5000" inputmode="numeric" class="other" placeholder="단지 전체 세대 수 (알면)">
@@ -129,6 +135,7 @@
  <div class="stage">사면 얼마 들까 · 잔금과 입주</div>
  <h2>손님으로서 묻기</h2>
  <div class="q" data-t="m2"><span class="l">고치려면 얼마 드는지</span><span class="say">이 집 사면 좀 고쳐서 들어가야 할 것 같은데, 보통 얼마나 들어요? 이 단지 분들은 어디까지 고치세요?</span><textarea name="중개사가 말한 수리비" maxlength="600"></textarea></div>
+ <div class="q" data-t="c19"><span class="l">이 단지 샷시 이야기</span><span class="say">이 단지는 샷시 바꾼 집이 많아요? 바꾼 집은 더 잘 나가요? 겨울에 결로 얘기 많이 나와요?</span><textarea name="중개사가 말한 샷시 이야기" maxlength="600" placeholder="많이 바꾸는지, 바꾼 집 값 차이, 결로·추위 불평, 많이 가는 샷시 업체가 어느 동네인지"></textarea></div>
  <div class="q" data-t="m3"><span class="l">고친 집과 값 차이</span><span class="say">고친 집은 얼마나 더 비싸요? 차라리 고친 집을 사는 게 나을까요?</span><textarea name="고친 집 값 차이" maxlength="500"></textarea></div>
  <div class="q" data-t="m4"><span class="l">잔금부터 입주까지</span><span class="say">고치고 들어가려면 잔금하고 입주를 얼마나 띄워야 해요? 잔금 전에 공사 들어갈 수 있게 집주인이 해 주기도 하나요?</span><textarea name="잔금부터 입주까지" maxlength="600"></textarea></div>
  <div class="q" data-t="c7"><span class="l">공사하는 동안 지낼 곳</span><span class="say">공사하는 동안은 다들 어디서 지내세요?</span><textarea name="공사 중 지낼 곳" maxlength="400" placeholder="예: 단기 임대, 처가, 레지던스"></textarea></div>
@@ -142,7 +149,8 @@
  <div class="q" data-t="m9" data-radio="인테리어 이야기를 먼저 꺼낸 쪽" data-opts="중개사가 먼저 꺼냈다|내가 물어서 나왔다|끝까지 안 나왔다"><span class="l">인테리어 이야기는 누가 먼저 꺼냈나</span></div>
  <div class="q" data-t="m9" data-radio="그 때" data-opts="집 보러 가는 길|집 안에서|사무실에 돌아와서|계약 이야기 할 때"><span class="l">그 이야기가 나온 때</span></div>
  <div class="q" data-t="m6"><span class="l">권한 업체와 권하는 방식</span><span class="say">혹시 아시는 인테리어 업체 있으세요? 이 단지 많이 해 본 데로요.</span><textarea name="권한 업체와 방식" maxlength="800" placeholder="업체 이름 말고: 어느 동네 업체인지, 명함·전화번호를 줬는지, 같이 가 주겠다고 했는지, 왜 그곳이라고 했는지"></textarea></div>
- <div class="q" data-t="m7"><span class="l">이 단지 엘리베이터의 공사 안내문</span><span class="h">나오는 길에 엘리베이터와 게시판을 봅니다. 업체 이름 대신 동네·공사 기간만 적고, 사진은 찍어 두었다가 따로 모읍니다.</span><textarea name="공사 안내문" maxlength="600" placeholder="예: 3장. 동탄 업체 2, 수원 업체 1. 기간 25일·30일·14일"></textarea></div>
+ <div class="q" data-t="m7"><span class="l">이 단지 엘리베이터의 공사 안내문</span><span class="h">나오는 길에 엘리베이터와 게시판을 봅니다. 업체 이름 대신 동네·공사 기간만 적고, 사진은 찍어 두었다가 따로 모읍니다.</span><input type="number" name="창호(샷시) 공사 안내문 수" min="0" max="50" inputmode="numeric" class="other" placeholder="그 가운데 창호(샷시) 공사 안내문 몇 장">
+ <textarea name="공사 안내문" maxlength="600" placeholder="예: 3장. 동탄 업체 2, 수원 업체 1. 기간 25일·30일·14일"></textarea></div>
 </section>
 
 <section class="part">

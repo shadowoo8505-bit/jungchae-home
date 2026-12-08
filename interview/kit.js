@@ -49,7 +49,8 @@ form.addEventListener('input', save); form.addEventListener('change', save);
 /* 한 동 세기 (칸이 있는 페이지만): 샷시 새것인 집 = 올수리한 집, 나머지 = 앞으로 올수리할 수 있는 집 (우리 시장) */
 function countBlock() {
   const g = (id) => document.getElementById(id); if (!g('c_all')) return;
-  const all = Number(g('c_all').value) || 0, nw = Number(g('c_new').value) || 0, tot = Number(g('c_total').value) || 0, r = all ? Math.round(100 * nw / all) : 0;
+  const v = (id) => Number(g(id) && g(id).value) || 0;   // 12-08: 둘째·셋째 동까지 합쳐 센다 (칸이 없는 페이지는 0)
+  const all = v('c_all') + v('c_all2') + v('c_all3'), nw = v('c_new') + v('c_new2') + v('c_new3'), tot = Number(g('c_total').value) || 0, r = all ? Math.round(100 * nw / all) : 0;
   g('c_rate').value = all ? '올수리 ' + r + '% · 아직 안 된 집 ' + (all - nw) + '세대 (' + (100 - r) + '%)' : '';
   g('c_market').value = all && tot ? '단지에서 아직 올수리 안 된 집 약 ' + Math.round(tot * (all - nw) / all).toLocaleString('ko-KR') + '세대' : '';
 }
