@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 지난번 답에 이어서 여쭙기</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<!--
+  메일 인터뷰 페이지 (2026-12-07 고문). 대상: 6fe8852d 에 답한 분의 추가 인터뷰 (마스터 지도 12판의 빈칸: c23·c24·c20·c26 등).
+  알고 싶은 것: 욕실을 빼자고 한 기술자의 근거, 다시 고친 기간·항목·AS, 처음 같이 했다면 아꼈을 돈, 손사래 친 업체의 말과 최소 예산 설명,
+  답끼리 어긋난 곳(빼지 않는 원칙 1점, 그래도 셀프, 만족 4점), 샷시·단열, 正·彩 이름이 어떻게 읽히는지. 추가 인터뷰라 기본 구역(방향·취향)은 넣지 않음 (이미 답함).
+  fed0dc58 과 같은 틀 (모양·저장·보내기 코드는 그대로). 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
+  페이지 안에 대상자의 개인 정보를 적지 않는다. 답은 presurveys (kind 'interview'). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
+-->
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--faint)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo small{font-weight:300;margin-left:6px;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;color:var(--sub)}
+.bar .track{flex:1;height:4px;background:var(--faint);border-radius:2px;overflow:hidden}.bar .track i{display:block;height:100%;width:0;background:var(--mark);transition:width .3s}
+.hero{padding:40px 0 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+section.part{padding:36px 0 12px;border-top:1px solid var(--faint)}
+.part>.intro{color:var(--sub);margin-bottom:22px}
+.q{margin:0 0 28px}
+.q>.l{display:block;font-weight:600;margin-bottom:8px}
+.q>.h{display:block;font-size:14px;color:var(--sub);margin:-4px 0 8px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(161,98,7,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{justify-content:center;border-radius:10px;padding:8px 4px;text-align:center}
+.scale+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+.other{margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px;margin:0 0 24px;background:var(--tint)}
+.card b{display:block;margin-bottom:6px}
+.card ol,.card ul{margin:8px 0 0;padding-left:1.2em}.card li{margin-bottom:8px}
+.card strong{font-weight:700}
+/* 몰딩 있음·없음 그림 */
+.mold{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 12px}
+.mold figure{margin:0;background:#fff;border:1px solid var(--faint);border-radius:10px;padding:10px}
+.mold img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--faint)}
+.mold .zoom{display:block;font-size:12px;color:var(--sub);margin:6px 0}
+.mold .note{font-size:14px;margin:8px 0 8px;padding:8px 10px;background:var(--tint);border-radius:6px}
+.mold .note+img{margin-top:4px}
+.mold .src+img{margin-top:10px}
+.mold .src{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.mold figcaption{font-size:14px;margin-top:6px}.mold figcaption b{display:inline;margin:0}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.send{padding:30px 0 60px;border-top:1px solid var(--faint)}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.msg.err{display:block;background:#fef2f2;color:#991b1b}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.saved{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>지난번 답을 읽고, 몇 가지만 더 여쭙고 싶습니다</h1>
+ <p>정채입니다. 셀프 공사와 욕실 수리 이야기를 길고 자세하게 적어 주셔서 고맙습니다. 두 대표가 여러 번 읽었습니다.</p>
+ <p class="lead">읽다 보니 "여기서 조금만 더 들으면 좋겠다" 싶은 곳이 생겼습니다. 지난번 답에서 이어지는 질문들이라, 기억나시는 것만 짧게 적어 주셔도 충분합니다.</p>
+ <div class="facts"><span>10분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장되어, 나중에 이어서 쓰실 수 있습니다</span></div>
+</div>
+
+<form id="f" novalidate>
+<section class="part" data-part>
+ <h2>1. 욕실을 뺄 때</h2>
+ <p class="intro">지난번에 "기술자가 굳이 안 해도 된다고 해서"도 까닭으로 골라 주셨습니다.</p>
+ <div class="q"><label class="l" for="q_name">어떻게 불러 드리면 될까요?</label><input type="text" id="q_name" name="호칭" maxlength="40" placeholder="예: 김OO 님"></div>
+ <div class="q" data-check="안 해도 된다고 한 근거" data-opts="말로만 했다|욕실을 직접 보고 말했다|사진이나 숫자를 보여 줬다|기억나지 않는다" data-other="1"><span class="l">그 기술자는 무엇을 근거로 안 해도 된다고 했나요?</span></div>
+ <div class="q" data-radio="그때 욕실 상태 확인" data-opts="내가 직접 꼼꼼히 봤다|대충 봤다|따로 보지 않았다"><span class="l">그때 욕실 상태(줄눈, 실리콘, 배수, 타일 들뜸)를 직접 확인해 보셨나요?</span></div>
+ <div class="q"><label class="l" for="q_said">기술자가 한 말 가운데 기억나는 것이 있다면</label><textarea id="q_said" name="기술자가 한 말" maxlength="800"></textarea></div>
+ <div class="q" data-radio="욕실을 빼기로 정한 사람" data-opts="내가 정했다|배우자가 정했다|둘이 같이|기술자 말을 따랐다"><span class="l">가족은 같이 하자고 했는데, 빼기로 마지막에 정한 사람은요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>2. 욕실을 다시 고칠 때</h2>
+ <div class="q" data-radio="욕실 수리 기간" data-opts="3일 안쪽|4~6일|1주~2주|2주 넘게"><span class="l">따로 고칠 때 공사는 며칠 걸렸나요?</span></div>
+ <div class="q" data-radio="다른 집에서 지낸 날" data-opts="3일 안쪽|4~7일|1주 넘게|다른 집에서 지내지 않았다"><span class="l">물을 못 써서 다른 집에서 지내신 날은요?</span></div>
+ <div class="q" data-check="수리비에 들어간 것" data-opts="철거|방수|타일 (덧방)|변기·세면대 등 도기|수전·샤워기|욕실장·거울|천장·환풍기|배수구|줄눈·실리콘" data-other="1"><span class="l">500만~800만 원 안에 무엇이 들어갔나요? (기억나는 만큼)</span></div>
+ <div class="q" data-radio="처음 기술자에게 알렸을 때" data-opts="무상으로 고쳐 줬다|돈을 받고 고쳐 줬다|자기 책임이 아니라고 했다|알리지 않았다"><span class="l">문제가 생긴 걸 처음 공사한 기술자에게 알렸을 때는요?</span></div>
+ <div class="q" data-radio="공사 전 이웃 인사" data-opts="내가 직접 했다|기술자·업체가 했다|관리사무소 공지만|따로 안 했다"><span class="l">욕실을 다시 고치기 전에 이웃에게 알리거나 동의를 받은 것은 누가 했나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>3. 처음에 같이 했다면</h2>
+ <p class="intro">지난번에 "처음에 같이 했으면 더 쌌을 것"이라고 하셨습니다.</p>
+ <div class="q" data-radio="처음에 같이 했다면 아꼈을 돈" data-opts="100만 원 안쪽|100만~300만 원|300만~500만 원|500만 원 넘게|잘 모르겠다"><span class="l">처음에 같이 했다면 얼마쯤 덜 들었을 것 같으세요?</span></div>
+ <div class="q"><label class="l" for="q_cheap">그렇게 보시는 까닭 (철거를 한 번만, 기술자가 이미 와 있음, 짐을 한 번만 뺌 등)</label><textarea id="q_cheap" name="더 쌌을 거라고 보는 까닭" maxlength="800"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>4. "예산이 적다고 손사래 치는" 업체</h2>
+ <p class="intro">셀프를 택하신 까닭 가운데 하나로 적어 주셨습니다. 저희가 가장 조심해야 할 부분이라 조금 더 여쭙니다.</p>
+ <div class="q" data-radio="만나 본 업체 수" data-opts="1곳|2곳|3곳|4곳 넘게"><span class="l">셀프로 정하기 전에 턴키 업체는 몇 곳쯤 만나 보셨나요?</span></div>
+ <div class="q"><label class="l" for="q_brush">그 업체는 무슨 말이나 행동을 했나요? (예: 견적을 안 줌, 최소 얼마부터라고만 함, 답이 늦음)</label><textarea id="q_brush" name="손사래 친 업체의 말·행동" maxlength="1000"></textarea></div>
+ <div class="q" data-radio="최소 예산 설명을 들은 적" data-opts="들은 적 있다|들은 적 없다|잘 기억나지 않는다"><span class="l">"이 집은 최소 얼마부터 가능하다"는 설명을 들어 본 적이 있나요?</span></div>
+ <div class="q" data-check="최소 예산 설명에 있었으면 하는 것" data-opts="꼭 해야 하는 공사와 미뤄도 되는 공사 나누기|공정별 대략 금액|그 돈으로 되는 범위와 안 되는 범위|나중에 더 할 때 드는 돈|비슷한 집 사례" data-other="1"><span class="l">최소 예산을 설명해 준다면, 무엇이 들어 있으면 좋을까요?</span></div>
+ <div class="q"><label class="l" for="q_ten">"재료비·인건비는 그대로, 잡비·이윤 10~20%"라고 하셨는데, 이 숫자는 어디서 보거나 들으셨나요?</label><textarea id="q_ten" name="10~20% 숫자를 본 곳" maxlength="600"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>5. 두 답 사이가 궁금했던 곳</h2>
+ <p class="intro">틀렸다는 뜻이 아니라, 저희가 잘못 읽지 않으려고 여쭙습니다.</p>
+ <div class="q" data-radio="빼지 않는 원칙 1점의 뜻" data-opts="빼고 말고는 내가 정하고 싶다|업체가 말리는 게 영업처럼 들린다|원칙은 맞지만 예산이 안 될 때가 문제다|질문을 잘못 읽었다" data-other="1"><span class="l">"빼면 안 되는 것은 빼지 않는다"에 1점을 주셨는데, 글로는 "나중에 다 합니다"라고 하셨어요. 1점은 어떤 뜻이었나요?</span></div>
+ <div class="q" data-radio="그래도 셀프였을 까닭" data-opts="그때 예산으로는 어차피 못 맡겼다|직접 고르는 게 좋아서|업체를 그래도 다 믿긴 어려워서|지금 다시 하면 맡길 것 같다" data-other="1"><span class="l">"투명한 견적이면 맡길 수 있다"면서 "그런 업체가 있었어도 셀프"를 고르셨어요. 어느 쪽에 더 가까우세요?</span></div>
+ <div class="q"><label class="l" for="q_four">셀프 공사 만족을 5점이 아니라 4점으로 주신 까닭</label><textarea id="q_four" name="만족 4점의 까닭" maxlength="800"></textarea></div>
+ <div class="q" data-radio="샷시·단열" data-opts="돈이 모자라 안 했다|필요한 줄 몰랐다|알았지만 미뤘다|일부만 했다" data-other="1"><span class="l">"샷시와 단열에도 신경 썼어야 했다"고 하셨는데, 그때 하지 않은 까닭은요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>6. 저희 설명, 어떻게 읽히는지</h2>
+ <div class="card"><b>正 바르게 / 彩 아름답게, 다시 설명드리면</b>
+  <ul><li><strong>正 바르게</strong>: 철거·설비·전기·목공처럼 집의 바탕. 자재와 인건비가 모두 들어 있고, 계약 때 값을 묶습니다.</li>
+  <li><strong>彩 아름답게</strong>: 마감재·조명·가구처럼 보이는 것. 이것도 자재와 인건비가 같이 들어 있고, 고르시는 만큼 오르내립니다.</li></ul>
+  지난번에 "정은 인건비, 채는 자재비"로 읽으셨다고 해서, 저희 설명이 그렇게 읽힐 수 있다는 걸 알았습니다.</div>
+ <div class="q" data-radio="어떤 이름이 더 쉬운가" data-opts="바르게·아름답게 그대로|바탕 공사·마감 공사|묶는 값·고르는 값|잘 모르겠다" data-other="1"><span class="l">둘을 나누는 이름으로 어느 쪽이 더 쉽게 와닿으세요?</span></div>
+ <div class="q"><label class="l" for="q_unknown">셀프로 하면서 "몰라서 못 물어봤다" 싶었던 것이 있다면 (예: 공정 순서, 가구를 뗄 수 있다는 것)</label><textarea id="q_unknown" name="몰라서 못 물어본 것" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>7. 마지막으로</h2>
+ <p class="intro">지난번에 물어보신 세 가지(인건비에도 기본·프리미엄이 있는지, 자재가 개인 구입보다 싼지, 조명 이미테이션도 되는지)는 잘 받았습니다.</p>
+ <div class="q"><label class="l" for="q_note">더 하고 싶은 말이 있다면</label><textarea id="q_note" name="하고 싶은 말" maxlength="2000"></textarea></div>
+ <div class="q"><label class="l" for="q_tel">연락처 (지난번과 바뀌었을 때만)</label><span class="h">010-0000-0000 처럼 적어 주세요.</span><input type="tel" id="q_tel" name="연락처" maxlength="13" inputmode="numeric" autocomplete="tel" pattern="01[0-9]-[0-9]{3,4}-[0-9]{4}" placeholder="010-0000-0000"></div>
+</section>
+
+<div class="send">
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 회사 방향을 정하는 데에만 씁니다. 이름과 연락처는 밖에 내지 않고, 다른 곳에 넘기지 않습니다. 이에 동의합니다.</span></label>
+ <button class="btn" type="submit" id="go">답 보내기</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+
+<script>
+{
+const URL_ = 'https://ovfwranulqnuxtwuqqdw.supabase.co', KEY = 'sb_publishable_mBt4vdtprHIskTYw4jxuEg_lxl5XgEA';
+const WHO = '546d691f', STORE = 'jc-iv-' + WHO;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let n = 0;
+const opt = (type, name, v) => { const id = 'o' + (++n); return '<label for="' + id + '"><input type="' + type + '" id="' + id + '" name="' + esc(name) + '" value="' + esc(v) + '">' + esc(v) + '</label>'; };
+for (const q of $$('[data-radio]')) q.insertAdjacentHTML('beforeend', '<div class="opts" role="radiogroup">' + q.dataset.opts.split('|').map((v) => opt('radio', q.dataset.radio, v)).join('') + '</div>');
+for (const q of $$('[data-check]')) {
+  q.insertAdjacentHTML('beforeend', '<div class="opts">' + q.dataset.opts.split('|').map((v) => opt('checkbox', q.dataset.check, v)).join('') + '</div>'
+    + (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(q.dataset.check) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : ''));
+}
+for (const q of $$('[data-scale]')) {
+  const e = q.dataset.ends.split('|');
+  q.insertAdjacentHTML('beforeend', '<div class="opts scale" role="radiogroup">' + [1, 2, 3, 4, 5].map((v) => opt('radio', q.dataset.scale, String(v))).join('') + '</div><div class="ends"><span>1 ' + esc(e[0]) + '</span><span>5 ' + esc(e[1]) + '</span></div>');
+}
+
+/* "두 개까지" 고르기 */
+const two = $$('input[name="가장 믿음이 가는 것"]');
+for (const b of two) b.addEventListener('change', () => { if (two.filter((x) => x.checked).length > 2) b.checked = false; });
+
+const form = $('#f');
+function answers() {
+  const a = {};
+  for (const el of form.elements) {
+    if (!el.name || el.id === 'agree') continue;
+    if ((el.type === 'radio' || el.type === 'checkbox')) { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
+    else if (el.value.trim()) a[el.name] = el.value.trim();
+  }
+  return a;
+}
+function progress() {
+  const qs = $$('.q', form), done = qs.filter((q) => $$('input,textarea', q).some((el) => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim())).length;
+  $('#pg').textContent = done + ' / ' + qs.length; $('#pgb').style.width = (100 * done / qs.length) + '%';
+}
+let t = 0;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify({ a: answers(), at: Date.now() })); $('#sv').textContent = '저장됨'; } catch (e) { $('#sv').textContent = ''; } }, 400); progress(); }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { s = null; }
+  if (!s || !s.a) return;
+  for (const el of form.elements) {
+    if (!el.name || !(el.name in s.a)) continue;
+    const v = s.a[el.name];
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
+  }
+}
+$('#q_tel').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); });
+form.addEventListener('input', save); form.addEventListener('change', save);
+load(); progress();
+
+/* 보내기: presurveys 에 넣기만 한다 (읽기는 관리자만). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049) */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#msg'), go = $('#go');
+  if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
+  const a = answers();
+  if (a['연락처'] && !/^01[0-9]-[0-9]{3,4}-[0-9]{4}$/.test(a['연락처'])) { m.className = 'msg err'; m.textContent = '연락처는 010-0000-0000 처럼 적어 주세요.'; $('#q_tel').focus(); return; }
+  if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 골라 주셔도 큰 도움이 됩니다.'; return; }
+  go.disabled = true; go.textContent = '보내는 중…';
+  const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || '메일 인터뷰')).slice(0, 60), phone: a['연락처'] || '메일 인터뷰', complex: (a['단지·평형'] || '추가 인터뷰').slice(0, 120), home_type: null, unit: null,
+    payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, note: a['하고 싶은 말'] || '' } };
+  try {
+    const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (!r.ok) throw new Error(r.status);
+    m.className = 'msg ok'; m.textContent = '잘 받았습니다. 시간 내어 적어 주셔서 정말 감사합니다. 고치시고 싶은 답이 있으면 다시 보내셔도 됩니다.';
+    go.textContent = '다시 보내기'; go.disabled = false;
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적으신 답은 이 기기에 남아 있습니다.';
+    go.textContent = '답 보내기'; go.disabled = false;
+  }
+});
+}
+</script>
+</body>
+</html>
