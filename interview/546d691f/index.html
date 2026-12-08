@@ -13,6 +13,7 @@
   답끼리 어긋난 곳(빼지 않는 원칙 1점, 그래도 셀프, 만족 4점), 샷시·단열, 正·彩 이름이 어떻게 읽히는지. 추가 인터뷰라 기본 구역(방향·취향)은 넣지 않음 (이미 답함).
   fed0dc58 과 같은 틀 (모양·저장·보내기 코드는 그대로). 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
   페이지 안에 대상자의 개인 정보를 적지 않는다. 답은 presurveys (kind 'interview'). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
+  12-08 고문: 아직 답이 없어 7번 "살아 보니"(c1 계기, c19 창, c11 소리, c10 냄새, c13 수납, c12 전기·조명, c16 자재)를 덧붙임. 1·2차에서 물은 것은 다시 묻지 않음.
 -->
 <style>
 :root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
@@ -52,6 +53,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 .card b{display:block;margin-bottom:6px}
 .card ol,.card ul{margin:8px 0 0;padding-left:1.2em}.card li{margin-bottom:8px}
 .card strong{font-weight:700}
+h3.sub{font-size:18px;margin:30px 0 14px;padding-top:4px}
 /* 몰딩 있음·없음 그림 */
 .mold{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 12px}
 .mold figure{margin:0;background:#fff;border:1px solid var(--faint);border-radius:10px;padding:10px}
@@ -84,7 +86,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <h1>지난번 답을 읽고, 몇 가지만 더 여쭙고 싶습니다</h1>
  <p>정채입니다. 셀프 공사와 욕실 수리 이야기를 길고 자세하게 적어 주셔서 고맙습니다. 두 대표가 여러 번 읽었습니다.</p>
  <p class="lead">읽다 보니 "여기서 조금만 더 들으면 좋겠다" 싶은 곳이 생겼습니다. 지난번 답에서 이어지는 질문들이라, 기억나시는 것만 짧게 적어 주셔도 충분합니다.</p>
- <div class="facts"><span>10분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장되어, 나중에 이어서 쓰실 수 있습니다</span></div>
+ <div class="facts"><span>20분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장되어, 나중에 이어서 쓰실 수 있습니다</span></div>
 </div>
 
 <form id="f" novalidate>
@@ -144,7 +146,41 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 </section>
 
 <section class="part" data-part>
- <h2>7. 마지막으로</h2>
+ <h2>7. 살아 보니</h2>
+ <p class="intro">지난번에 "같은 돈이면 살기 편한 집(냄새·소리·결로·수납)에 쓰겠다", "창호·단열은 절대 빼면 안 된다"고 하셨습니다. 그 이야기를 조금 더 듣고 싶습니다.</p>
+ <div class="q" data-check="고치기로 마음먹은 계기" data-opts="집을 사서 들어가면서|낡아서 불편해서|아이·가족이 늘어서|결로·곰팡이·누수|보기 싫어서|팔 때를 생각해서" data-other="1"><span class="l">처음에 집을 고치기로 마음먹은 계기는요?</span></div>
+ <div class="q" data-radio="결심에서 시작까지" data-opts="한 달 안쪽|1~3개월|3~6개월|6개월 넘게"><span class="l">마음먹고 공사를 시작하기까지 얼마나 걸렸나요?</span></div>
+
+ <h3 class="sub">창과 단열</h3>
+ <div class="q" data-radio="그 뒤 창 견적" data-opts="받아 봤다|알아만 봤다|아직 안 알아봤다"><span class="l">공사 뒤에 창(샷시) 교체 견적을 받아 보셨나요?</span></div>
+ <div class="q" data-radio="창 견적 금액" data-opts="500만 원 안쪽|500만~1천만 원|1천만~1천5백만 원|1천5백만 원 넘게|받지 않았다"><span class="l">받으셨다면 얼마쯤이었나요? (몇 곳이었는지도 아래에 적어 주세요)</span></div>
+ <div class="q" data-check="창 교체에서 걸린 것" data-opts="금액|살면서 공사하기 어려움|어느 창만 바꿀지 모름|업체를 믿기 어려움|관리사무소·이웃|효과가 얼마나 될지 모름" data-other="1"><span class="l">창 교체를 알아보면서 가장 걸린 것은요?</span></div>
+ <div class="q"><label class="l" for="q_win">창 때문에 불편한 곳은 어느 방이고, 어떻게 불편한가요? (추위, 결로, 바깥 소리 등)</label><textarea id="q_win" name="창 때문에 불편한 곳" maxlength="800"></textarea></div>
+
+ <h3 class="sub">소리와 냄새</h3>
+ <div class="q" data-check="잠을 깨게 한 소리" data-opts="위층 발소리|옆집·아래층 소리|바깥 차 소리|배관·물 내려가는 소리|엘리베이터·복도|없다" data-other="1"><span class="l">집에서 잠을 깨게 한 소리가 있었나요?</span></div>
+ <div class="q" data-radio="소리가 들어온 곳" data-opts="창|현관|벽|천장·바닥 (위아래 층)|잘 모르겠다"><span class="l">그 소리는 주로 어디로 들어온다고 느끼셨나요?</span></div>
+ <div class="q"><label class="l" for="q_noise">소리 때문에 해 본 것과 효과 (예: 매트, 커튼, 창 바꾸기)</label><textarea id="q_noise" name="소리 때문에 해 본 것" maxlength="600"></textarea></div>
+ <div class="q" data-radio="요리 냄새가 남은 적" data-opts="자주|가끔|거의 없다"><span class="l">고기나 생선을 구운 다음 날 집에 냄새가 남은 적이 있나요?</span></div>
+ <div class="q" data-check="냄새 때문에 한 것" data-opts="창 열고 환기|후드를 오래 켬|탈취제·공기청정기|후드 교체|딱히 없음" data-other="1"><span class="l">그때 무엇을 하셨나요?</span></div>
+
+ <h3 class="sub">수납</h3>
+ <div class="q"><label class="l" for="q_store">"수납장을 빼지 말라"고 하셨는데, 빼서 생긴 일이 있었나요? 어디 수납장이었고, 나중에 어떻게 하셨나요?</label><textarea id="q_store" name="수납장을 빼서 생긴 일" maxlength="800"></textarea></div>
+ <div class="q" data-check="습기로 상한 물건" data-opts="옷|가방·신발|이불|책·종이|없다" data-other="1"><span class="l">습기나 곰팡이로 물건이 상한 적이 있나요?</span></div>
+
+ <h3 class="sub">전기와 조명</h3>
+ <div class="q" data-check="전기·인터넷 불편" data-opts="차단기가 내려간 적|콘센트가 모자란 곳|와이파이가 약한 방|조명이 어두운 방|없다"><span class="l">살면서 겪은 전기·인터넷 불편 (여러 개 골라도 됩니다)</span></div>
+ <div class="q"><label class="l" for="q_light">조명 이미테이션도 되는지 물으셨는데, 마음에 둔 조명이 있었나요? 정품 값이 부담이었나요?</label><textarea id="q_light" name="조명 이미테이션을 물은 까닭" maxlength="600"></textarea></div>
+
+ <h3 class="sub">자재를 직접 고르실 때</h3>
+ <div class="q" data-check="자재를 고를 때 본 것" data-opts="매장에서 실물|샘플 받아 집에서|인터넷 사진|후기|기술자 추천|가격 비교 사이트" data-other="1"><span class="l">셀프로 자재를 고르실 때 무엇을 보고 고르셨나요?</span></div>
+ <div class="q"><label class="l" for="q_stop">기술자가 말린 자재가 있었나요? 무엇이고, 뭐라고 하며 말렸나요?</label><textarea id="q_stop" name="기술자가 말린 자재" maxlength="600"></textarea></div>
+ <div class="q" data-radio="자재 값, 생각과 실제" data-opts="생각보다 덜 들었다|비슷했다|10~30% 더 들었다|30% 넘게 더 들었다"><span class="l">자재 값은 처음 생각과 견주어 어땠나요?</span></div>
+ <div class="q"><label class="l" for="q_mat">깔고 나서 "이건 다르게 고를걸" 싶은 자재가 있다면</label><textarea id="q_mat" name="다르게 고를걸 싶은 자재" maxlength="600"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>8. 마지막으로</h2>
  <p class="intro">지난번에 물어보신 세 가지(인건비에도 기본·프리미엄이 있는지, 자재가 개인 구입보다 싼지, 조명 이미테이션도 되는지)는 잘 받았습니다.</p>
  <div class="q"><label class="l" for="q_note">더 하고 싶은 말이 있다면</label><textarea id="q_note" name="하고 싶은 말" maxlength="2000"></textarea></div>
  <div class="q"><label class="l" for="q_tel">연락처 (지난번과 바뀌었을 때만)</label><span class="h">010-0000-0000 처럼 적어 주세요.</span><input type="tel" id="q_tel" name="연락처" maxlength="13" inputmode="numeric" autocomplete="tel" pattern="01[0-9]-[0-9]{3,4}-[0-9]{4}" placeholder="010-0000-0000"></div>
