@@ -526,6 +526,26 @@ window.SURVEY_STAGES = [
   "lead": "욕실, 가구, 가전을 어떻게 쓰실지 여쭙니다.",
   "questions": [
    {
+    "key": "bring",
+    "kind": "single",
+    "label": "가져오시려는 가구나 가전이 있나요?",
+    "options": [
+     {
+      "value": "있음"
+     },
+     {
+      "value": "없음"
+     }
+    ]
+   },
+   {
+    "key": "bring_note",
+    "kind": "text",
+    "label": "편하게 적어 주세요.",
+    "help": "예: 삼성 빌트인 냉장고, 검정 4인용 소파, 아이보리 원형 테이블. 가능하면 모델명도 함께 적어 주시고, 사진이 있으면 같이 보내 주세요.",
+    "show_if": "bring=있음"
+   },
+   {
     "key": "bath_use",
     "kind": "multi",
     "label": "욕실은 주로 어떻게 쓰시나요?",
