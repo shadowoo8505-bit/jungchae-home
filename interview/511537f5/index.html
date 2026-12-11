@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 현장 일하시는 사장님께 여쭙기</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<!--
+  시공팀 조사 인터뷰 페이지 (2026-12-11 고문). 대상: 인테리어 사장님. 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
+  알고 싶은 것: 고객 조사 마스터 지도 15판 '현장'(f1~f10) 칸과, 고객 축의 부분 칸을 '시공하는 사람이 본 고객'으로 바꾼 것.
+  질문마다 data-t 로 지도 주제 id 를 달아 payload.topics 로 보낸다 (40789d58 과 같은 방식). 견준 표: docs/고객조사/시공팀_인터뷰_견줌.md
+  내부 기밀(원가, 거래처, 다른 고객 이름)은 묻지 않는다. 값은 '낮을 때~높을 때' 범위로만 받고 익명으로 다룬다. 이름·연락처 칸 없음(호칭만).
+  모양·저장·보내기 코드는 40789d58 과 같은 틀 (취향 찾기 체험·정채 방향 구역은 고객용이라 뺐다).
+  답은 presurveys (kind 'interview', who 511537f5). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
+-->
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--faint)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo small{font-weight:300;margin-left:6px;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;color:var(--sub)}
+.bar .track{flex:1;height:4px;background:var(--faint);border-radius:2px;overflow:hidden}.bar .track i{display:block;height:100%;width:0;background:var(--mark);transition:width .3s}
+.hero{padding:40px 0 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+section.part{padding:36px 0 12px;border-top:1px solid var(--faint)}
+.part>.intro{color:var(--sub);margin-bottom:22px}
+.q{margin:0 0 28px}
+.q>.l{display:block;font-weight:600;margin-bottom:8px}
+.q>.h{display:block;font-size:14px;color:var(--sub);margin:-4px 0 8px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(161,98,7,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.other{margin-top:8px}
+.rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.rng label{display:flex;align-items:center;gap:4px;font-size:14px}
+.rng input{width:4.6em;padding:12px 8px;text-align:right}
+.rng .u{font-size:15px;color:var(--sub)}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.send{padding:30px 0 60px;border-top:1px solid var(--faint)}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.msg.err{display:block;background:#fef2f2;color:#991b1b}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.saved{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rules{margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+.rules b{display:block;margin-bottom:4px}
+.rules ul{margin:0;padding-left:1.1em}.rules li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>인테리어 사장님께 현장 이야기를 여쭙고 싶습니다</h1>
+ <p>안녕하세요, 정채입니다. 서울·분당에서 주거 인테리어를 해 온 두 대표가 동탄 신도시에서 새로 시작합니다. 설계부터 현장까지 두 대표가 직접 맡습니다.</p>
+ <p class="lead">동탄에서 집을 고치는 값, 기간, 하자는 인터넷이나 남의 말로 정하면 틀리기 쉽습니다. 실제로 현장을 돌리시는 사장님께 직접 듣고, 정채의 견적표·공정표와 &quot;빼면 안 되는 공사&quot;를 정하려고 합니다. 업체 대표로서 보신 동탄 현장, 공정별 값과 기간, 협력 팀, 단지 규정, 집을 재는 일, 고객이 돈 문제로 다투는 곳, 고객이 업체를 고르며 하는 말을 묻습니다. 맞고 틀린 답은 없습니다. 아시는 만큼만 편하게 적어 주세요.</p>
+ <div class="rules"><b>먼저 말씀드립니다</b>
+  <ul>
+   <li><strong>회사 안의 일은 적지 말아 주세요.</strong> 원가, 거래처 이름, 다른 고객 이름과 주소는 묻지 않습니다. 일하시며 겪으신 일반적인 경험만 적어 주시면 됩니다.</li>
+   <li><strong>값은 범위로만 적어 주세요.</strong> 한 곳의 값이 아니라 "낮을 때 ~ 높을 때"로 적으시면 됩니다.</li>
+   <li><strong>익명으로 정리합니다.</strong> 이름이나 연락처는 받지 않고, 호칭도 적지 않으셔도 됩니다. 여러 분의 답을 섞어 정채 안에서만 봅니다.</li>
+  </ul></div>
+ <div class="facts"><span>15~20분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>모르는 칸은 비워 두세요</span><span>적는 대로 이 기기에 저장됩니다</span></div>
+</div>
+
+<form id="f" novalidate>
+<section class="part" data-part>
+ <h2>1. 하시는 일</h2>
+ <p class="intro">답을 읽을 때 어느 자리에서 본 이야기인지 알기 위해서입니다. 편한 만큼만 적어 주세요.</p>
+ <div class="q"><label class="l" for="q_name">어떻게 불러 드리면 될까요? (적지 않으셔도 됩니다)</label><input type="text" id="q_name" name="호칭" maxlength="40" placeholder="예: 김 사장님"></div>
+ <div class="q" data-radio="업체를 한 기간" data-opts="3년 안쪽|3~7년|7~15년|15년 넘게"><span class="l">인테리어 업체를 하신 기간</span></div>
+ <div class="q" data-num="지난 1년 주거 공사 수" data-unit="채"><span class="l">지난 1년 동안 주거 공사를 몇 채쯤 하셨어요?</span></div>
+ <div class="q" data-t="f5" data-radio="공사를 꾸리는 방식" data-opts="공정마다 협력 팀을 불러서 한다|직영 기술자를 두고 한다|섞어서 한다"><span class="l">공사는 어떻게 꾸려서 하세요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>2. 동탄 현장</h2>
+ <p class="intro">동탄이 다른 동네와 어떻게 다른지, 일하시는 분 눈으로 듣고 싶습니다.</p>
+ <div class="q" data-t="f1" data-radio="동탄 현장 경험" data-opts="여러 채 했다|한두 채 해 봤다|해 본 적 없다"><span class="l">동탄 집 공사를 해 보셨나요?</span></div>
+ <div class="q" data-t="f1" data-check="동탄이 다른 동네와 다른 점" data-opts="입주 10년 넘은 집이라 뜯으면 나오는 게 많다|입주민 요구 수준이 높다|공사 시간·소음 규정이 까다롭다|자재 반입·엘리베이터 쓰기가 어렵다|기술자 구하기가 어렵다|주차·차량 문제|다른 동네와 별로 다르지 않다" data-other="1"><span class="l">다른 동네와 견줘 동탄에서 달랐던 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f1"><label class="l" for="q_t1">단지나 지은 건설사에 따라 손이 더 가는 곳이 있다면 어디고, 무엇 때문인가요?</label><span class="h">동·호수나 개인 이름은 적지 마세요</span><textarea id="q_t1" name="단지·건설사별로 손이 더 가는 곳" maxlength="1500"></textarea></div>
+ <div class="q" data-t="f8" data-check="공사에 영향을 주는 단지 규정" data-opts="공사 가능 시간|엘리베이터 보양·사용 시간|이웃 동의서·서명|공사 보증금·예치금|폐기물 반출 시간|주차·차량 등록|민원이 들어오면 공사 중지|영향 거의 없다" data-other="1"><span class="l">단지 규정 가운데 공사에 가장 영향을 주는 것</span></div>
+ <div class="q" data-t="f8" data-range="규정·민원으로 늘어난 날수" data-unit="일"><span class="l">규정이나 민원 때문에 공사가 늘어난 날은 얼마나 되나요?</span><span class="h">적게 늘 때와 많이 늘 때를 적어 주세요. 없으면 비워 두세요.</span></div>
+ <div class="q" data-t="f6" data-radio="큰 공사가 들어오는 길" data-opts="손님과 직접 계약한다|다른 업체 일을 받아서 한다|반반이다"><span class="l">집 전체를 고치는 큰 공사는 주로 어떻게 들어오나요?</span></div>
+ <div class="q" data-t="f6"><label class="l" for="q_t2">다른 업체 일을 받아 해 보셨다면, 일하기 좋은 곳과 힘든 곳은 무엇이 다른가요?</label><span class="h">업체 이름은 적지 마세요</span><textarea id="q_t2" name="일을 주는 업체의 좋고 나쁨" maxlength="1500"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>3. 값과 기간</h2>
+ <p class="intro">34평 아파트 한 채 기준으로, 한 곳의 값이 아니라 낮을 때와 높을 때를 적어 주세요. 가구·가전은 빼고 생각해 주세요. 모르는 칸은 비워 두셔도 됩니다.</p>
+ <div class="q" data-t="f3" data-range="집 전체 평당 공사비" data-unit="만 원/평"><span class="l">집 전체를 고칠 때 평당 공사비는 어느 범위인가요?</span><span class="h">철거부터 마감까지. 마감재 등급이 낮을 때와 높을 때</span></div>
+ <div class="q" data-t="f3" data-radio="작년 대비 인건비" data-opts="내렸다|비슷하다|5% 안쪽|5~10%|10% 넘게|잘 모르겠다"><span class="l">작년과 견줘 인건비는 얼마나 올랐나요?</span></div>
+ <div class="q" data-t="f3" data-range="보이지 않는 곳까지 하면 더 드는 값" data-unit="만 원"><span class="l">방수·배관·단열처럼 보이지 않는 곳까지 제대로 하면, 집 한 채에 값이 얼마나 더 드나요?</span></div>
+ <div class="q" data-t="f3" data-range="도장·무몰딩 마감 더 받는 값" data-unit="만 원"><span class="l">도장 마감이나 마이너스 몰딩(무몰딩)을 하면, 집 한 채에 값이 얼마나 더 드나요?</span></div>
+ <div class="q" data-t="f4" data-range="집 전체 공사 일수" data-unit="일"><span class="l">집 전체 공사는 첫 철거부터 마감까지 며칠 걸리나요?</span><span class="h">일한 날 기준. 빠를 때와 늦을 때</span></div>
+ <div class="q" data-t="f4" data-check="공사가 늦어지는 이유" data-opts="앞 공정이 밀려서|손님이 자재를 늦게 골라서|제작 자재(샷시·주방)가 늦게 와서|철거하고 보니 숨은 공사가 나와서|단지 규정·민원|기술자 일정이 안 맞아서|날씨·습기로 마르는 데 걸려서" data-other="1"><span class="l">공사가 늦어지는 흔한 이유 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f4" data-range="제작 자재가 들어오는 날수" data-unit="일"><span class="l">샷시나 주방처럼 제작해서 오는 것은 주문하고 며칠 뒤에 들어오나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>4. 협력 팀</h2>
+ <p class="intro">1호 현장을 실제로 같이 할 수 있는지 알아보려는 칸입니다. 팀 이름이나 연락처는 묻지 않습니다.</p>
+ <div class="q" data-t="f5" data-num="꾸준히 일하는 팀 수" data-unit="팀"><span class="l">꾸준히 같이 일하는 공정 팀은 몇 팀쯤 되나요?</span></div>
+ <div class="q" data-t="f5" data-check="구하기 어려운 팀" data-opts="목공|도장|타일|설비·배관|전기|샷시|도배|철거|구하기 어려운 곳 없다" data-other="1"><span class="l">새 팀을 구할 때 가장 구하기 어려운 공정 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f7" data-radio="세밀한 마감을 하는 팀" data-opts="늘 같이 하는 팀이 있다|필요할 때 따로 구한다|우리는 그런 공사를 안 한다|구하기 어렵다"><span class="l">무몰딩·히든 도어처럼 세밀한 마감을 할 수 있는 팀이 있나요?</span></div>
+ <div class="q" data-t="f5" data-check="동탄까지 올 때 거는 조건" data-opts="거리 수당|최소 물량·일수|단가를 더|주차·식대|일정을 미리 알려 주기|공정이 끝나면 바로 결제|조건 없다" data-other="1"><span class="l">협력 팀이 동탄까지 오면서 거는 조건</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>5. 집을 재는 일과 하자</h2>
+ <p class="intro">정채는 공사 전에 집 상태를 재서 보여 드리려 합니다. 실제로 가능한지, 시간이 얼마나 드는지 듣고 싶습니다.</p>
+ <div class="q" data-t="f10" data-check="공사 전에 직접 재는 것" data-opts="치수(줄자·레이저)|벽·바닥 수평과 수직|습도·함수율|열화상|틈새 바람|누수 탐지|거의 재지 않고 눈으로 본다" data-other="1"><span class="l">공사 전에 집에서 직접 재는 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f10" data-range="집을 재는 시간" data-unit="분"><span class="l">집 한 채를 재는 데 시간이 얼마나 걸리나요?</span></div>
+ <div class="q" data-t="f10" data-radio="잰 값 때문에 공사 범위가 바뀐 일" data-opts="자주 있다|가끔 있다|드물다|없다"><span class="l">잰 값이나 살펴본 결과 때문에 공사 범위가 바뀐 적이 있나요?</span></div>
+ <div class="q" data-t="f2" data-check="뜯어 보면 자주 나오는 문제" data-opts="분배기·배관이 낡음|배관 누수 자국|방수 불량|단열이 빠짐|결로·곰팡이|샷시 틈|오래된 전기 배선|바닥·벽 평탄 불량" data-other="1"><span class="l">뜯어 보면 자주 나오는 문제 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f2" data-radio="문제가 나오는 연차" data-opts="5년 안쪽|5~10년|10~15년|15년 넘게|연차보다 집마다 다르다"><span class="l">그런 문제는 입주한 지 몇 년쯤 되면 많이 나오나요?</span></div>
+ <div class="q" data-t="f2"><label class="l" for="q_t3">다른 업체가 빼먹거나 덮고 넘어가는 것이 있다면 무엇인가요?</label><textarea id="q_t3" name="다른 업체가 빼먹거나 덮는 것" maxlength="1500"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>6. 고객과 돈</h2>
+ <p class="intro">고객 이름이나 단지는 적지 마세요. 시공하시는 쪽에서 본 고객의 반응이 궁금합니다.</p>
+ <div class="q" data-t="c6" data-radio="공사 중 늘어나는 돈" data-opts="거의 안 는다|10% 안쪽|10~20%|20% 넘게|집마다 달라서 말하기 어렵다"><span class="l">계약하고 공사하는 중에 돈이 늘어나는 일은 보통 어느 정도인가요?</span></div>
+ <div class="q" data-t="c3" data-check="고객이 추가 비용으로 다투는 곳" data-opts="철거하고 보니 나온 숨은 공사|고객이 공사 중에 바꾼 것|견적에 뭐가 들었는지 보는 눈이 달라서|자재 등급을 바꿔서|전기·조명을 늘려서|몰딩·마감 요구가 늘어서|일정이 늘어서|다툰 적 없다" data-other="1"><span class="l">고객이 추가 비용 때문에 다투는 곳 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="c3"><label class="l" for="q_t4">돈 때문에 가장 크게 다툰 한 건이 있다면 무엇이 문제였고 어떻게 풀었나요?</label><span class="h">고객 이름·단지는 적지 마세요</span><textarea id="q_t4" name="가장 크게 다툰 한 건" maxlength="1500"></textarea></div>
+ <div class="q" data-t="c23" data-radio="공정을 빼려는 고객" data-opts="자주 있다|가끔 있다|드물다|없다"><span class="l">예산이 모자라 공정 하나를 빼겠다는 고객이 있나요?</span></div>
+ <div class="q" data-t="c23" data-radio="빼면 나중에 드는 돈" data-opts="비슷하다|조금 더 든다|곱절 가까이 든다|곱절 넘게 든다|공정마다 달라 말하기 어렵다"><span class="l">뺐다가 나중에 따로 하면, 처음 같이 할 때보다 돈이 더 드나요?</span></div>
+ <div class="q" data-t="c21" data-num="무몰딩·히든 도어 요청" data-unit="집"><span class="l">열 집 중 몇 집이 무몰딩이나 히든 도어를 해 달라고 하나요?</span></div>
+ <div class="q" data-t="c22" data-num="하자 연락 받은 집" data-unit="집"><span class="l">지난 1년에 공사한 열 집 중 끝난 뒤 하자 연락을 한 번이라도 받은 집은 몇 집인가요?</span></div>
+ <div class="q" data-t="c22" data-range="하자 처리 일수" data-unit="일"><span class="l">하자 연락을 받으면 처리까지 며칠 걸리나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>7. 고객이 업체를 고르는 모습</h2>
+ <p class="intro">저희가 고객께 &quot;업체를 어떻게 찾고 고르셨나요&quot;라고 묻는 것을, 손님을 맞으시는 쪽에서 여쭙니다.</p>
+ <div class="q" data-t="c2" data-check="손님이 오는 길" data-opts="아는 사람 소개|오늘의집·인스타|숨고·카페 후기|부동산 소개|입주 박람회·단지 행사|블로그·검색" data-other="1"><span class="l">손님은 주로 어떤 길로 오나요? (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="c2" data-num="박람회·행사 손님이 계약한 수" data-unit="명"><span class="l">입주 박람회나 단지 행사에서 만난 손님은 열 명 중 몇 명이 계약까지 가나요?</span><span class="h">해 보지 않으셨으면 비워 두세요</span></div>
+ <div class="q" data-t="c2" data-check="손님이 업체를 정하며 하는 말" data-opts="현장을 먼저 보러 와서|값이 항목별로 나와서|3D 그림을 봐서|후기가 좋아서|아는 사람이 소개해서|대표가 직접 한다고 해서|일정을 맞춰 줘서|가장 싸서|사무실이 가까워서" data-other="1"><span class="l">손님이 &quot;이래서 여기로 했다&quot;고 하는 말 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="c4" data-num="계약까지 만나는 횟수" data-unit="번"><span class="l">첫 상담부터 계약까지 손님을 보통 몇 번 만나나요?</span></div>
+ <div class="q" data-t="m6" data-radio="부동산 소개 손님" data-opts="자주 있다|가끔 있다|없다"><span class="l">부동산에서 소개받아 온 손님이 있나요?</span></div>
+ <div class="q" data-t="f9" data-radio="전시용 샘플 지원" data-opts="여러 번|한두 번|없다|받을 수 있는지 몰랐다"><span class="l">자재 회사에서 전시용 샘플(샷시 단면, 마루 등)을 받아 본 적이 있나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>8. 마지막으로</h2>
+ <div class="q" data-t="f5"><label class="l" for="q_t5">정채 같은 새 업체가 동탄에서 사장님들과 같이 일하려면 무엇이 가장 중요하다고 보세요?</label><textarea id="q_t5" name="정채에 바라는 것" maxlength="1500"></textarea></div>
+ <div class="q"><label class="l" for="q_note">저희가 묻지 않았지만 꼭 알아 두면 좋을 것</label><textarea id="q_note" name="하고 싶은 말" maxlength="1500"></textarea></div>
+</section>
+
+<div class="send">
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 견적·공정표와 회사 방향을 정하는 데에만 씁니다. 답은 익명으로 정리하고 밖에 내지 않습니다. 이에 동의합니다.</span></label>
+ <button class="btn" type="submit" id="go">답 보내기</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+
+<script>
+{
+const URL_ = 'https://ovfwranulqnuxtwuqqdw.supabase.co', KEY = 'sb_publishable_mBt4vdtprHIskTYw4jxuEg_lxl5XgEA';
+const WHO = '511537f5', ROLE = '인테리어 사장님', STORE = 'jc-iv-' + WHO;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let n = 0;
+const opt = (type, name, v) => { const id = 'o' + (++n); return '<label for="' + id + '"><input type="' + type + '" id="' + id + '" name="' + esc(name) + '" value="' + esc(v) + '">' + esc(v) + '</label>'; };
+const other = (q, key) => (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(key) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : '');
+for (const q of $$('[data-radio]')) q.insertAdjacentHTML('beforeend', '<div class="opts" role="radiogroup">' + q.dataset.opts.split('|').map((v) => opt('radio', q.dataset.radio, v)).join('') + '</div>' + other(q, q.dataset.radio));
+for (const q of $$('[data-check]')) q.insertAdjacentHTML('beforeend', '<div class="opts">' + q.dataset.opts.split('|').map((v) => opt('checkbox', q.dataset.check, v)).join('') + '</div>' + other(q, q.dataset.check));
+/* 숫자 칸: 범위(낮은 쪽~높은 쪽) 와 한 숫자. 이름이 같은 질문 문장으로 지도 주제에 묶인다 */
+const numIn = (name, ph) => '<input type="text" inputmode="decimal" class="numf" maxlength="8" name="' + esc(name) + '" placeholder="' + esc(ph) + '">';
+for (const q of $$('[data-range]')) { const k = q.dataset.range, u = q.dataset.unit; q.insertAdjacentHTML('beforeend', '<div class="rng"><label>낮을 때 ' + numIn(k + ' [' + u + '] 낮은 쪽', '숫자') + '</label><span>~</span><label>높을 때 ' + numIn(k + ' [' + u + '] 높은 쪽', '숫자') + '</label><span class="u">' + esc(u) + '</span></div>'); }
+for (const q of $$('[data-num]')) { const k = q.dataset.num, u = q.dataset.unit; q.insertAdjacentHTML('beforeend', '<div class="rng"><label>' + numIn(k + ' [' + u + ']', '숫자') + '</label><span class="u">' + esc(u) + '</span></div>'); }
+document.addEventListener('input', (e) => { if (e.target.classList && e.target.classList.contains('numf')) e.target.value = e.target.value.replace(/[^0-9.]/g, ''); }, true);
+
+const form = $('#f');
+/* 질문 → 인터뷰 지도 주제 (kit.js 와 같은 방식). 고객 조사 지도의 f·c·m 주제에 맞춘다 */
+const TOPIC = {};
+for (const q of $$('.q[data-t]')) for (const el of $$('input,textarea', q)) if (el.name) TOPIC[el.name] = q.dataset.t;
+function answers() {
+  const a = {};
+  for (const el of form.elements) {
+    if (!el.name || el.id === 'agree') continue;
+    if ((el.type === 'radio' || el.type === 'checkbox')) { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
+    else if (el.value.trim()) a[el.name] = el.value.trim();
+  }
+  return a;
+}
+function progress() {
+  const qs = $$('.q', form), done = qs.filter((q) => $$('input,textarea', q).some((el) => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim())).length;
+  $('#pg').textContent = done + ' / ' + qs.length; $('#pgb').style.width = (100 * done / qs.length) + '%';
+}
+let t = 0;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify({ a: answers(), at: Date.now() })); $('#sv').textContent = '저장됨'; } catch (e) { $('#sv').textContent = ''; } }, 400); progress(); }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { s = null; }
+  if (!s || !s.a) return;
+  for (const el of form.elements) {
+    if (!el.name || !(el.name in s.a)) continue;
+    const v = s.a[el.name];
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
+  }
+}
+form.addEventListener('input', save); form.addEventListener('change', save);
+load(); progress();
+
+/* 보내기: presurveys 에 넣기만 한다 (읽기는 관리자만). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049). 이름·연락처는 받지 않는다 */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#msg'), go = $('#go');
+  if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
+  const a = answers();
+  if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 골라 주셔도 큰 도움이 됩니다.'; return; }
+  go.disabled = true; go.textContent = '보내는 중…';
+  const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
+  const topics = {}; for (const k of Object.keys(a)) if (TOPIC[k]) topics[k] = TOPIC[k];
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || ROLE)).slice(0, 60), phone: '메일 인터뷰', complex: ('시공팀 조사 · ' + ROLE).slice(0, 120), home_type: null, unit: null,
+    payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, topics, note: a['하고 싶은 말'] || '' } };
+  try {
+    const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (!r.ok) throw new Error(r.status);
+    m.className = 'msg ok'; m.textContent = '잘 받았습니다. 시간 내어 적어 주셔서 정말 감사합니다. 고치고 싶은 답이 있으면 다시 보내셔도 됩니다.';
+    go.textContent = '다시 보내기'; go.disabled = false;
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적으신 답은 이 기기에 남아 있습니다.';
+    go.textContent = '답 보내기'; go.disabled = false;
+  }
+});
+}
+</script>
+</body>
+</html>

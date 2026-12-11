@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 도배 반장님께 여쭙기</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<!--
+  시공팀 조사 인터뷰 페이지 (2026-12-11 고문). 대상: 도배 반장님. 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
+  알고 싶은 것: 고객 조사 마스터 지도 15판 '현장'(f1~f10) 칸과, 고객 축의 부분 칸을 '시공하는 사람이 본 고객'으로 바꾼 것.
+  질문마다 data-t 로 지도 주제 id 를 달아 payload.topics 로 보낸다 (40789d58 과 같은 방식). 견준 표: docs/고객조사/시공팀_인터뷰_견줌.md
+  내부 기밀(원가, 거래처, 다른 고객 이름)은 묻지 않는다. 값은 '낮을 때~높을 때' 범위로만 받고 익명으로 다룬다. 이름·연락처 칸 없음(호칭만).
+  모양·저장·보내기 코드는 40789d58 과 같은 틀 (취향 찾기 체험·정채 방향 구역은 고객용이라 뺐다).
+  답은 presurveys (kind 'interview', who a3840030). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
+-->
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--faint)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo small{font-weight:300;margin-left:6px;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;color:var(--sub)}
+.bar .track{flex:1;height:4px;background:var(--faint);border-radius:2px;overflow:hidden}.bar .track i{display:block;height:100%;width:0;background:var(--mark);transition:width .3s}
+.hero{padding:40px 0 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+section.part{padding:36px 0 12px;border-top:1px solid var(--faint)}
+.part>.intro{color:var(--sub);margin-bottom:22px}
+.q{margin:0 0 28px}
+.q>.l{display:block;font-weight:600;margin-bottom:8px}
+.q>.h{display:block;font-size:14px;color:var(--sub);margin:-4px 0 8px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(161,98,7,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.other{margin-top:8px}
+.rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.rng label{display:flex;align-items:center;gap:4px;font-size:14px}
+.rng input{width:4.6em;padding:12px 8px;text-align:right}
+.rng .u{font-size:15px;color:var(--sub)}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.send{padding:30px 0 60px;border-top:1px solid var(--faint)}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.msg.err{display:block;background:#fef2f2;color:#991b1b}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.saved{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rules{margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+.rules b{display:block;margin-bottom:4px}
+.rules ul{margin:0;padding-left:1.1em}.rules li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>도배 반장님께 현장 이야기를 여쭙고 싶습니다</h1>
+ <p>안녕하세요, 정채입니다. 서울·분당에서 주거 인테리어를 해 온 두 대표가 동탄 신도시에서 새로 시작합니다. 설계부터 현장까지 두 대표가 직접 맡습니다.</p>
+ <p class="lead">동탄 집 도배가 며칠 걸리고 값이 어느 범위인지, 하자가 어디서 나는지는 직접 일하시는 반장님이 가장 정확히 아십니다. 그 말씀으로 정채의 공정표·견적표와 앞 공정과의 순서를 정하려고 합니다. 도배 기간과 품삯 범위, 바탕(퍼티·초배)과 하자, 앞 공정이 도배에 주는 영향, 벽지 종류와 고객 선택, 무몰딩 도배, 단지 규정을 묻습니다. 맞고 틀린 답은 없습니다. 아시는 만큼만 편하게 적어 주세요.</p>
+ <div class="rules"><b>먼저 말씀드립니다</b>
+  <ul>
+   <li><strong>회사 안의 일은 적지 말아 주세요.</strong> 원가, 거래처 이름, 다른 고객 이름과 주소는 묻지 않습니다. 일하시며 겪으신 일반적인 경험만 적어 주시면 됩니다.</li>
+   <li><strong>값은 범위로만 적어 주세요.</strong> 한 곳의 값이 아니라 "낮을 때 ~ 높을 때"로 적으시면 됩니다.</li>
+   <li><strong>익명으로 정리합니다.</strong> 이름이나 연락처는 받지 않고, 호칭도 적지 않으셔도 됩니다. 여러 분의 답을 섞어 정채 안에서만 봅니다.</li>
+  </ul></div>
+ <div class="facts"><span>15~20분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>모르는 칸은 비워 두세요</span><span>적는 대로 이 기기에 저장됩니다</span></div>
+</div>
+
+<form id="f" novalidate>
+<section class="part" data-part>
+ <h2>1. 하시는 일</h2>
+ <p class="intro">답을 읽을 때 어느 자리에서 본 이야기인지 알기 위해서입니다. 편한 만큼만 적어 주세요.</p>
+ <div class="q"><label class="l" for="q_name">어떻게 불러 드리면 될까요? (적지 않으셔도 됩니다)</label><input type="text" id="q_name" name="호칭" maxlength="40" placeholder="예: 박 반장님"></div>
+ <div class="q" data-radio="도배 한 기간" data-opts="3년 안쪽|3~10년|10~20년|20년 넘게"><span class="l">도배 일을 하신 기간</span></div>
+ <div class="q" data-radio="한 팀 사람 수" data-opts="혼자|두 분|세~네 분|다섯 분 넘게"><span class="l">한 현장에 보통 몇 분이 들어가세요?</span></div>
+ <div class="q" data-t="f1" data-radio="동탄 현장 경험" data-opts="여러 채 했다|한두 채 해 봤다|해 본 적 없다"><span class="l">동탄 집 도배를 해 보셨나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>2. 도배 날짜와 값</h2>
+ <p class="intro">34평 아파트 한 채 기준으로, 한 곳의 값이 아니라 낮을 때와 높을 때를 적어 주세요. 값은 자재비 빼고 품삯만 적어 주세요. 모르는 칸은 비워 두셔도 됩니다.</p>
+ <div class="q" data-t="f4" data-range="집 전체 도배 일수" data-unit="일"><span class="l">집 전체 도배는 팀이 들어가서 며칠 걸리나요?</span><span class="h">초배부터 마무리까지 일한 날. 빠를 때와 늦을 때</span></div>
+ <div class="q" data-t="f4" data-radio="초배와 본 도배 사이 마르는 시간" data-opts="따로 안 두고 이어서 한다|하루|이틀|사흘 넘게|집·계절마다 다르다"><span class="l">초배를 하고 본 도배를 하기까지 마르는 시간을 두나요?</span></div>
+ <div class="q" data-t="f3" data-range="실크벽지 품삯" data-unit="만 원"><span class="l">실크벽지로 집 전체를 하면 품삯은 어느 범위인가요?</span></div>
+ <div class="q" data-t="f3" data-range="퍼티 추가 품삯" data-unit="만 원"><span class="l">벽 바탕이 나빠 퍼티를 따로 해야 하는 집은 품삯이 얼마나 더 붙나요?</span></div>
+ <div class="q" data-t="f3" data-radio="작년 대비 품삯" data-opts="내렸다|비슷하다|5% 안쪽|5~10%|10% 넘게|잘 모르겠다"><span class="l">작년과 견줘 품삯은 얼마나 올랐나요?</span></div>
+ <div class="q" data-t="f4" data-check="도배가 늦어지는 이유" data-opts="앞 공정이 늦게 끝나서|퍼티가 덜 말라서|손님이 벽지를 늦게 골라서|벽지가 늦게 와서|단지 규정으로 일할 시간이 짧아서|벽 상태가 나빠 손이 더 가서|날씨·습기" data-other="1"><span class="l">도배가 늦어지는 흔한 이유 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f4" data-radio="도배와 마루 순서" data-opts="도배 먼저|마루 먼저|집마다 다르다"><span class="l">도배와 바닥(마루) 가운데 어느 쪽을 먼저 하나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>3. 바탕과 하자</h2>
+ <p class="intro">정채가 공사 전에 벽 상태를 살펴 보여 드리려 하는데, 도배에서는 어떤 것이 중요한지 듣고 싶습니다.</p>
+ <div class="q" data-t="f2" data-check="자주 나는 도배 하자" data-opts="들뜸|이음새 벌어짐|곰팡이·결로 얼룩|벽이 울퉁불퉁 비쳐 보임|벽지 색이 얼룩짐|기포·꺼짐|물 번짐(이염)|모서리 갈라짐" data-other="1"><span class="l">도배 뒤에 자주 나는 하자 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f2"><label class="l" for="q_t1">가장 흔한 하자는 무엇 때문에 나나요? (앞 공정, 바탕, 벽지, 날씨 등)</label><textarea id="q_t1" name="가장 흔한 하자의 까닭" maxlength="1500"></textarea></div>
+ <div class="q" data-t="f2" data-radio="초배 전 습기 확인" data-opts="꼭 확인한다|눈에 띄면 본다|따로 확인하지 않는다"><span class="l">초배 전에 벽 습기나 곰팡이를 확인하시나요?</span></div>
+ <div class="q" data-t="f2" data-check="벽지를 뜯으면 나오는 것" data-opts="벽 곰팡이|석고보드 이음 갈라짐|누수 자국|결로로 젖은 자국|시멘트 부스러짐|못·앵커 흔적" data-other="1"><span class="l">묵은 벽지를 뜯어 보면 나오는 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="c22" data-num="하자 연락 받은 집" data-unit="집"><span class="l">열 집 중 끝난 뒤 하자 연락을 받는 집은 몇 집인가요?</span></div>
+ <div class="q" data-t="c22" data-range="하자 보수 일수" data-unit="일"><span class="l">하자 연락을 받으면 보수까지 며칠 걸리나요?</span></div>
+ <div class="q" data-t="c22" data-radio="앞 공정 탓 하자의 책임" data-opts="도배 팀이 일단 고쳐 준다|업체가 정해 준다|원인을 낸 공정이 고친다|손님이 돈을 낸다|정해진 것이 없다"><span class="l">하자 원인이 도배가 아니라 앞 공정일 때 누가 고치나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>4. 앞 공정이 도배에 주는 영향</h2>
+ <p class="intro">목공·필름·전기·타일이 도배 품질에 어떤 영향을 주는지 여쭙니다.</p>
+ <div class="q" data-t="f2" data-check="도배를 힘들게 하는 앞 공정 마감" data-opts="석고 이음 퍼티가 불량|벽 수직·수평이 안 맞음|문틀·창틀 단차|몰딩·걸레받이 틈|못·타카 자국|필름 시공 경계|타일·전기 마감과 벽 단차" data-other="1"><span class="l">앞 공정 마감 가운데 도배를 힘들게 하는 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f4" data-radio="필름 시공한 집의 도배" data-opts="있다|조금 있다|거의 없다|필름 있는 집은 안 해 봤다"><span class="l">필름 시공한 집에서 도배할 때 어려운 점이 있나요?</span></div>
+ <div class="q" data-t="f4" data-check="도배 들어가기 전에 확인하는 것" data-opts="앞 공정이 다 끝났는지|벽 평탄·퍼티 상태|습기·곰팡이|전기·콘센트 마감|바닥 보양|방 환기·온도|벽지 입고" data-other="1"><span class="l">도배 들어가기 전에 확인하시는 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f4"><label class="l" for="q_t2">앞 공정 때문에 도배가 힘들었던 최근 한 건이 있다면 무엇이었나요?</label><span class="h">업체·고객 이름은 적지 마세요</span><textarea id="q_t2" name="앞 공정과 부딪친 최근 한 건" maxlength="1500"></textarea></div>
+ <div class="q" data-t="f10" data-radio="벽 상태 기록" data-opts="사진으로 남긴다|숫자로도 잰다|눈으로만 본다"><span class="l">도배 전에 벽 상태를 사진이나 숫자로 남기시나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>5. 벽지와 고객 선택</h2>
+ <p class="intro">손님이 벽지를 고를 때 시공하시는 쪽에서 본 모습이 궁금합니다.</p>
+ <div class="q" data-t="f7" data-radio="요즘 많이 시키는 벽지" data-opts="합지|실크|광폭 합지|페인트·도장|천·특수 벽지|필름"><span class="l">요즘 가장 많이 시키는 벽지는 무엇인가요?</span></div>
+ <div class="q" data-t="f7"><label class="l" for="q_t3">작년과 달라진 것이 있다면 무엇인가요?</label><textarea id="q_t3" name="작년과 달라진 것" maxlength="1500"></textarea></div>
+ <div class="q" data-t="f7" data-check="입주 단지에서 많이 보는 마감" data-opts="화이트·밝은 톤|포인트 벽지 한 면|도장 마감|무몰딩|천장도 같은 색|아이 방 친환경 자재" data-other="1"><span class="l">요즘 입주 단지에서 많이 보시는 마감 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f7" data-radio="시스템 에어컨 때문에 두 번 가는 일" data-opts="자주 있다|가끔 있다|없다|해 본 적 없다"><span class="l">시스템 에어컨 설치 때문에 도배를 두 번 가는 일이 있나요?</span></div>
+ <div class="q" data-t="c16" data-check="손님이 고르기 어려워하는 것" data-opts="샘플과 실제 색 차이|조명 아래에서 보이는 색|무늬·크기|값 차이의 이유|방마다 다르게 할지|친환경 등급" data-other="1"><span class="l">손님이 벽지를 고를 때 어려워하는 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="c16" data-num="샘플과 다르다는 말" data-unit="집"><span class="l">열 집 중 몇 집이 &quot;샘플과 다르다&quot;고 하나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>6. 무몰딩과 마감 품질</h2>
+ <p class="intro">몰딩 없이 벽과 천장을 맞대는 마감(마이너스 몰딩, 무몰딩)을 도배하시는 쪽에서는 어떻게 보시는지 여쭙니다.</p>
+ <div class="q" data-t="c21" data-radio="무몰딩 도배 경험" data-opts="여러 번|한두 번|해 본 적 없다"><span class="l">무몰딩 집 도배를 해 보셨나요?</span></div>
+ <div class="q" data-t="c21" data-check="무몰딩이면 달라지는 것" data-opts="시간이 더 걸린다|모서리 칼선이 어렵다|퍼티를 더 한다|하자 위험이 더 크다|앞 공정 정밀도에 달렸다|별 차이 없다" data-other="1"><span class="l">무몰딩이면 도배에서 달라지는 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="c21" data-range="무몰딩 도배 추가 품삯" data-unit="만 원"><span class="l">몰딩 있는 집과 견줘 무몰딩 집은 품삯을 얼마나 더 받으시나요?</span></div>
+ <div class="q" data-t="c21"><label class="l" for="q_t4">무몰딩에서 하자가 잘 나는 곳이 있다면 어디고 왜 그런가요?</label><textarea id="q_t4" name="무몰딩에서 하자가 잘 나는 곳" maxlength="1500"></textarea></div>
+ <div class="q" data-t="c21" data-radio="무몰딩 할 팀 구하기" data-opts="쉽다|어렵다|몇 팀 안 된다|안 해 봐서 모른다"><span class="l">무몰딩 도배를 할 수 있는 팀 구하기는 어떤가요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>7. 동탄과 단지 규정</h2>
+ <div class="q" data-t="f8" data-check="곤란한 단지 규정" data-opts="공사 시간 제한|엘리베이터 자재 반입 시간|보양 규정|이웃 민원(소음·냄새)|폐기물 반출|주차|곤란한 것 없다" data-other="1"><span class="l">단지 규정 가운데 도배에서 곤란한 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f5" data-check="동탄까지 올 때 거는 조건" data-opts="거리 수당|최소 일수·평수|품삯을 더|주차·식대|일정을 미리 알려 주기|결제가 빠를 것|조건 없다" data-other="1"><span class="l">동탄까지 오면서 거는 조건</span></div>
+ <div class="q" data-t="f5" data-radio="일정을 미리 알려 주는 기간" data-opts="일주일 전|2주 전|한 달 전|두 달 넘게 전"><span class="l">새 현장 일정을 얼마나 앞서 알려 주면 맞추기 쉬우세요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>8. 마지막으로</h2>
+ <div class="q"><label class="l" for="q_note">저희가 묻지 않았지만 꼭 알아 두면 좋을 것</label><textarea id="q_note" name="하고 싶은 말" maxlength="1500"></textarea></div>
+</section>
+
+<div class="send">
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 견적·공정표와 회사 방향을 정하는 데에만 씁니다. 답은 익명으로 정리하고 밖에 내지 않습니다. 이에 동의합니다.</span></label>
+ <button class="btn" type="submit" id="go">답 보내기</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+
+<script>
+{
+const URL_ = 'https://ovfwranulqnuxtwuqqdw.supabase.co', KEY = 'sb_publishable_mBt4vdtprHIskTYw4jxuEg_lxl5XgEA';
+const WHO = 'a3840030', ROLE = '도배 반장님', STORE = 'jc-iv-' + WHO;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let n = 0;
+const opt = (type, name, v) => { const id = 'o' + (++n); return '<label for="' + id + '"><input type="' + type + '" id="' + id + '" name="' + esc(name) + '" value="' + esc(v) + '">' + esc(v) + '</label>'; };
+const other = (q, key) => (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(key) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : '');
+for (const q of $$('[data-radio]')) q.insertAdjacentHTML('beforeend', '<div class="opts" role="radiogroup">' + q.dataset.opts.split('|').map((v) => opt('radio', q.dataset.radio, v)).join('') + '</div>' + other(q, q.dataset.radio));
+for (const q of $$('[data-check]')) q.insertAdjacentHTML('beforeend', '<div class="opts">' + q.dataset.opts.split('|').map((v) => opt('checkbox', q.dataset.check, v)).join('') + '</div>' + other(q, q.dataset.check));
+/* 숫자 칸: 범위(낮은 쪽~높은 쪽) 와 한 숫자. 이름이 같은 질문 문장으로 지도 주제에 묶인다 */
+const numIn = (name, ph) => '<input type="text" inputmode="decimal" class="numf" maxlength="8" name="' + esc(name) + '" placeholder="' + esc(ph) + '">';
+for (const q of $$('[data-range]')) { const k = q.dataset.range, u = q.dataset.unit; q.insertAdjacentHTML('beforeend', '<div class="rng"><label>낮을 때 ' + numIn(k + ' [' + u + '] 낮은 쪽', '숫자') + '</label><span>~</span><label>높을 때 ' + numIn(k + ' [' + u + '] 높은 쪽', '숫자') + '</label><span class="u">' + esc(u) + '</span></div>'); }
+for (const q of $$('[data-num]')) { const k = q.dataset.num, u = q.dataset.unit; q.insertAdjacentHTML('beforeend', '<div class="rng"><label>' + numIn(k + ' [' + u + ']', '숫자') + '</label><span class="u">' + esc(u) + '</span></div>'); }
+document.addEventListener('input', (e) => { if (e.target.classList && e.target.classList.contains('numf')) e.target.value = e.target.value.replace(/[^0-9.]/g, ''); }, true);
+
+const form = $('#f');
+/* 질문 → 인터뷰 지도 주제 (kit.js 와 같은 방식). 고객 조사 지도의 f·c·m 주제에 맞춘다 */
+const TOPIC = {};
+for (const q of $$('.q[data-t]')) for (const el of $$('input,textarea', q)) if (el.name) TOPIC[el.name] = q.dataset.t;
+function answers() {
+  const a = {};
+  for (const el of form.elements) {
+    if (!el.name || el.id === 'agree') continue;
+    if ((el.type === 'radio' || el.type === 'checkbox')) { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
+    else if (el.value.trim()) a[el.name] = el.value.trim();
+  }
+  return a;
+}
+function progress() {
+  const qs = $$('.q', form), done = qs.filter((q) => $$('input,textarea', q).some((el) => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim())).length;
+  $('#pg').textContent = done + ' / ' + qs.length; $('#pgb').style.width = (100 * done / qs.length) + '%';
+}
+let t = 0;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify({ a: answers(), at: Date.now() })); $('#sv').textContent = '저장됨'; } catch (e) { $('#sv').textContent = ''; } }, 400); progress(); }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { s = null; }
+  if (!s || !s.a) return;
+  for (const el of form.elements) {
+    if (!el.name || !(el.name in s.a)) continue;
+    const v = s.a[el.name];
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
+  }
+}
+form.addEventListener('input', save); form.addEventListener('change', save);
+load(); progress();
+
+/* 보내기: presurveys 에 넣기만 한다 (읽기는 관리자만). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049). 이름·연락처는 받지 않는다 */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#msg'), go = $('#go');
+  if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
+  const a = answers();
+  if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 골라 주셔도 큰 도움이 됩니다.'; return; }
+  go.disabled = true; go.textContent = '보내는 중…';
+  const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
+  const topics = {}; for (const k of Object.keys(a)) if (TOPIC[k]) topics[k] = TOPIC[k];
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || ROLE)).slice(0, 60), phone: '메일 인터뷰', complex: ('시공팀 조사 · ' + ROLE).slice(0, 120), home_type: null, unit: null,
+    payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, topics, note: a['하고 싶은 말'] || '' } };
+  try {
+    const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (!r.ok) throw new Error(r.status);
+    m.className = 'msg ok'; m.textContent = '잘 받았습니다. 시간 내어 적어 주셔서 정말 감사합니다. 고치고 싶은 답이 있으면 다시 보내셔도 됩니다.';
+    go.textContent = '다시 보내기'; go.disabled = false;
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적으신 답은 이 기기에 남아 있습니다.';
+    go.textContent = '답 보내기'; go.disabled = false;
+  }
+});
+}
+</script>
+</body>
+</html>
