@@ -87,7 +87,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
    <li><strong>숫자는 범위로, 짐작이면 짐작이라고.</strong> 확실하지 않은 숫자는 비워 두시거나 옆에 짐작이라고 적어 주세요.</li>
    <li><strong>해 보지 않으신 일은 "해 본 적 없다"</strong>를 고르시면 됩니다. 억지로 채우지 않으셔도 됩니다.</li>
   </ul></div>
- <div class="facts"><span>35분쯤 걸립니다 (66문항)</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장됩니다</span></div>
+ <div class="facts"><span>40분쯤 걸립니다 (73문항)</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장됩니다</span></div>
 </div>
 
 <form id="f" novalidate>
@@ -189,7 +189,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <div class="q" data-t="e1"><label class="l" for="q_x29">돈 관리에서 꼭 지킬 원칙 하나를 적어 주세요.</label><span class="h">예: 계약금·중도금 받는 때, 협력 팀 지급일, 회사에 남겨 둘 돈</span><textarea id="q_x29" name="돈 관리 원칙" maxlength="1500"></textarea></div>
 </section>
 <section class="part" data-part>
- <h2>9. 12/12 회의에서 정할 것</h2>
+ <h2>9. 사무 일, 시간이 어디에 드나요</h2>
+ <p class="intro">정채는 대표님들이 고객과 현장에 시간을 쓰실 수 있게, 사무 일은 프로그램이 대신하도록 만들려고 합니다. 그러려면 어디에 시간이 가장 많이 드는지부터 알아야 합니다. 지금 하시는 일, 또는 공동대표 때 하시던 일 기준으로 대략 적어 주세요.</p>
+ <div class="q" data-t="e7" data-nums="한 주에 사무 일에 쓰는 시간" data-unit="시간" data-labels="부동산·단지 조사|고객 상담·미팅 준비|견적 확인·고치기|계약서 쓰기·확인|고객 연락(카톡·전화)|협력 팀·거래처 연락|일정 관리|정산·세금계산서·영수증|회사 돈 관리(입출금·미수금)|SNS·블로그·마케팅|사람 관리·회의|서류·행정(인허가·보험 등)"><span class="l">보통의 한 주에, 사무 일마다 몇 시간쯤 쓰시나요?</span><span class="h">안 하시는 일은 비워 두세요. 짐작이면 충분합니다</span></div>
+ <div class="q" data-t="e7" data-check="가장 시간이 많이 드는 사무 일" data-opts="부동산·단지 조사|고객 상담·미팅 준비|견적 확인·고치기|계약서 쓰기·확인|고객 연락(카톡·전화)|협력 팀·거래처 연락|일정 관리|정산·세금계산서·영수증|회사 돈 관리(입출금·미수금)|SNS·블로그·마케팅|사람 관리·회의|서류·행정(인허가·보험 등)" data-other="1"><span class="l">그 가운데 시간이 가장 많이 드는 것 셋 (세 개까지 골라 주세요)</span></div>
+ <div class="q" data-t="e7" data-check="가장 하기 싫은 사무 일" data-opts="부동산·단지 조사|고객 상담·미팅 준비|견적 확인·고치기|계약서 쓰기·확인|고객 연락(카톡·전화)|협력 팀·거래처 연락|일정 관리|정산·세금계산서·영수증|회사 돈 관리(입출금·미수금)|SNS·블로그·마케팅|사람 관리·회의|서류·행정(인허가·보험 등)" data-other="1"><span class="l">시간과 상관없이 가장 하기 싫거나 실수가 잦은 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="e7" data-check="지금 쓰는 도구" data-opts="손으로 쓰기·종이|엑셀·구글 시트|카카오톡|문자·전화|회계 프로그램|은행 앱|노션·메모 앱|캘린더" data-other="1"><span class="l">지금 사무 일에 쓰시는 도구 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="e7"><label class="l" for="q_x30">같은 내용을 두 번, 세 번 옮겨 적는 일이 있나요? 무엇을 어디에서 어디로 옮기시나요?</label><span class="h">예: 상담 메모 → 견적 엑셀 → 계약서 → 정산표 → 세무사 자료</span><textarea id="q_x30" name="옮겨 적는 일" maxlength="1500"></textarea></div>
+ <div class="q" data-t="e6"><label class="l" for="q_x31">공동대표 때, 사무 일 때문에 놓친 것이나 사고가 난 일이 있나요? 프로그램이 있었다면 막을 수 있었을까요?</label><span class="h">예: 미수금을 늦게 알아챔, 견적과 발주가 어긋남, 일정 겹침</span><textarea id="q_x31" name="사무 일 때문에 놓친 것" maxlength="1500"></textarea></div>
+ <div class="q" data-t="e6"><label class="l" for="q_x32">사무 일을 프로그램이 다 해 준다면, 그 시간에 무엇을 더 하고 싶으세요?</label><span class="h">예: 고객 만나기, 단지·부동산 영업, 협력 업체 늘리기, 쉬기</span><textarea id="q_x32" name="아낀 시간에 할 것" maxlength="1500"></textarea></div>
+</section>
+<section class="part" data-part>
+ <h2>10. 12/12 회의에서 정할 것</h2>
  <p class="intro">여섯 가지마다 지금 생각하시는 안을 한 줄과, 그렇게 보시는 까닭을 적어 주세요. 정하지 못하셨으면 "미정"이라고 적으셔도 됩니다. 단지는 이름과 입주 연도, 세대수를 함께 적어 주시면 좋습니다.</p>
  <div class="q" data-t="d1"><span class="l">D1 타깃 단지</span><span class="h">12/12 회의에서 정할 것: 첫 타깃 단지 2~3곳</span><label class="sub" for="q_x12">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x12" name="d1 안" maxlength="200" placeholder="예: 단지 이름 1~3곳"><div class="rng" style="margin-top:8px"><label>입주 연도 <input type="text" inputmode="decimal" class="numf" maxlength="8" name="d1 1순위 입주 연도" placeholder="연도"></label><label>세대수 <input type="text" inputmode="decimal" class="numf" maxlength="8" name="d1 1순위 세대수" placeholder="세대"></label><span class="u">(1순위 단지 기준)</span></div><label class="sub" for="q_x13">그렇게 보는 까닭</label><textarea id="q_x13" name="d1 까닭" maxlength="1500"></textarea></div>
  <div class="q" data-t="d2"><span class="l">D2 상품·금액</span><span class="h">12/12 회의에서 정할 것: 대표 상품의 범위와 금액대</span><label class="sub" for="q_x14">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x14" name="d2 안" maxlength="200" placeholder="예: 무엇을 어디까지, 얼마쯤"><label class="sub" for="q_x15">그렇게 보는 까닭</label><textarea id="q_x15" name="d2 까닭" maxlength="1500"></textarea></div>
