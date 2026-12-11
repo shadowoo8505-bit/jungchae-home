@@ -87,7 +87,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
    <li><strong>숫자는 범위로, 짐작이면 짐작이라고.</strong> 확실하지 않은 숫자는 비워 두시거나 옆에 짐작이라고 적어 주세요.</li>
    <li><strong>해 보지 않으신 일은 "해 본 적 없다"</strong>를 고르시면 됩니다. 억지로 채우지 않으셔도 됩니다.</li>
   </ul></div>
- <div class="facts"><span>20분쯤 걸립니다 (49문항)</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장됩니다</span></div>
+ <div class="facts"><span>25분쯤 걸립니다 (56문항)</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장됩니다</span></div>
 </div>
 
 <form id="f" novalidate>
@@ -161,7 +161,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 </section>
 
 <section class="part" data-part>
- <h2>7. 고객이 한 말</h2>
+ <h2>7. 가구 직접 제작: 현장 하나에 아끼는 돈과 더 드는 손</h2>
+ <p class="intro">가구를 직접 만들면 현장 하나에서 얼마를 아끼고 얼마를 더 버는지, 손은 얼마나 더 드는지를 함께 보려는 칸입니다. 더 드는 손은 실측·도면·재단표·견적을 자동으로 만들어 주는 프로그램으로 줄이려 합니다. 숫자는 범위로 적어 주시고, 짐작이면 짐작이라고 적어 주세요.</p>
+ <div class="q" data-t="f3"><label class="l" for="q_x28">떠올릴 현장 하나를 적어 주세요. 평형과 가구를 어디까지 했는지요.</label><span class="h">예: 34평, 주방·붙박이장 2·신발장·욕실장</span><textarea id="q_x28" name="가구 기준 현장" maxlength="1500"></textarea></div>
+ <div class="q" data-t="f3" data-texts="가구별 외주와 직접 제작 금액" data-labels="주방 몸통·도어|붙박이장|신발장·현관장|욕실장|드레스룸·시스템장|거실장·책장" data-ph="외주 ○○만 원 / 직접(자재+사람) ○○만 원"><span class="l">그 현장 가구를 외주 가구 업체에 맡길 때와 직접 만들 때의 금액을 가구마다 적어 주세요</span><span class="h">해당 없는 가구는 비워 두세요</span></div>
+ <div class="q" data-t="f3"><label class="l" for="q_x29">그 현장 하나에서 직접 제작으로 고객 값은 얼마쯤 내려 줄 수 있고, 그러고도 정채에 얼마쯤 더 남을까요?</label><span class="h">예: 고객 값 200~300만 원 내림, 정채 몫 300~500만 원 늚</span><textarea id="q_x29" name="현장당 아끼는 돈과 더 버는 돈" maxlength="1500"></textarea></div>
+ <div class="q" data-t="f4" data-texts="직접 제작에 드는 손" data-labels="실측|도면 그리기|재단표·자재 목록|자재 발주·받기|재단·가공|조립|현장 설치·수정|견적·고객 확인" data-ph="몇 명 × 몇 시간 (또는 몇 일)"><span class="l">그 현장 가구를 직접 만들 때 일마다 드는 손을 적어 주세요</span><span class="h">외주에 맡길 때는 안 드는 손만 적으셔도 됩니다</span></div>
+ <div class="q" data-t="f4" data-check="프로그램이 대신하면 좋을 일" data-opts="실측 치수 정리|도면 그리기|재단표 뽑기|자재 목록·발주서|견적서|고객 확인용 그림|설치 순서표|없다" data-other="1"><span class="l">프로그램이 대신해 주면 가장 손이 줄 일 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f4"><label class="l" for="q_x30">프로그램이 그 일을 대신하면 현장 하나에 손이 얼마쯤 줄까요? 그러면 한 달에 몇 현장부터 직접 제작이 외주보다 낫다고 보시나요?</label><textarea id="q_x30" name="프로그램으로 줄 손과 손익 갈림" maxlength="1500"></textarea></div>
+ <div class="q" data-t="f11"><label class="l" for="q_x31">직접 만들지 않고 맡기는 편이 나은 가구나 부품이 있다면 무엇이고, 까닭은 무엇인가요?</label><span class="h">예: 도장 도어, 하드웨어, 상판</span><textarea id="q_x31" name="맡기는 편이 나은 가구" maxlength="1500"></textarea></div>
+</section>
+<section class="part" data-part>
+ <h2>8. 고객이 한 말</h2>
  <p class="intro">고객 인터뷰에서 나온 말입니다. 현장에서 보시기에 어떤지 골라 주세요. 까닭은 한 줄이면 됩니다.</p>
  <div class="q" data-t="f11" data-radio="말 필름 마감" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">필름으로 방문·걸레받이·주방 상하부장을 덮었는데 생각보다 비용이 더 나왔고, 마감도 마음에 들지 않았다.<small>동탄 시범단지 반셀프 입주자</small></div><span class="l">이 말에 얼마나 동의하세요?</span></div>
  <div class="q" data-t="c23" data-radio="말 뺀 공정" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">안방 욕실만 빼고 고쳤다가 2년 넘어 타일이 들뜨고 곰팡이가 생겨, 따로 500만~800만 원을 들여 다시 고쳤다. 처음에 같이 했으면 더 쌌을 것이다.<small>셀프로 고친 35평형 거주자</small></div><span class="l">이 말에 얼마나 동의하세요?</span></div>
@@ -169,7 +180,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 </section>
 
 <section class="part" data-part>
- <h2>8. 12/12 회의에서 정할 것</h2>
+ <h2>9. 12/12 회의에서 정할 것</h2>
  <p class="intro">여섯 가지마다 지금 생각하시는 안을 한 줄과, 그렇게 보시는 까닭을 적어 주세요. 정하지 못하셨으면 "미정"이라고 적으셔도 됩니다.</p>
  <div class="q" data-t="d1"><span class="l">D1 타깃 단지</span><span class="h">12/12 회의에서 정할 것: 첫 타깃 단지 2~3곳</span><label class="sub" for="q_x14">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x14" name="d1 안" maxlength="200" placeholder="예: 단지 이름 1~3곳"><label class="sub" for="q_x15">그렇게 보는 까닭</label><textarea id="q_x15" name="d1 까닭" maxlength="1500"></textarea></div>
  <div class="q" data-t="d2"><span class="l">D2 상품·금액</span><span class="h">12/12 회의에서 정할 것: 대표 상품의 범위와 금액대</span><label class="sub" for="q_x16">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x16" name="d2 안" maxlength="200" placeholder="예: 무엇을 어디까지, 얼마쯤"><label class="sub" for="q_x17">그렇게 보는 까닭</label><textarea id="q_x17" name="d2 까닭" maxlength="1500"></textarea></div>
