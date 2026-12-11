@@ -84,7 +84,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
    <li><strong>숫자는 범위로, 짐작이면 짐작이라고.</strong> 확실하지 않은 숫자는 비워 두시거나 옆에 짐작이라고 적어 주세요.</li>
    <li><strong>해 보지 않으신 일, 겪지 않으신 일은 비워 두세요.</strong> 고객 이름이나 단지 동호수는 적지 않으셔도 됩니다.</li>
   </ul></div>
- <div class="facts"><span>25분쯤 걸립니다 (38문항)</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장됩니다</span></div>
+ <div class="facts"><span>30분쯤 걸립니다 (45문항)</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장됩니다</span></div>
 </div>
 
 <form id="f" novalidate>
@@ -133,8 +133,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <div class="q" data-t="f4" data-num="세라믹 때문에 밀린 날수" data-unit="일"><span class="l">이 일로 공사가 며칠 밀리나요?</span></div>
  <div class="q" data-t="f2" data-radio="세라믹 손해 부담" data-opts="정채|가구 업체|나눔|아직 정하지 못했다" data-other="1"><span class="l">이 손해는 누가 부담하나요?</span></div>
  <div class="q" data-t="c22"><label class="l" for="q_x3">고객에게는 어떻게 설명하셨나요? 한 줄로 적어 주세요.</label><textarea id="q_x3" name="세라믹 고객 설명" maxlength="1500"></textarea></div>
- <div class="q" data-t="e1" data-check="세라믹 다시 안 하려면 넣을 것" data-opts="발주서에 북매칭·무늬 방향 그림 넣기|재단 전에 가구 업체와 실물·사진 확인|슬랩 번호와 배치도 받기|현장 도착 때 검수표|책임·비용을 계약서에 미리 적기|대표가 직접 공장에 가서 보기" data-other="1" data-texts="세라믹 가장 먼저 넣을 단계" data-labels="어느 단계에 무엇을 가장 먼저 넣을지 한 줄" data-ph="한 줄"><span class="l">다음에 막으려면 어느 단계에 무엇을 넣어야 한다고 보시나요? (여러 개 골라도 됩니다)</span></div>
- <div class="q" data-t="f2"><label class="l" for="q_x4">이런 실수를 앱이나 프로그램이 미리 잡아 줄 수 있다면 어떤 확인이 들어가야 할까요?</label><span class="h">예: 발주 전 체크리스트, 무늬 배치 그림 확인 단계</span><textarea id="q_x4" name="세라믹 프로그램이 잡을 확인" maxlength="1500"></textarea></div>
+ <div class="q" data-t="e1" data-check="세라믹 다시 안 하려면 넣을 것" data-opts="발주서에 북매칭·무늬 방향 그림 넣기 (프로그램이 만들어 줌)|재단 전에 가구 업체와 실물·사진 확인|슬랩 번호와 배치도 받기|현장 도착 때 검수표|책임·비용을 계약서에 미리 적기|대표가 직접 공장에 가서 보기" data-other="1" data-texts="세라믹 가장 먼저 넣을 단계" data-labels="어느 단계에 무엇을 가장 먼저 넣을지 한 줄" data-ph="한 줄"><span class="l">다음에 막으려면 어느 단계에 무엇을 넣어야 한다고 보시나요? (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f2"><label class="l" for="q_x4">위의 막는 일을 대표님이 손으로 다 하시면 시간이 너무 듭니다. 도면·실측을 넣으면 발주서, 무늬 배치 그림, 체크리스트를 프로그램이 만들어 주고 대표님은 확인만 누른다면, 그 안에 어떤 확인이 꼭 들어가야 할까요?</label><span class="h">예: 북매칭 여부와 슬랩 번호, 재단 전 가구 업체 확인 사진, 도착 때 검수 항목</span><textarea id="q_x4" name="세라믹 프로그램이 잡을 확인" maxlength="1500"></textarea></div>
  <div class="q" data-t="e2" data-radio="뜯은 경험 기록 공유" data-opts="동의한다|고객 정보를 빼면 동의한다|아직 곤란하다" data-texts="뜯은 경험 기록 공유 한 줄" data-labels="그렇게 고르신 까닭 한 줄" data-ph="한 줄"><span class="l">이 일을 회사 안 "뜯은 경험 기록"으로 남겨 다른 직원·협력 팀과 공유하는 데 동의하세요?</span></div>
 </section>
 
@@ -153,7 +153,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 </section>
 
 <section class="part" data-part>
- <h2>5. 12/12 회의 뒤 정할 것</h2>
+ <h2>5. 사무 일, 시간이 어디에 드나요</h2>
+ <p class="intro">정채는 대표님이 현장과 고객에 시간을 쓰실 수 있게, 사무 일은 프로그램이 대신하도록 만들려고 합니다. 그러려면 지금 어디에 시간이 가장 많이 드는지부터 알아야 합니다. 대략적인 짐작으로 적어 주시면 됩니다.</p>
+ <div class="q" data-t="e7" data-nums="한 주에 사무 일에 쓰는 시간" data-unit="시간" data-labels="상담·미팅 준비|실측 정리|도면·스케치|견적서 쓰기·고치기|자재 고르기·값 알아보기|발주서·발주 연락|협력 팀 일정 맞추기|고객 연락(카톡·전화)|공정 사진·진행 보고|정산·세금계산서·영수증|A/S 접수·처리|SNS·블로그"><span class="l">현장이 돌아가는 보통의 한 주에, 사무 일마다 몇 시간쯤 쓰시나요?</span><span class="h">안 하시는 일은 비워 두세요. 짐작이면 충분합니다</span></div>
+ <div class="q" data-t="e7" data-check="가장 시간이 많이 드는 사무 일" data-opts="상담·미팅 준비|실측 정리|도면·스케치|견적서 쓰기·고치기|자재 고르기·값 알아보기|발주서·발주 연락|협력 팀 일정 맞추기|고객 연락(카톡·전화)|공정 사진·진행 보고|정산·세금계산서·영수증|A/S 접수·처리|SNS·블로그" data-other="1"><span class="l">그 가운데 시간이 가장 많이 드는 것 셋 (세 개까지 골라 주세요)</span></div>
+ <div class="q" data-t="e7" data-check="가장 하기 싫은 사무 일" data-opts="상담·미팅 준비|실측 정리|도면·스케치|견적서 쓰기·고치기|자재 고르기·값 알아보기|발주서·발주 연락|협력 팀 일정 맞추기|고객 연락(카톡·전화)|공정 사진·진행 보고|정산·세금계산서·영수증|A/S 접수·처리|SNS·블로그" data-other="1"><span class="l">시간과 상관없이 가장 하기 싫거나 실수가 잦은 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="e7" data-check="지금 쓰는 도구" data-opts="손으로 쓰기·종이|엑셀|카카오톡|문자·전화|스케치업|캐드|사진 앨범|견적 프로그램|노션·메모 앱" data-other="1"><span class="l">지금 사무 일에 쓰시는 도구 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="e7"><label class="l" for="q_x11">같은 내용을 두 번, 세 번 옮겨 적는 일이 있나요? 무엇을 어디에서 어디로 옮기시나요?</label><span class="h">예: 실측 수첩 → 엑셀 견적 → 발주서 → 카톡 → 정산표</span><textarea id="q_x11" name="옮겨 적는 일" maxlength="1500"></textarea></div>
+ <div class="q" data-t="e7"><label class="l" for="q_x12">현장이 있는 보통의 하루를 시간대로 적어 주세요. 사무 일은 언제 하시나요?</label><span class="h">예: 7시 현장 → 12시 발주 전화 → 18시 견적 → 22시 정산</span><textarea id="q_x12" name="하루 시간표" maxlength="1500"></textarea></div>
+ <div class="q" data-t="e6"><label class="l" for="q_x13">사무 일을 프로그램이 다 해 준다면, 그 시간에 무엇을 더 하고 싶으세요?</label><span class="h">예: 현장 한 곳 더, 디자인 공부, 고객 상담, 쉬기</span><textarea id="q_x13" name="아낀 시간에 할 것" maxlength="1500"></textarea></div>
+</section>
+<section class="part" data-part>
+ <h2>6. 12/12 회의 뒤 정할 것</h2>
  <p class="intro">여섯 가지 가운데 1차 답에서 더 듣고 싶은 것만 짧게 여쭙니다.</p>
  <div class="q" data-t="d1" data-radio="시작 단지 수" data-opts="우포한 한 곳으로 충분하다|두 곳은 있어야 한다|세 곳은 있어야 한다|모르겠다" data-texts="두 번째 이후 단지" data-labels="두 번째 이후 단지가 있다면 어디이고, 까닭" data-ph="한 줄"><div class="quote">1차 때 첫 타깃 단지로 시범 우포한을 적으셨습니다.<small>현장 쪽에서 한 곳으로 시작해도 충분한지 여쭙니다.</small></div><span class="l">현장 대표님 눈으로 볼 때, 처음 시작은 몇 곳이 맞나요?</span></div>
  <div class="q" data-t="d5" data-radio="광교 사무실 사후 처리" data-opts="1|2|3|4|5|잘 모르겠다" data-why="1"><div class="quote">1차 때 사무실은 동탄 또는 광교의 쇼룸과 업무 공간이라고 적으셨고, 사후 처리만 빠르면 가까울 필요가 없다고 보셨습니다.<small>광교에 두면 동탄 현장에서 하자 연락이 왔을 때 현장에 가는 일이 걸리지 않을지 현장 눈으로 봐 주세요.</small></div><span class="l">사무실이 광교에 있어도 동탄 현장 사후 처리를 빠르게 할 수 있을까요? (1 어렵다 ~ 5 충분하다)</span></div>
