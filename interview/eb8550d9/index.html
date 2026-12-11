@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 백효인 대표님께 여쭙기</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<!--
+  대표 설문 페이지 (2026-12-11 고문). 대상: 백효인 대표 (현장 쪽). 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
+  알고 싶은 것: 마스터 지도 17판의 대표 경험 축(e1~e3), 현장 축(f)과 이케아 가설의 현장 쪽(f11·f12), 12/12 회의 결정 d1~d6 마다 지금 안과 까닭.
+  질문마다 data-t 로 지도 주제·결정 id 를 달아 payload.topics 로 보낸다 (511537f5 와 같은 방식). 견준 표: docs/고객조사/대표_설문_견줌.md
+  대표 본인이 회사 사람이라 원가 같은 내부 숫자도 묻는다. 답은 정채 안에서만 본다고 첫머리에 적었다. 취향 찾기·정채 방향 구역 없음.
+  답은 presurveys (kind 'interview', who eb8550d9). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
+-->
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--faint)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo small{font-weight:300;margin-left:6px;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;color:var(--sub)}
+.bar .track{flex:1;height:4px;background:var(--faint);border-radius:2px;overflow:hidden}.bar .track i{display:block;height:100%;width:0;background:var(--mark);transition:width .3s}
+.hero{padding:40px 0 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+section.part{padding:36px 0 12px;border-top:1px solid var(--faint)}
+.part>.intro{color:var(--sub);margin-bottom:22px}
+.q{margin:0 0 28px}
+.q>.l{display:block;font-weight:600;margin-bottom:8px}
+.q>.h{display:block;font-size:14px;color:var(--sub);margin:-4px 0 8px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(161,98,7,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.other{margin-top:8px}
+.rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.rng label{display:flex;align-items:center;gap:4px;font-size:14px}
+.rng input{width:4.6em;padding:12px 8px;text-align:right}
+.rng .u{font-size:15px;color:var(--sub)}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.send{padding:30px 0 60px;border-top:1px solid var(--faint)}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.msg.err{display:block;background:#fef2f2;color:#991b1b}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.saved{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rules{margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+.rules b{display:block;margin-bottom:4px}
+.rules ul{margin:0;padding-left:1.1em}.rules li{margin-bottom:6px}
+.q .sub{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
+.quote{margin:0 0 10px;padding:12px 14px;background:var(--tint);border-left:3px solid var(--mark);border-radius:6px}
+.quote small{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.nums{display:flex;flex-direction:column;gap:6px}.nums label{display:flex;align-items:center;gap:8px;font-size:15px}.nums label span{min-width:7em}
+.why{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>백효인 대표님께 여쭙고 싶습니다</h1>
+ <p>백효인 대표님, 안녕하세요. 고문입니다. 12/12 회의에서 첫 타깃 단지, 상품과 금액, 한 문장, 고객 통로, 사무실, 대표 이야기를 정하게 됩니다. 그 전에 백효인 대표님이 보신 것을 먼저 듣고 싶습니다.</p>
+ <p class="lead">두 대표의 의견이 회사의 첫 방향을 정합니다. 현장에서 직접 하신 일로 답할 수 있는 것만 적어 주세요. 이케아 몸통 주방은 현장 쪽에서 되는지, 하루에 얼마가 드는지를 듣고 싶습니다. 맞고 틀린 답은 없습니다. 아시는 만큼, 휴대폰으로 편하게 적어 주세요.</p>
+ <div class="rules"><b>먼저 말씀드립니다</b>
+  <ul>
+   <li><strong>답은 정채 안에서만 봅니다.</strong> 원가나 하루 값 같은 회사 안 숫자도 편하게 적어 주세요. 밖으로 나가지 않습니다.</li>
+   <li><strong>숫자는 범위로, 짐작이면 짐작이라고.</strong> 확실하지 않은 숫자는 비워 두시거나 옆에 짐작이라고 적어 주세요.</li>
+   <li><strong>해 보지 않으신 일은 "해 본 적 없다"</strong>를 고르시면 됩니다. 억지로 채우지 않으셔도 됩니다.</li>
+  </ul></div>
+ <div class="facts"><span>20분쯤 걸립니다 (39문항)</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장됩니다</span></div>
+</div>
+
+<form id="f" novalidate>
+<section class="part" data-part>
+ <h2>1. 하시는 일</h2>
+ <p class="intro">답을 읽을 때 기준이 되는 칸입니다.</p>
+ <div class="q" data-t="e3" data-skip="1"><label class="l" for="q_x1">호칭</label><span class="h">미리 적어 두었습니다. 고치셔도 됩니다.</span><input type="text" id="q_x1" name="호칭" maxlength="40" value="백효인 대표"></div>
+ <div class="q" data-t="e3" data-num="현장 일을 한 햇수" data-unit="년"><span class="l">집이나 매장 현장 일을 직접 하신 지 몇 해쯤 되셨어요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>2. 직접 겪으신 현장 일</h2>
+ <p class="intro">현장 하나를 떠올려 주세요. 매장이든 집이든, 지금도 눈에 선한 곳이면 됩니다. 점주나 고객 이름은 적지 않으셔도 됩니다. 정해진 답은 없고, 해 보지 않으셨으면 그렇다고만 골라 주세요.</p>
+ <div class="q" data-t="e1"><label class="l" for="q_x2">매장 문을 연 지 1년쯤 지나 점주가 가장 많이 불평한 자재나 마감은 무엇이었나요?</label><span class="h">현장 하나를 떠올려, 어떤 곳이었는지 한 줄 먼저 적어 주세요</span><textarea id="q_x2" name="문 연 뒤 점주가 가장 불평한 것" maxlength="1500"></textarea></div>
+ <div class="q" data-t="e1"><label class="l" for="q_x3">그 불평이 나온 뒤, 다음 현장부터 무엇으로 바꾸셨나요?</label><textarea id="q_x3" name="불평 뒤 바꾼 것" maxlength="1500"></textarea></div>
+ <div class="q" data-t="e1" data-num="문 연 뒤 문제 중 설계로 막을 수 있었던 것" data-unit="건"><span class="l">문 연 뒤 생긴 문제 열 건 가운데, 설계로 막을 수 있었던 것은 몇 건쯤이에요?</span></div>
+ <div class="q" data-t="e2" data-radio="벽·천장 속에 안 넣어 나중에 뜯은 일" data-opts="여러 번 있다|한두 번 있다|없다"><span class="l">벽이나 천장 속에 미리 넣어 두지 않아서 나중에 뜯은 적이 있나요?</span></div>
+ <div class="q" data-t="e2"><label class="l" for="q_x4">(있다면) 그때 무엇을 넣었어야 했나요?</label><textarea id="q_x4" name="나중에 뜯어 넣은 것" maxlength="1500"></textarea></div>
+ <div class="q" data-t="e2" data-range="뜯어서 다시 한 일수" data-unit="일"><span class="l">(있다면) 뜯어서 다시 하는 데 며칠 걸렸어요?</span><span class="h">짧게 걸렸을 때와 길게 걸렸을 때</span></div>
+ <div class="q" data-t="e3" data-check="해 본 현장 종류" data-opts="아파트 주거|매장·카페|PC방|사무실|병원·의원|어린이 시설|체육 시설|숙박" data-other="1"><span class="l">지금까지 해 보신 현장 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="e3"><label class="l" for="q_x5">그 가운데 지금 집 공사에 그대로 쓰시는 것이 있다면 무엇인가요?</label><textarea id="q_x5" name="집 공사에 그대로 쓰는 것" maxlength="1500"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>3. 현장 값과 기간 (대표님이 직접 하신 일 기준)</h2>
+ <p class="intro">34평 아파트 한 채 기준으로, 낮을 때와 높을 때를 적어 주세요. 정채 안에서만 보는 글이니 원가 쪽 숫자도 편하게 적어 주세요. 모르는 칸은 비워 두셔도 됩니다.</p>
+ <div class="q" data-t="f3" data-range="집 전체 평당 공사비" data-unit="만 원/평"><span class="l">집 전체를 고칠 때 평당 공사비는 어느 범위로 보세요?</span><span class="h">철거부터 마감까지, 가구·가전 제외</span></div>
+ <div class="q" data-t="f4" data-range="집 전체 공사 일수" data-unit="일"><span class="l">집 전체 공사는 첫 철거부터 마감까지 며칠 걸리나요?</span><span class="h">일한 날 기준</span></div>
+ <div class="q" data-t="f2" data-check="뜯어 보면 자주 나오는 문제" data-opts="분배기·배관이 낡음|방수 불량|단열이 빠짐|결로·곰팡이|샷시 틈|오래된 전기 배선|바닥·벽 평탄 불량" data-other="1"><span class="l">10년 넘은 집을 뜯으면 자주 나오는 문제 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f5" data-num="꾸준히 일하는 협력 팀 수" data-unit="팀"><span class="l">꾸준히 같이 일하는 공정 팀은 몇 팀쯤 되세요?</span></div>
+ <div class="q" data-t="f5" data-check="구하기 어려운 협력 팀" data-opts="목공|도장|타일|설비·배관|전기|샷시|도배|철거|필름·랩핑|구하기 어려운 곳 없다" data-other="1"><span class="l">동탄에서 새로 구하기 가장 어려운 공정 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f10" data-radio="공사 전 재기" data-opts="매번 한다|가끔 한다|거의 안 하고 눈으로 본다"><span class="l">공사 전에 집을 따로 재는 일을 하세요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>4. 이케아 몸통 주방</h2>
+ <p class="intro">고문이 낸 생각 하나를 현장에서 되는지 보려는 칸입니다. 이케아 주방 몸통은 그대로 쓰고, 정채는 설치와 현장 맞춤 공임만 공개 단가로 받는 안입니다. 이케아 주방을 해 본 적이 없으시면 "해 본 적 없다"를 고르시고, 모르는 칸은 비워 두세요.</p>
+ <div class="q" data-t="f11" data-radio="이케아 주방 해 본 횟수" data-opts="여러 번 했다|한두 번 했다|해 본 적 없다"><span class="l">이케아 주방을 조립하거나 손봐 본 적이 있나요?</span></div>
+ <div class="q" data-t="f11" data-check="이케아 몸통 치수 손볼 곳" data-opts="상부장 높이|냉장고장|걸레받이|필러·커버 패널|후드·가스 위치|배관 위치|해 본 적 없어 모르겠다" data-other="1"><span class="l">국내 아파트에 넣을 때 치수가 안 맞아 손보는 곳 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f11" data-range="이케아 몸통 설치와 현장 맞춤 일수" data-unit="일"><span class="l">이케아 몸통을 설치하고 현장에 맞춰 마감까지 한 집에 며칠 걸린다고 보세요?</span><span class="h">해 보셨으면 실제로, 아니면 예상으로</span></div>
+ <div class="q" data-t="f11" data-range="대표님이 직접 현장에서 할 때 하루 값" data-unit="만 원/일"><span class="l">대표님이 현장에서 직접 하루 일하시면 하루 값을 얼마로 보세요?</span><span class="h">낮을 때와 높을 때. 회사 안에서만 봅니다</span></div>
+ <div class="q" data-t="f11" data-check="이케아 몸통에 덧입힐 수 있는 것" data-opts="무늬목|필름 랩핑|스테인리스 판|도장|해 본 적 없어 판단 못 한다" data-other="1"><span class="l">이케아 몸통에 덧입혀 고급스럽게 만들 수 있다고 보시는 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f11" data-check="덧입힌 뒤 생길 하자" data-opts="필름 들뜸·모서리|무늬목 갈라짐·습기|스테인리스 긁힘·열|이음매 틈|경첩·서랍 하중|보증이 끊김|문제 없다" data-other="1"><span class="l">덧입히면 생길 만한 하자 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f12" data-radio="이케아 몸통 하자 책임" data-opts="부품은 이케아·시공은 정채|덧입힌 것까지 정채|고객이 사서 고객 몫|그때그때 다르다"><span class="l">이케아 몸통에 하자가 났을 때, 책임은 어떻게 나누는 것이 맞다고 보세요?</span></div>
+ <div class="q" data-t="f12" data-num="고객이 산 자재로 한 공사" data-unit="건"><span class="l">고객이 직접 산 자재를 받아 시공한 것은 열 건 가운데 몇 건쯤이에요?</span></div>
+ <div class="q" data-t="f12" data-radio="주문 전 검수" data-opts="꼭 필요하다|있으면 좋다|필요 없다"><span class="l">고객이 산 목록을 주문 전에 정채가 한 번 봐 주는 단계가 필요하다고 보세요?</span></div>
+ <div class="q" data-t="c28" data-radio="가설 주방값 영수증" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">주방값은 이케아 영수증 그대로 두고, 정채는 설치와 현장 맞춤 공임만 공개 단가로 받는다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
+ <div class="q" data-t="f11" data-radio="가설 대표 직접 시공" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">이케아 몸통에 무늬목·필름·스테인리스 판을 입혀 고급스럽게 만들고, 대표님이 현장에서 직접 하면 값이 싸질 것이다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>5. 고객이 한 말</h2>
+ <p class="intro">고객 인터뷰에서 나온 말입니다. 현장에서 보시기에 어떤지 골라 주세요. 까닭은 한 줄이면 됩니다.</p>
+ <div class="q" data-t="f11" data-radio="말 필름 마감" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">필름으로 방문·걸레받이·주방 상하부장을 덮었는데 생각보다 비용이 더 나왔고, 마감도 마음에 들지 않았다.<small>동탄 시범단지 반셀프 입주자</small></div><span class="l">이 말에 얼마나 동의하세요?</span></div>
+ <div class="q" data-t="c23" data-radio="말 뺀 공정" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">안방 욕실만 빼고 고쳤다가 2년 넘어 타일이 들뜨고 곰팡이가 생겨, 따로 500만~800만 원을 들여 다시 고쳤다. 처음에 같이 했으면 더 쌌을 것이다.<small>셀프로 고친 35평형 거주자</small></div><span class="l">이 말에 얼마나 동의하세요?</span></div>
+ <div class="q" data-t="c3" data-radio="말 투명 견적" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">재료비와 인건비는 그대로 보여 주고, 공사잡비와 이윤은 10~20%라고 밝히는 견적이라면 맡기고 싶다.<small>같은 거주자</small></div><span class="l">이 말에 얼마나 동의하세요?</span></div>
+ <div class="q" data-t="c24" data-radio="말 적은 예산" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">예산이 적다고 손사래 치며 가라는 업체가 싫어서 셀프로 했다. 적은 예산에도 맞춰 주거나, 최소 예산이 왜 그만큼인지 설명해 주길 바란다.<small>같은 거주자</small></div><span class="l">이 말에 얼마나 동의하세요?</span></div>
+ <div class="q" data-t="d2" data-radio="말 하이엔드 값" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">34평 1억은 알맞다고 보지만, 동탄 소비자가 비싼 것에도 하겠다는 마인드가 있을지는 걱정이다.<small>하이엔드 업체에 집 전체를 맡겨 고친 33평 거주자</small></div><span class="l">이 말에 얼마나 동의하세요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>6. 12/12 회의에서 정할 것</h2>
+ <p class="intro">여섯 가지마다 지금 생각하시는 안을 한 줄과, 그렇게 보시는 까닭을 적어 주세요. 정하지 못하셨으면 "미정"이라고 적으셔도 됩니다.</p>
+ <div class="q" data-t="d1"><span class="l">D1 타깃 단지</span><span class="h">12/12 회의에서 정할 것: 첫 타깃 단지 2~3곳</span><label class="sub" for="q_x6">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x6" name="d1 안" maxlength="200" placeholder="예: 단지 이름 1~3곳"><label class="sub" for="q_x7">그렇게 보는 까닭</label><textarea id="q_x7" name="d1 까닭" maxlength="1500"></textarea></div>
+ <div class="q" data-t="d2"><span class="l">D2 상품·금액</span><span class="h">12/12 회의에서 정할 것: 대표 상품의 범위와 금액대</span><label class="sub" for="q_x8">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x8" name="d2 안" maxlength="200" placeholder="예: 무엇을 어디까지, 얼마쯤"><label class="sub" for="q_x9">그렇게 보는 까닭</label><textarea id="q_x9" name="d2 까닭" maxlength="1500"></textarea></div>
+ <div class="q" data-t="d3"><span class="l">D3 한 문장</span><span class="h">12/12 회의에서 정할 것: 회사를 설명하는 한 문장</span><label class="sub" for="q_x10">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x10" name="d3 안" maxlength="200" placeholder="예: 손님에게 하는 한 문장"><label class="sub" for="q_x11">그렇게 보는 까닭</label><textarea id="q_x11" name="d3 까닭" maxlength="1500"></textarea></div>
+ <div class="q" data-t="d4"><span class="l">D4 고객 통로</span><span class="h">12/12 회의에서 정할 것: 고객을 만나는 통로 (부동산·사내 커뮤니티·소개 등)</span><label class="sub" for="q_x12">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x12" name="d4 안" maxlength="200" placeholder="예: 가장 힘을 쓸 통로 하나"><label class="sub" for="q_x13">그렇게 보는 까닭</label><textarea id="q_x13" name="d4 까닭" maxlength="1500"></textarea></div>
+ <div class="q" data-t="d5"><span class="l">D5 사무실</span><span class="h">12/12 회의에서 정할 것: 위치, 구성, 미팅 방식</span><label class="sub" for="q_x14">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x14" name="d5 안" maxlength="200" placeholder="예: 어디에 어떤 모양으로"><label class="sub" for="q_x15">그렇게 보는 까닭</label><textarea id="q_x15" name="d5 까닭" maxlength="1500"></textarea></div>
+ <div class="q" data-t="d6"><span class="l">D6 대표 이야기</span><span class="h">12/12 회의에서 정할 것: 상담과 홈페이지에서 대표 경험을 무엇으로 말할까</span><label class="sub" for="q_x16">지금 생각하는 안 (한 줄)</label><input type="text" id="q_x16" name="d6 안" maxlength="200" placeholder="예: 말할 경험 한두 가지"><label class="sub" for="q_x17">그렇게 보는 까닭</label><textarea id="q_x17" name="d6 까닭" maxlength="1500"></textarea></div>
+ <div class="q" data-skip="1"><label class="l" for="q_x18">저희가 묻지 않았지만 꼭 알아 두면 좋을 것</label><textarea id="q_x18" name="하고 싶은 말" maxlength="1500"></textarea></div>
+</section>
+
+<div class="send">
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채 안에서 회의와 회사 방향을 정하는 데에만 씁니다. 밖에 내지 않습니다. 이에 동의합니다.</span></label>
+ <button class="btn" type="submit" id="go">답 보내기</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+
+<script>
+{
+const URL_ = 'https://ovfwranulqnuxtwuqqdw.supabase.co', KEY = 'sb_publishable_mBt4vdtprHIskTYw4jxuEg_lxl5XgEA';
+const WHO = 'eb8550d9', ROLE = '백효인 대표', STORE = 'jc-iv-' + WHO;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let n = 0;
+const opt = (type, name, v) => { const id = 'o' + (++n); return '<label for="' + id + '"><input type="' + type + '" id="' + id + '" name="' + esc(name) + '" value="' + esc(v) + '">' + esc(v) + '</label>'; };
+const other = (q, key) => (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(key) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : '');
+for (const q of $$('[data-radio]')) q.insertAdjacentHTML('beforeend', '<div class="opts" role="radiogroup">' + q.dataset.opts.split('|').map((v) => opt('radio', q.dataset.radio, v)).join('') + '</div>' + other(q, q.dataset.radio));
+for (const q of $$('[data-check]')) q.insertAdjacentHTML('beforeend', '<div class="opts">' + q.dataset.opts.split('|').map((v) => opt('checkbox', q.dataset.check, v)).join('') + '</div>' + other(q, q.dataset.check));
+/* 숫자 칸: 범위(낮은 쪽~높은 쪽) 와 한 숫자. 이름이 같은 질문 문장으로 지도 주제에 묶인다 */
+const numIn = (name, ph) => '<input type="text" inputmode="decimal" class="numf" maxlength="8" name="' + esc(name) + '" placeholder="' + esc(ph) + '">';
+for (const q of $$('[data-range]')) { const k = q.dataset.range, u = q.dataset.unit; q.insertAdjacentHTML('beforeend', '<div class="rng"><label>낮을 때 ' + numIn(k + ' [' + u + '] 낮은 쪽', '숫자') + '</label><span>~</span><label>높을 때 ' + numIn(k + ' [' + u + '] 높은 쪽', '숫자') + '</label><span class="u">' + esc(u) + '</span></div>'); }
+for (const q of $$('[data-num]')) { const k = q.dataset.num, u = q.dataset.unit; q.insertAdjacentHTML('beforeend', '<div class="rng"><label>' + numIn(k + ' [' + u + ']', '숫자') + '</label><span class="u">' + esc(u) + '</span></div>'); }
+/* 여러 숫자 칸 (통로별 건수 같은 것) */
+for (const q of $$('[data-nums]')) { const k = q.dataset.nums, u = q.dataset.unit; q.insertAdjacentHTML('beforeend', '<div class="nums">' + q.dataset.labels.split('|').map((l) => '<label><span>' + esc(l) + '</span>' + numIn(k + ' [' + l + ']', '숫자') + '<span class="u" style="min-width:0">' + esc(u) + '</span></label>').join('') + '</div>'); }
+/* 고르기 뒤에 까닭 한 줄 (선택) */
+for (const q of $$('[data-why]')) q.insertAdjacentHTML('beforeend', '<input class="other why" type="text" maxlength="300" name="' + esc(q.dataset.radio) + ' (까닭)" placeholder="까닭을 한 줄로 (선택)">');
+document.addEventListener('input', (e) => { if (e.target.classList && e.target.classList.contains('numf')) e.target.value = e.target.value.replace(/[^0-9.]/g, ''); }, true);
+
+const form = $('#f');
+/* 질문 → 인터뷰 지도 주제 (kit.js 와 같은 방식). 고객 조사 지도의 f·c·m 주제에 맞춘다 */
+const TOPIC = {};
+for (const q of $$('.q[data-t]')) for (const el of $$('input,textarea', q)) if (el.name) TOPIC[el.name] = q.dataset.t;
+function answers() {
+  const a = {};
+  for (const el of form.elements) {
+    if (!el.name || el.id === 'agree') continue;
+    if ((el.type === 'radio' || el.type === 'checkbox')) { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
+    else if (el.value.trim()) a[el.name] = el.value.trim();
+  }
+  return a;
+}
+function progress() {
+  const qs = $$('.q', form).filter((q) => !q.dataset.skip), done = qs.filter((q) => $$('input,textarea', q).some((el) => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim())).length;
+  $('#pg').textContent = done + ' / ' + qs.length; $('#pgb').style.width = (100 * done / qs.length) + '%';
+}
+let t = 0;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify({ a: answers(), at: Date.now() })); $('#sv').textContent = '저장됨'; } catch (e) { $('#sv').textContent = ''; } }, 400); progress(); }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { s = null; }
+  if (!s || !s.a) return;
+  for (const el of form.elements) {
+    if (!el.name || !(el.name in s.a)) continue;
+    const v = s.a[el.name];
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
+  }
+}
+form.addEventListener('input', save); form.addEventListener('change', save);
+load(); progress();
+
+/* 보내기: presurveys 에 넣기만 한다 (읽기는 관리자만). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049). 이름·연락처는 받지 않는다 */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#msg'), go = $('#go');
+  if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
+  const a = answers();
+  if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 골라 주셔도 큰 도움이 됩니다.'; return; }
+  go.disabled = true; go.textContent = '보내는 중…';
+  const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
+  const topics = {}; for (const k of Object.keys(a)) if (TOPIC[k]) topics[k] = TOPIC[k];
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || ROLE)).slice(0, 60), phone: '메일 인터뷰', complex: ('대표 설문 · ' + ROLE).slice(0, 120), home_type: null, unit: null,
+    payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, topics, note: a['하고 싶은 말'] || '' } };
+  try {
+    const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (!r.ok) throw new Error(r.status);
+    m.className = 'msg ok'; m.textContent = '잘 받았습니다. 시간 내어 적어 주셔서 정말 감사합니다. 고치고 싶은 답이 있으면 다시 보내셔도 됩니다.';
+    go.textContent = '다시 보내기'; go.disabled = false;
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적으신 답은 이 기기에 남아 있습니다.';
+    go.textContent = '답 보내기'; go.disabled = false;
+  }
+});
+}
+</script>
+</body>
+</html>
