@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
 <!--
   대표 설문 페이지 (2026-12-11 고문). 대상: 백효인 대표 (현장 쪽). 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
-  알고 싶은 것: 마스터 지도 17판의 대표 경험 축(e1~e3), 현장 축(f)과 이케아 가설의 현장 쪽(f11·f12), 12/12 회의 결정 d1~d6 마다 지금 안과 까닭.
+  알고 싶은 것: 마스터 지도 17판의 대표 경험 축(e1~e3), 현장 축(f)과 주방 직접 시공 가설의 현장 쪽(f11·f12), 12/12 회의 결정 d1~d6 마다 지금 안과 까닭.
   질문마다 data-t 로 지도 주제·결정 id 를 달아 payload.topics 로 보낸다 (511537f5 와 같은 방식). 견준 표: docs/고객조사/대표_설문_견줌.md
   대표 본인이 회사 사람이라 원가 같은 내부 숫자도 묻는다. 답은 정채 안에서만 본다고 첫머리에 적었다. 취향 찾기·정채 방향 구역 없음.
   답은 presurveys (kind 'interview', who eb8550d9). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
@@ -80,7 +80,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 <div class="hero">
  <h1>백효인 대표님께 여쭙고 싶습니다</h1>
  <p>백효인 대표님, 안녕하세요. 고문입니다. 12/12 회의에서 첫 타깃 단지, 상품과 금액, 한 문장, 고객 통로, 사무실, 대표 이야기를 정하게 됩니다. 그 전에 백효인 대표님이 보신 것을 먼저 듣고 싶습니다.</p>
- <p class="lead">두 대표의 의견이 회사의 첫 방향을 정합니다. 현장에서 직접 하신 일로 답할 수 있는 것만 적어 주세요. 이케아 몸통 주방은 현장 쪽에서 되는지, 하루에 얼마가 드는지를 듣고 싶습니다. 맞고 틀린 답은 없습니다. 아시는 만큼, 휴대폰으로 편하게 적어 주세요.</p>
+ <p class="lead">두 대표의 의견이 회사의 첫 방향을 정합니다. 현장에서 직접 하신 일로 답할 수 있는 것만 적어 주세요. 주방을 이케아든 제작이든 직접 시공하는 안이 현장 쪽에서 되는지, 하루에 얼마가 드는지를 듣고 싶습니다. 맞고 틀린 답은 없습니다. 아시는 만큼, 휴대폰으로 편하게 적어 주세요.</p>
  <div class="rules"><b>먼저 말씀드립니다</b>
   <ul>
    <li><strong>답은 정채 안에서만 봅니다.</strong> 원가나 하루 값 같은 회사 안 숫자도 편하게 적어 주세요. 밖으로 나가지 않습니다.</li>
@@ -145,18 +145,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 </section>
 
 <section class="part" data-part>
- <h2>6. 이케아 몸통 주방</h2>
- <p class="intro">고문이 낸 생각 하나를 현장에서 되는지 보려는 칸입니다. 이케아 주방 몸통은 그대로 쓰고, 정채는 설치와 현장 맞춤 공임만 공개 단가로 받는 안입니다. 이케아 주방을 해 본 적이 없으시면 "해 본 적 없다"를 고르시고, 모르는 칸은 비워 두세요.</p>
- <div class="q" data-t="f11" data-radio="이케아 주방 해 본 횟수" data-opts="여러 번 했다|한두 번 했다|해 본 적 없다"><span class="l">이케아 주방을 조립하거나 손봐 본 적이 있나요?</span></div>
- <div class="q" data-t="f11" data-check="이케아 몸통 치수 손볼 곳" data-opts="상부장 높이|냉장고장|걸레받이|필러·커버 패널|후드·가스 위치|배관 위치|해 본 적 없어 모르겠다" data-other="1"><span class="l">국내 아파트에 넣을 때 치수가 안 맞아 손보는 곳 (여러 개 골라도 됩니다)</span></div>
- <div class="q" data-t="f11" data-range="이케아 몸통 설치와 현장 맞춤 일수" data-unit="일"><span class="l">이케아 몸통을 설치하고 현장에 맞춰 마감까지 한 집에 며칠 걸린다고 보세요?</span><span class="h">해 보셨으면 실제로, 아니면 예상으로</span></div>
+ <h2>6. 주방 직접 시공 (이케아·제작)</h2>
+ <p class="intro">고문이 낸 생각 하나를 현장에서 되는지 보려는 칸입니다. 주방을 외주 주방 회사에 통째로 넘기지 않고, 몸통은 이케아 또는 제작으로 고르고, 설치·현장 맞춤·마감은 대표님이 직접 하며 공임은 투명하게 받는 안입니다. 이케아나 제작 주방을 해 본 적이 없으시면 "해 본 적 없다"를 고르시고, 모르는 칸은 비워 두세요.</p>
+ <div class="q" data-t="f11" data-radio="주방 직접 시공 해 본 횟수" data-opts="여러 번 했다|한두 번 했다|해 본 적 없다"><span class="l">이케아 주방이나 제작 주방을 직접 설치하거나 손봐 본 적이 있나요?</span></div>
+ <div class="q" data-t="f11" data-check="주방 몸통 치수 손볼 곳" data-opts="상부장 높이|냉장고장|걸레받이|필러·커버 패널|후드·가스 위치|배관 위치|해 본 적 없어 모르겠다" data-other="1"><span class="l">이케아든 제작이든, 국내 아파트에 넣을 때 치수가 안 맞아 손보는 곳 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f11" data-range="주방 설치와 현장 맞춤 일수" data-unit="일"><span class="l">주방 몸통(이케아 또는 제작)을 설치하고 현장에 맞춰 마감까지 한 집에 며칠 걸린다고 보세요?</span><span class="h">해 보셨으면 실제로, 아니면 예상으로</span></div>
  <div class="q" data-t="f11" data-range="대표님이 직접 현장에서 할 때 하루 값" data-unit="만 원/일"><span class="l">대표님이 현장에서 직접 하루 일하시면 하루 값을 얼마로 보세요?</span><span class="h">낮을 때와 높을 때. 회사 안에서만 봅니다</span></div>
- <div class="q" data-t="f11" data-check="이케아 몸통에 덧입힐 수 있는 것" data-opts="무늬목|필름 랩핑|스테인리스 판|도장|해 본 적 없어 판단 못 한다" data-other="1"><span class="l">이케아 몸통에 덧입혀 고급스럽게 만들 수 있다고 보시는 것 (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="f11" data-check="주방 몸통에 덧입힐 수 있는 것" data-opts="무늬목|필름 랩핑|스테인리스 판|도장|해 본 적 없어 판단 못 한다" data-other="1"><span class="l">몸통(이케아 또는 제작)에 덧입혀 고급스럽게 만들 수 있다고 보시는 것 (여러 개 골라도 됩니다)</span></div>
  <div class="q" data-t="f11" data-check="덧입힌 뒤 생길 하자" data-opts="필름 들뜸·모서리|무늬목 갈라짐·습기|스테인리스 긁힘·열|이음매 틈|경첩·서랍 하중|보증이 끊김|문제 없다" data-other="1"><span class="l">덧입히면 생길 만한 하자 (여러 개 골라도 됩니다)</span></div>
- <div class="q" data-t="f12" data-radio="이케아 몸통 하자 책임" data-opts="부품은 이케아·시공은 정채|덧입힌 것까지 정채|고객이 사서 고객 몫|그때그때 다르다"><span class="l">이케아 몸통에 하자가 났을 때, 책임은 어떻게 나누는 것이 맞다고 보세요?</span></div>
+ <div class="q" data-t="f12" data-radio="주방 몸통 하자 책임" data-opts="몸통은 제조처·시공은 정채|덧입힌 것까지 정채|고객이 사서 고객 몫|그때그때 다르다"><span class="l">주방 몸통(이케아든 제작이든)에 하자가 났을 때, 책임은 어떻게 나누는 것이 맞다고 보세요?</span></div>
  <div class="q" data-t="f12" data-num="고객이 산 자재로 한 공사" data-unit="건"><span class="l">고객이 직접 산 자재를 받아 시공한 것은 열 건 가운데 몇 건쯤이에요?</span></div>
- <div class="q" data-t="c28" data-radio="가설 주방값 영수증" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">주방값은 이케아 영수증 그대로 두고, 정채는 설치와 현장 맞춤 공임만 공개 단가로 받는다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
- <div class="q" data-t="f11" data-radio="가설 대표 직접 시공" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">이케아 몸통에 무늬목·필름·스테인리스 판을 입혀 고급스럽게 만들고, 대표님이 현장에서 직접 하면 값이 싸질 것이다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
+ <div class="q" data-t="c28" data-radio="가설 주방 직접 시공" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">주방을 외주 주방 회사에 통째로 넘기지 않는다. 몸통은 이케아 또는 제작으로 고르고, 자재값은 영수증 그대로 두며, 정채는 설치와 현장 맞춤 공임만 공개 단가로 받는다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
+ <div class="q" data-t="f11" data-radio="가설 대표 직접 시공" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">이케아든 제작이든 몸통에 무늬목·필름·스테인리스 판을 입혀 고급스럽게 만들고, 대표님이 현장에서 직접 하면 값이 싸질 것이다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
 </section>
 
 <section class="part" data-part>

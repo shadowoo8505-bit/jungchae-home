@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
 <!--
   대표 설문 페이지 (2026-12-11 고문). 대상: 김승윤 대표 (시장·부동산 쪽). 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
-  알고 싶은 것: 마스터 지도 17판의 대표 경험 축(e1~e3), 시장 축(m)과 이케아 가설의 시장 쪽(c28·c29·m8), 12/12 회의 결정 d1~d6 마다 지금 안과 까닭.
+  알고 싶은 것: 마스터 지도 17판의 대표 경험 축(e1~e3), 시장 축(m)과 주방 직접 시공 가설의 시장 쪽(c28·c29·m8), 12/12 회의 결정 d1~d6 마다 지금 안과 까닭.
   질문마다 data-t 로 지도 주제·결정 id 를 달아 payload.topics 로 보낸다 (511537f5 와 같은 방식). 견준 표: docs/고객조사/대표_설문_견줌.md
   대표 본인이 회사 사람이라 원가 같은 내부 숫자도 묻는다. 답은 정채 안에서만 본다고 첫머리에 적었다. 취향 찾기·정채 방향 구역 없음.
   답은 presurveys (kind 'interview', who 7e01ce07). 창구가 보면 고문에게 알리고 인터뷰 지도에 넣는다 (SQL 049).
@@ -138,13 +138,13 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 </section>
 
 <section class="part" data-part>
- <h2>5. 이케아 몸통 주방</h2>
- <p class="intro">고문이 낸 생각 하나를 동탄 시장에서 보려는 칸입니다. 이케아 주방 몸통은 그대로 쓰고, 정채는 설치와 현장 맞춤 공임만 공개 단가로 받는 안입니다.</p>
- <div class="q" data-t="c28" data-num="주방만 이케아로 하겠다는 손님" data-unit="명"><span class="l">동탄에서 수리하는 열 명 가운데, 주방만이라도 이케아로 하겠다는 분은 몇 명쯤으로 보세요?</span><span class="h">짐작이면 짐작으로</span></div>
- <div class="q" data-t="c28" data-check="이케아 몸통을 반길 손님" data-opts="일정 여유 있는 전체 공사 고객|예산이 빠듯한 부분 수리 고객|집을 직접 알아보는 것을 즐기는 고객|신혼·젊은 부부|반길 사람이 별로 없다" data-other="1"><span class="l">이 안을 반길 손님은 누구라고 보세요? (여러 개 골라도 됩니다)</span></div>
+ <h2>5. 주방 직접 시공 (이케아·제작)</h2>
+ <p class="intro">고문이 낸 생각 하나를 동탄 시장에서 보려는 칸입니다. 주방을 외주 주방 회사에 통째로 넘기지 않고, 몸통은 이케아 또는 제작으로 고르고, 설치·현장 맞춤·마감은 대표님이 직접 하며 공임은 투명하게 받는 안입니다.</p>
+ <div class="q" data-t="c28" data-num="주방만 이케아·제작으로 하겠다는 손님" data-unit="명"><span class="l">동탄에서 수리하는 열 명 가운데, 주방만이라도 이케아나 제작 주방으로 하겠다는 분은 몇 명쯤으로 보세요?</span><span class="h">짐작이면 짐작으로</span></div>
+ <div class="q" data-t="c28" data-check="직접 시공 주방을 반길 손님" data-opts="일정 여유 있는 전체 공사 고객|예산이 빠듯한 부분 수리 고객|집을 직접 알아보는 것을 즐기는 고객|신혼·젊은 부부|반길 사람이 별로 없다" data-other="1"><span class="l">이 안을 반길 손님은 누구라고 보세요? (여러 개 골라도 됩니다)</span></div>
  <div class="q" data-t="c29" data-radio="직접 사서 맡기는 손님" data-opts="자주 봤다|가끔 봤다|본 적 없다"><span class="l">가구나 자재를 직접 사서 시공만 맡기는 손님을 본 적이 있나요?</span></div>
  <div class="q" data-t="m8"><label class="l" for="q_x10">이케아 기흥점 쇼룸에서 주방만 하는 곳(선우키친)과 정채는 어떻게 다르다고 말하면 손님에게 통할까요?</label><span class="h">한두 줄이면 됩니다</span><textarea id="q_x10" name="선우키친과 다른 점" maxlength="1500"></textarea></div>
- <div class="q" data-t="c28" data-radio="가설 주방값 영수증" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">주방값은 이케아 영수증 그대로 두고, 정채는 설치와 현장 맞춤 공임만 공개 단가로 받는다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
+ <div class="q" data-t="c28" data-radio="가설 주방 직접 시공" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">주방을 외주 주방 회사에 통째로 넘기지 않는다. 몸통은 이케아 또는 제작으로 고르고, 자재값은 영수증 그대로 두며, 정채는 설치와 현장 맞춤 공임만 공개 단가로 받는다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
  <div class="q" data-t="m8" data-radio="가설 선우키친 한 곳" data-opts="전혀 그렇지 않다|그렇지 않다|반반이다|그렇다|매우 그렇다|잘 모르겠다" data-why="1"><div class="quote">선우키친 한 곳이 동탄의 모든 수요를 가져갈 수는 없다.<small>고문이 낸 생각입니다. 맞는지 틀린지 대표님 눈으로 봐 주세요.</small></div><span class="l">이 생각에 얼마나 동의하세요?</span></div>
 </section>
 
