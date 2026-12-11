@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 동탄으로 이사를 생각하시는 분께 여쭙기</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<!--
+  메일 인터뷰 페이지 (2026-12-12). 대상: 김승윤 대표 가족 중 동탄으로 이사를 생각하는 분. 가족이지만 "이사하는 고객"의 눈으로 답을 받는다.
+  알고 싶은 것: 이사 계획, 어떤 집을 찾는지(m9·m5·m1·c6), 인테리어 수요(c1·c8·c2·c3·c7), 정채 소개에 대한 생각(c26·c18·c2),
+  요리·주방(c31·c10)과 취미방·공부방(c30·c12·m12) 제안이 끌리는지, 미팅 자리와 아이(c17·c4), 취향 찾기 도구가 경쟁력이 있는지(c16).
+  질문마다 data-t 로 마스터 지도 21판 주제 id 를 달아 payload.topics 로 보낸다 (kit.js 와 같은 방식). 견준 표: docs/고객조사/동탄_이사고객_인터뷰_견줌.md
+  호칭 칸은 비워 두고 직접 적게 한다 (이름을 적어 두지 않는다). 주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음).
+  답은 presurveys (kind 'interview'). 창구가 보면 알리고 인터뷰 지도에 넣는다 (SQL 049).
+  기본 구역(방향·취향)은 배포도구/인터뷰_기본구역_넣기.py 가 넣고, 취향 찾기를 한 뒤에 묻는 구역이 그 뒤에 온다.
+-->
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--faint)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo small{font-weight:300;margin-left:6px;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;color:var(--sub)}
+.bar .track{flex:1;height:4px;background:var(--faint);border-radius:2px;overflow:hidden}.bar .track i{display:block;height:100%;width:0;background:var(--mark);transition:width .3s}
+.hero{padding:40px 0 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+section.part{padding:36px 0 12px;border-top:1px solid var(--faint)}
+.part>.intro{color:var(--sub);margin-bottom:22px}
+.q{margin:0 0 28px}
+.q>.l{display:block;font-weight:600;margin-bottom:8px}
+.q>.h{display:block;font-size:14px;color:var(--sub);margin:-4px 0 8px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(161,98,7,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{justify-content:center;border-radius:10px;padding:8px 4px;text-align:center}
+.scale+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+.other{margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px;margin:0 0 24px;background:var(--tint)}
+.card b{display:block;margin-bottom:6px}
+.card ol,.card ul{margin:8px 0 0;padding-left:1.2em}.card li{margin-bottom:8px}
+.card strong{font-weight:700}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.send{padding:30px 0 60px;border-top:1px solid var(--faint)}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.msg.err{display:block;background:#fef2f2;color:#991b1b}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.saved{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sub{margin:0 0 14px}.sub>.h{margin:0 0 6px}
+</style>
+<link rel="stylesheet" href="../taste/taste.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>동탄으로 이사를 생각하시는 분께, 몇 가지 여쭙고 싶습니다</h1>
+ <p>안녕하세요, 정채입니다. 동탄에서 집을 찾고 고치는 분들이 무엇을 보고 무엇을 걱정하시는지 알고 싶습니다.</p>
+ <p class="lead">가족이시지만, 이번에는 이사할 집을 찾는 한 분의 손님으로 답해 주세요. 편하게, 아는 만큼만 적으시면 됩니다. 맞고 틀린 답은 없고, 아직 정하지 않으신 것은 비워 두셔도 됩니다. 대부분 고르기만 하시면 됩니다.</p>
+ <div class="facts"><span>15~20분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장되어, 나중에 이어서 쓰실 수 있습니다</span></div>
+</div>
+
+<form id="f" novalidate>
+<section class="part" data-part>
+ <h2>1. 이사 계획</h2>
+ <p class="intro">동네 이름까지만 적어 주세요. 정확한 주소나 동·호수는 적지 않으셔도 됩니다.</p>
+ <div class="q" data-t="c9"><label class="l" for="q_name">어떻게 불러 드리면 될까요? 그리고 지금 사시는 동네는요?</label><input type="text" id="q_name" name="호칭" maxlength="40" placeholder="호칭 (직접 적어 주세요)"><input class="other" type="text" id="q_now" name="지금 사는 동네" maxlength="60" placeholder="지금 사는 동네 (예: 시·구 이름까지만)"></div>
+ <div class="q" data-t="m9" data-radio="이사 시기" data-opts="3개월 안|3~6개월|6개월~1년|1년 넘게|아직 모르겠다"><span class="l">이사는 언제쯤 생각하세요?</span></div>
+ <div class="q" data-t="m9" data-radio="사는 방식" data-opts="사려고 한다|전세로 간다|월세로 간다|아직 정하지 못했다"><span class="l">집을 사시나요, 전세로 가시나요?</span></div>
+ <div class="q" data-t="m5" data-check="동탄을 보는 까닭" data-opts="아이 학교·학원|남편 출퇴근|내 출퇴근|새 아파트라서|집값·전세가|친구·가족이 있다|공원·상가 같은 생활 환경|지금 집이 좁아서" data-other="1"><span class="l">동탄을 보시는 까닭은 무엇인가요? (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="m5" data-check="함께 살 식구" data-opts="부부|영유아 자녀|초등 자녀|중·고등 자녀|부모님|반려동물" data-other="1"><span class="l">같이 사실 식구는 어떻게 되나요? (이름 없이 골라 주세요)</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>2. 어떤 집을 찾고 계신가요</h2>
+ <p class="intro">이미 보신 집이 있다면 그때의 경험을 떠올려 주세요.</p>
+ <div class="q" data-t="m1"><label class="l" for="q_cand">마음에 둔 동네나 단지가 있다면, 그 까닭과 함께 적어 주세요</label><textarea id="q_cand" name="후보 동네·단지와 까닭" maxlength="800"></textarea></div>
+ <div class="q" data-t="m9" data-check="집을 고르는 기준 (세 가지까지)" data-opts="학교·학원|역·출퇴근|집값·전세가|지은 지 얼마나 됐는지|평형·구조|커뮤니티 시설|조망·동 위치|주변 상가·병원|관리 상태" data-other="1"><span class="l">집을 고르실 때 가장 중요한 것 세 가지까지만 골라 주세요</span></div>
+ <div class="q" data-t="m1" data-radio="신축·구축" data-opts="신축·입주 몇 년 안쪽 새 집|구축이라도 값이 맞으면|구축을 사서 고쳐 살기|아직 모르겠다"><span class="l">새 집과 오래된 집 가운데 어느 쪽을 보고 계세요?</span></div>
+ <div class="q" data-t="c6" data-radio="구축 인테리어 의향" data-opts="꼭 한다|상태를 보고 한다|부분만 한다|하지 않는다|해당 없다 (새 집을 본다)"><span class="l">오래된 집을 사신다면 인테리어를 하실 생각인가요?</span></div>
+ <div class="q" data-t="c6" data-radio="인테리어 예산 범위" data-opts="1천만 원 아래|1천~3천만 원|3천~5천만 원|5천만~1억 원|1억 원 넘게|아직 생각해 본 적 없다"><span class="l">고치신다면 예산은 어느 정도로 생각하세요?</span></div>
+ <div class="q" data-t="m9" data-check="집 볼 때 걸리는 것" data-opts="시간이 안 난다|아이를 데리고 다니기 힘들다|비교할 기준이 없다|실제 집 상태를 알기 어렵다|값이 오르내려 결정이 어렵다|부동산 말을 어디까지 믿을지|고칠 곳과 비용을 가늠하기 어렵다" data-other="1"><span class="l">집을 보러 다니실 때 가장 걸리는 것은 무엇인가요?</span></div>
+ <div class="q" data-t="m6" data-check="중개사에게 묻는 것" data-opts="단지 하자·누수 이야기|이웃·학군 분위기|이전 집주인의 수리 여부|실제로 거래된 값|관리비|주변 공사 계획|잔금·입주 일정|고칠 때 소개할 업체" data-other="1"><span class="l">부동산 중개사에게 무엇을 물어보시나요(물어보셨나요)?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>3. 이사하며 집을 고친다면</h2>
+ <div class="q" data-t="c8" data-check="이사하며 고치고 싶은 곳" data-opts="주방|욕실|거실|안방·드레스룸|아이 방|바닥·벽·천장 마감|수납·붙박이장|창·샷시|조명·콘센트|도배·페인트만" data-other="1"><span class="l">이사하며 고치고 싶은 곳은 어디인가요? (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="c2" data-check="업체 찾는 길" data-opts="입주민 카페·단톡방|지인 소개|부동산 소개|블로그·유튜브|오늘의집|인스타그램|업체 홈페이지|검색 광고" data-other="1"><span class="l">고칠 업체는 어디서 찾으실 것 같아요?</span></div>
+ <div class="q" data-t="c3" data-radio="업체 고를 때 가장 무서운 것" data-opts="견적 외에 추가금이 계속 붙는 것|공사가 끝나고도 하자가 나오는 것|공사 중 연락이 안 되거나 일정이 밀리는 것|디자인이 생각과 달라지는 것|업체가 중간에 사라지는 것|이웃과 민원이 생기는 것"><span class="l">업체를 고르실 때 가장 무서운 것은 무엇인가요?</span></div>
+ <div class="q" data-t="c7" data-radio="이사와 공사 일정" data-opts="이사 날짜까지 공사가 끝날지|잔금 날짜와 공사 시작이 맞을지|공사 중 임시로 살 곳|아이 학기·유치원 일정|큰 걱정은 없다"><span class="l">이사 날짜와 공사 일정이 맞물려서 가장 걱정되는 것은요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>4. 이런 회사를 준비하고 있습니다</h2>
+ <div class="card"><b>정채는 이런 곳입니다</b>
+  <ul><li>동탄에서 하이엔드 주거 공사를 하는 인테리어 회사입니다.</li>
+  <li><strong>正 바르게</strong>: 철거·설비·전기·목공처럼 집을 바르게 만드는 일은 재서 정하고, 계약 때 값을 묶습니다.</li>
+  <li><strong>彩 아름답게</strong>: 마감재·조명·가구는 기본안 값을 먼저 보여 드리고, 고르시는 만큼만 오르내립니다.</li>
+  <li>견적은 항목마다 투명하게 보여 드리고, 공사 중에는 앱으로 사진과 일정을 함께 봅니다.</li></ul></div>
+ <div class="q" data-t="c26"><label class="l" for="q_first">처음 읽으셨을 때 어떤 느낌이었나요? (한두 줄이면 됩니다)</label><textarea id="q_first" name="정채 첫인상" maxlength="800"></textarea></div>
+ <div class="q" data-t="c26" data-check="믿음이 가는 점" data-opts="값을 둘로 나눠 보여 주는 것|투명한 견적|앱으로 사진·일정을 보는 것|동탄에 있다는 것|대표가 직접 한다는 것|하이엔드라는 말|없다" data-other="1"><span class="l">믿음이 가는 점은 어디인가요?</span></div>
+ <div class="q" data-t="c26" data-check="걱정되는 점" data-opts="값이 비쌀 것 같다|아직 잘 알려지지 않았다|말이 어렵다|우리 집 같은 일반 집에는 안 맞을 것 같다|공사 중 소통이 얼마나 잘될지|사후 관리|없다" data-other="1"><span class="l">걱정되는 점은 어디인가요?</span></div>
+ <div class="q" data-t="c2" data-radio="손님으로 맡길지" data-opts="맡기고 싶다|상담은 받아 보고 싶다|다른 곳과 견줘 보고 정하겠다|맡기기는 어렵다"><span class="l">남편이 하는 회사라는 것을 빼고, 처음 만난 손님으로 본다면 맡기시겠어요?</span></div>
+ <div class="q" data-t="c18"><label class="l" for="q_need">무엇이 있으면 맡기시겠어요? (후기, 시공 사례, 보증, 값 등)</label><textarea id="q_need" name="맡기려면 있어야 할 것" maxlength="800"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>5. 우리 집에 맞춘 방 제안</h2>
+ <p class="intro">요리를 많이 하는 집의 주방, 아이 공부방, 취미방처럼 사는 모습에 맞춘 제안을 하는 업체가 있다면 어떨지 여쭙니다.</p>
+ <div class="q" data-t="c31" data-radio="일주일 요리 횟수" data-opts="거의 안 한다|일주일에 1~2번|3~4번|거의 매일|손님 상을 자주 차린다"><span class="l">집에서 요리를 얼마나 하세요?</span></div>
+ <div class="q" data-t="c31" data-check="주방에서 불편했던 것·바라는 것" data-opts="동선이 길다|재료 놓을 자리가 모자란다|아일랜드·앉는 자리가 있었으면|청소가 힘들다|수납이 모자란다|냉장고 자리가 불편하다|냄새·연기가 빠지지 않는다" data-other="1"><span class="l">주방에서 불편했거나 바라는 것을 골라 주세요</span></div>
+ <div class="q" data-t="c30" data-scale="아이 공부방 제안" data-ends="끌리지 않는다|아주 끌린다"><span class="l">아이 공부방을 독서실처럼 집중되게 설계해 주는 제안이 끌리시나요?</span></div>
+ <div class="q" data-t="c12" data-check="지금 공부 자리 불편한 것" data-opts="책상 자리가 좁다|조명이 어둡거나 눈부시다|소리가 들린다|정리·수납이 안 된다|집중이 안 되는 위치다|공부 자리가 따로 없다|불편한 것은 없다" data-other="1"><span class="l">지금 아이 공부 자리에서 불편한 것이 있다면요?</span></div>
+ <div class="q" data-t="c30" data-scale="취미방·손님 맞이 제안" data-ends="끌리지 않는다|아주 끌린다"><span class="l">취미방(게임·작업·운동 등)이나 손님을 자주 부르는 집에 맞춘 제안은 끌리시나요?</span></div>
+ <div class="q" data-t="c30"><label class="l" for="q_why">끌리거나 끌리지 않는 까닭을 적어 주세요 (공부방·취미방 모두)</label><textarea id="q_why" name="특화 제안이 끌리는 까닭" maxlength="1000"></textarea></div>
+ <div class="q" data-t="m12" data-radio="내세우는 업체와 예쁘게 해 주는 업체" data-opts="요리 많이 하는 집 주방을 내세우는 곳|아이 공부방을 내세우는 곳|취미방을 내세우는 곳|그냥 예쁘게 해 주는 곳|둘 다 비슷하다"><span class="l">어느 업체에 더 끌리세요?</span></div>
+ <div class="q" data-t="c6" data-radio="이런 방에 더 쓸 마음" data-opts="더 쓰지 않는다|공사비의 5% 안쪽|5~10%|10~20%|20% 넘게도 쓸 수 있다"><span class="l">이런 방에 따로 돈을 더 쓸 마음이 있으시다면, 전체 공사비의 어느 정도까지인가요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>6. 상담·미팅 자리</h2>
+ <div class="q" data-t="c17" data-radio="아이를 미팅에 데려갈 일" data-opts="자주 있다|가끔 있다|거의 없다|아이가 없다"><span class="l">업체 미팅에 아이를 데려가실 일이 있나요?</span></div>
+ <div class="q" data-t="c17" data-check="아이와 미팅할 때 도움 되는 것" data-opts="아이가 앉아 놀 자리|책·그림 도구|태블릿|간식|키즈 존이 보이는 자리 배치|주차·유모차 동선|미팅 시간을 짧게" data-other="1"><span class="l">데려가신다면 무엇이 있으면 도움이 될까요?</span></div>
+ <div class="q" data-t="c4"><span class="l">미팅은 어디서, 언제가 편하세요?</span>
+  <div class="sub" data-check="편한 미팅 장소" data-opts="사무실·쇼룸|우리 집|카페|화상"><span class="h">장소 (여러 개 골라도 됩니다)</span></div>
+  <div class="sub" data-check="편한 미팅 시간대" data-opts="평일 낮|평일 저녁|주말"><span class="h">시간대 (여러 개 골라도 됩니다)</span></div></div>
+</section>
+
+<section class="part" data-part data-jc-base="방향·취향">
+ <h2>7. 정채가 가려는 방향, 그리고 취향 찾기</h2>
+ <div class="card"><b>공사비를 두 갈래로 나눠 보여 드립니다</b>정채라는 이름의 두 글자가 곧 일하는 방식입니다.
+  <ul><li><strong>正 바르게</strong>: 철거·설비·전기·목공. 집을 재서 정하고, 계약 때 값을 묶습니다.</li>
+  <li><strong>彩 아름답게</strong>: 마감재·조명·가구. 기본안 값을 먼저 보여 드리고, 고르시는 만큼만 오르내립니다.</li></ul>
+  <figure class="cost" aria-label="공사비 구조: 바르게는 계약 때 묶고, 아름답게는 기본안에서 고르시는 만큼 오르내림"><div class="cbar"><div class="cseg cfix"><span class="ct"><i>正</i>바르게</span><span class="cw">철거·설비·전기·목공</span><span class="cv">계약 때 값을 묶음</span></div><div class="cseg cbase"><span class="ct"><i>彩</i>아름답게</span><span class="cw">마감재·조명·가구</span><span class="cv">기본안 값</span></div><div class="cseg cflex"><span class="cv">− 고르시는 만큼 +</span></div></div><div class="cnote"><span class="cli"><span class="ckey cfixk"></span>여기까지는 계약 금액 그대로</span><span class="cli"><span class="ckey cflexk"></span>고르실 때마다 합계를 보여 드림</span></div><figcaption>뜯어 봐야 아는 일(방수층·배관·바닥 들뜸)은 바르게 쪽에 항목·단가·많아야 얼마까지를 계약 전에 적어 둡니다.</figcaption></figure></div>
+ <div class="q" data-scale="바르게·아름답게로 나눈 견적" data-ends="별로|아주 좋다"><span class="l">공사비를 이렇게 둘로 나눠 보여 드리는 것은 어떠세요?</span></div>
+ <div class="q" data-radio="공사 때 돈이 늘어난 쪽" data-opts="바르게 쪽 (철거·설비·전기·목공)|아름답게 쪽 (마감재·조명·가구)|둘 다 비슷하게|늘어나지 않았다"><span class="l">집을 고치실 때 생각보다 돈이 더 든 쪽은 어디였나요?</span></div>
+ <div class="q" data-radio="더 돈을 쓰고 싶은 쪽" data-opts="살기 편한 집 (냄새·소리·결로·수납)|보기 좋은 집 (디자인·자재·조명)|둘 다 비슷하게"><span class="l">같은 돈이라면 어느 쪽에 더 쓰고 싶으세요?</span></div>
+ <div class="q"><label class="l" for="q_jc_split">이렇게 나누면 좋을 점이나, 헷갈리거나 걱정되는 점</label><textarea id="q_jc_split" name="바르게·아름답게 의견" maxlength="800"></textarea></div>
+ <p class="intro" style="margin-top:26px"><b>취향 찾기, 한번 해 보세요.</b> 상담 때는 공간마다 수십 장의 사진으로 합니다. 여기서는 거실 사진 가운데 분위기 8가지를 2장씩, 16장으로 줄였습니다. 세 번만 골라 보세요. 사진은 여러 인테리어 업체가 시공한 참고 사진입니다.</p>
+ <div class="demo" id="demo" aria-live="polite"></div>
+ <div class="q" data-scale="취향 찾기가 도움이 될까" data-ends="별로|아주 도움"><span class="l">이런 방식이 내 취향을 정리하는 데 도움이 될 것 같으세요?</span></div>
+ <div class="q" data-radio="취향 찾기가 업체 고르기에 주는 영향" data-opts="이런 상담을 하는 업체를 고르겠다|조금 끌리지만 결정은 다른 것으로|별 영향 없다"><span class="l">업체를 고를 때 이런 상담이 있다면</span></div>
+ <div class="q" data-check="취향 찾기 뒤에 받고 싶은 것" data-opts="공간별 취향 정리 글|고른 것에 맞는 자재 샘플 목록|우리 집 평면에 넣은 3D 그림|그 취향의 예산 범위|비슷한 집 시공 사례" data-other="1"><span class="l">고르고 나서 무엇을 받으면 좋을까요?</span></div>
+ <div class="q"><label class="l" for="q_jc_taste">아쉽거나 불편할 것 같은 점</label><textarea id="q_jc_taste" name="취향 찾기 의견" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>8. 취향 찾기 도구에 대해</h2>
+ <p class="intro">앞의 "취향 찾기" 체험을 해 보셨다면 답해 주세요. 하지 않으셨다면 건너뛰셔도 됩니다.</p>
+ <div class="q" data-t="c16"><span class="l">그 체험은 어땠나요?</span>
+  <div class="sub" data-scale="취향 도구 재미" data-ends="재미없다|아주 재밌다"><span class="h">재미</span></div>
+  <div class="sub" data-scale="취향 도구 쓸모" data-ends="쓸모없다|아주 쓸모 있다"><span class="h">쓸모</span></div></div>
+ <div class="q" data-t="c16" data-radio="다른 업체와 다르게 보이나" data-opts="다른 업체와 확실히 달라 보인다|조금 달라 보인다|다른 곳도 비슷할 것 같다|잘 모르겠다"><span class="l">이런 도구가 있는 업체는 다른 업체와 다르게 보이시나요?</span></div>
+ <div class="q" data-t="c16" data-radio="상담 전에 해 보고 싶나" data-opts="꼭 해 보고 싶다|해 봐도 좋다|상담 때 같이 하면 좋겠다|굳이 필요 없다"><span class="l">상담 전에 미리 해 보고 싶으세요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>9. 마지막으로</h2>
+ <div class="q" data-t="etc"><label class="l" for="q_note">더 하고 싶은 말이 있다면</label><textarea id="q_note" name="하고 싶은 말" maxlength="2000"></textarea></div>
+</section>
+
+<div class="send">
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 회사 방향을 정하는 데에만 씁니다. 이름은 밖에 내지 않고, 다른 곳에 넘기지 않습니다. 이에 동의합니다.</span></label>
+ <button class="btn" type="submit" id="go">답 보내기</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+
+<script>
+{
+const URL_ = 'https://ovfwranulqnuxtwuqqdw.supabase.co', KEY = 'sb_publishable_mBt4vdtprHIskTYw4jxuEg_lxl5XgEA';
+const WHO = 'bd46d334', STORE = 'jc-iv-' + WHO;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let n = 0;
+const opt = (type, name, v) => { const id = 'o' + (++n); return '<label for="' + id + '"><input type="' + type + '" id="' + id + '" name="' + esc(name) + '" value="' + esc(v) + '">' + esc(v) + '</label>'; };
+for (const q of $$('[data-radio]')) q.insertAdjacentHTML('beforeend', '<div class="opts" role="radiogroup">' + q.dataset.opts.split('|').map((v) => opt('radio', q.dataset.radio, v)).join('') + '</div>');
+for (const q of $$('[data-check]')) {
+  q.insertAdjacentHTML('beforeend', '<div class="opts">' + q.dataset.opts.split('|').map((v) => opt('checkbox', q.dataset.check, v)).join('') + '</div>'
+    + (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(q.dataset.check) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : ''));
+}
+for (const q of $$('[data-scale]')) {
+  const e = q.dataset.ends.split('|');
+  q.insertAdjacentHTML('beforeend', '<div class="opts scale" role="radiogroup">' + [1, 2, 3, 4, 5].map((v) => opt('radio', q.dataset.scale, String(v))).join('') + '</div><div class="ends"><span>1 ' + esc(e[0]) + '</span><span>5 ' + esc(e[1]) + '</span></div>');
+}
+
+/* 세 가지까지 고르기 */
+const three = $$('input[name="집을 고르는 기준 (세 가지까지)"]');
+for (const b of three) b.addEventListener('change', () => { if (three.filter((x) => x.checked).length > 3) b.checked = false; });
+
+/* 질문 → 지도 주제 */
+const TOPIC = {};
+for (const q of $$('.q[data-t]')) for (const el of $$('input,textarea', q)) if (el.name) TOPIC[el.name] = q.dataset.t;
+TOPIC['취향 찾기 체험 결과'] = 'c16';
+for (const k of ['바르게·아름답게로 나눈 견적', '공사 때 돈이 늘어난 쪽', '더 돈을 쓰고 싶은 쪽', '바르게·아름답게 의견']) TOPIC[k] = 'c26';
+for (const k of ['취향 찾기가 도움이 될까', '취향 찾기가 업체 고르기에 주는 영향', '취향 찾기 뒤에 받고 싶은 것', '취향 찾기 뒤에 받고 싶은 것 (그 밖)', '취향 찾기 의견']) TOPIC[k] = 'c16';
+
+const form = $('#f');
+function answers() {
+  const a = {};
+  for (const el of form.elements) {
+    if (!el.name || el.id === 'agree') continue;
+    if ((el.type === 'radio' || el.type === 'checkbox')) { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
+    else if (el.value.trim()) a[el.name] = el.value.trim();
+  }
+  if (window.jcTaste && window.jcTaste.done) a['취향 찾기 체험 결과'] = window.jcTaste.say;
+  return a;
+}
+function progress() {
+  const qs = $$('.q', form), done = qs.filter((q) => $$('input,textarea', q).some((el) => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim())).length;
+  $('#pg').textContent = done + ' / ' + qs.length; $('#pgb').style.width = (100 * done / qs.length) + '%';
+}
+let t = 0;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify({ a: answers(), at: Date.now() })); $('#sv').textContent = '저장됨'; } catch (e) { $('#sv').textContent = ''; } }, 400); progress(); }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { s = null; }
+  if (!s || !s.a) return;
+  for (const el of form.elements) {
+    if (!el.name || !(el.name in s.a)) continue;
+    const v = s.a[el.name];
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
+  }
+}
+form.addEventListener('input', save); form.addEventListener('change', save);
+load(); progress();
+
+/* 보내기: presurveys 에 넣기만 한다 (읽기는 관리자만). 창구가 보면 알리고 인터뷰 지도에 넣는다 (SQL 049) */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#msg'), go = $('#go');
+  if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
+  const a = answers();
+  if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 골라 주셔도 큰 도움이 됩니다.'; return; }
+  go.disabled = true; go.textContent = '보내는 중…';
+  const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
+  const topics = {}; for (const k of Object.keys(a)) if (TOPIC[k]) topics[k] = TOPIC[k];
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || '메일 인터뷰')).slice(0, 60), phone: '메일 인터뷰', complex: '동탄 이사 예정', home_type: null, unit: null,
+    payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, topics, note: a['하고 싶은 말'] || '' } };
+  try {
+    const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (!r.ok) throw new Error(r.status);
+    m.className = 'msg ok'; m.textContent = '잘 받았습니다. 시간 내어 적어 주셔서 정말 감사합니다. 고치시고 싶은 답이 있으면 다시 보내셔도 됩니다.';
+    go.textContent = '다시 보내기'; go.disabled = false;
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적으신 답은 이 기기에 남아 있습니다.';
+    go.textContent = '답 보내기'; go.disabled = false;
+  }
+});
+}
+</script>
+<script src="../taste/taste.js" defer></script>
+</body>
+</html>
