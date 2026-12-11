@@ -46,6 +46,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 .opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
 .opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
 .other{margin-top:8px}
+.q .sub{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
 .rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
 .rng label{display:flex;align-items:center;gap:4px;font-size:14px}
 .rng input{width:4.6em;padding:12px 8px;text-align:right}
@@ -157,7 +158,15 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 </section>
 
 <section class="part" data-part>
- <h2>8. 마지막으로</h2>
+ <h2>8. 12/12 회의에서 정할 것</h2>
+ <p class="intro">정채는 12월 12일 회의에서 아래를 정합니다. 시공하시는 분 눈으로 보신 생각을 한 줄씩만 적어 주세요. 정답은 없고, 안 적으셔도 됩니다.</p>
+ <div class="q" data-t="d1"><span class="l">타깃 단지</span><span class="h">12/12 회의에서 정할 것: 첫 타깃 단지 2~3곳</span><label class="sub" for="q_d1a">지금 생각하는 안 (한 줄)</label><input type="text" id="q_d1a" name="d1 안" maxlength="200" placeholder="예: 지은 지 10년 넘은 단지 두세 곳, 이름은 적지 않으셔도 됩니다"><label class="sub" for="q_d1b">그렇게 보는 까닭 (한 줄)</label><input type="text" id="q_d1b" name="d1 까닭" maxlength="300"></div>
+ <div class="q" data-t="d2"><span class="l">상품·금액</span><span class="h">12/12 회의에서 정할 것: 대표 상품의 범위와 금액대</span><label class="sub" for="q_d2a">지금 생각하는 안 (한 줄)</label><input type="text" id="q_d2a" name="d2 안" maxlength="200" placeholder="예: 무엇을 어디까지, 얼마쯤"><label class="sub" for="q_d2b">그렇게 보는 까닭 (한 줄)</label><input type="text" id="q_d2b" name="d2 까닭" maxlength="300"></div>
+ <div class="q" data-t="d3"><span class="l">한 문장</span><span class="h">12/12 회의에서 정할 것: 회사를 설명하는 한 문장</span><label class="sub" for="q_d3a">지금 생각하는 안 (한 줄)</label><input type="text" id="q_d3a" name="d3 안" maxlength="200" placeholder="예: 이 회사는 ○○을 잘한다"><label class="sub" for="q_d3b">그렇게 보는 까닭 (한 줄)</label><input type="text" id="q_d3b" name="d3 까닭" maxlength="300"></div>
+</section>
+
+<section class="part" data-part>
+ <h2>9. 마지막으로</h2>
  <div class="q"><label class="l" for="q_note">저희가 묻지 않았지만 꼭 알아 두면 좋을 것</label><textarea id="q_note" name="하고 싶은 말" maxlength="1500"></textarea></div>
 </section>
 

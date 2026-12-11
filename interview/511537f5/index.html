@@ -46,6 +46,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
 .opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
 .opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
 .other{margin-top:8px}
+.q .sub{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
 .rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
 .rng label{display:flex;align-items:center;gap:4px;font-size:14px}
 .rng input{width:4.6em;padding:12px 8px;text-align:right}
@@ -90,7 +91,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <p class="intro">답을 읽을 때 어느 자리에서 본 이야기인지 알기 위해서입니다. 편한 만큼만 적어 주세요.</p>
  <div class="q"><label class="l" for="q_name">어떻게 불러 드리면 될까요? (적지 않으셔도 됩니다)</label><input type="text" id="q_name" name="호칭" maxlength="40" placeholder="예: 김 사장님"></div>
  <div class="q" data-radio="업체를 한 기간" data-opts="3년 안쪽|3~7년|7~15년|15년 넘게"><span class="l">인테리어 업체를 하신 기간</span></div>
- <div class="q" data-num="지난 1년 주거 공사 수" data-unit="채"><span class="l">지난 1년 동안 주거 공사를 몇 채쯤 하셨어요?</span></div>
  <div class="q" data-t="f5" data-radio="공사를 꾸리는 방식" data-opts="공정마다 협력 팀을 불러서 한다|직영 기술자를 두고 한다|섞어서 한다"><span class="l">공사는 어떻게 꾸려서 하세요?</span></div>
 </section>
 
@@ -157,13 +157,20 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0
  <div class="q" data-t="c2" data-check="손님이 오는 길" data-opts="아는 사람 소개|오늘의집·인스타|숨고·카페 후기|부동산 소개|입주 박람회·단지 행사|블로그·검색" data-other="1"><span class="l">손님은 주로 어떤 길로 오나요? (여러 개 골라도 됩니다)</span></div>
  <div class="q" data-t="c2" data-num="박람회·행사 손님이 계약한 수" data-unit="명"><span class="l">입주 박람회나 단지 행사에서 만난 손님은 열 명 중 몇 명이 계약까지 가나요?</span><span class="h">해 보지 않으셨으면 비워 두세요</span></div>
  <div class="q" data-t="c2" data-check="손님이 업체를 정하며 하는 말" data-opts="현장을 먼저 보러 와서|값이 항목별로 나와서|3D 그림을 봐서|후기가 좋아서|아는 사람이 소개해서|대표가 직접 한다고 해서|일정을 맞춰 줘서|가장 싸서|사무실이 가까워서" data-other="1"><span class="l">손님이 &quot;이래서 여기로 했다&quot;고 하는 말 (여러 개 골라도 됩니다)</span></div>
- <div class="q" data-t="c4" data-num="계약까지 만나는 횟수" data-unit="번"><span class="l">첫 상담부터 계약까지 손님을 보통 몇 번 만나나요?</span></div>
- <div class="q" data-t="m6" data-radio="부동산 소개 손님" data-opts="자주 있다|가끔 있다|없다"><span class="l">부동산에서 소개받아 온 손님이 있나요?</span></div>
  <div class="q" data-t="f9" data-radio="전시용 샘플 지원" data-opts="여러 번|한두 번|없다|받을 수 있는지 몰랐다"><span class="l">자재 회사에서 전시용 샘플(샷시 단면, 마루 등)을 받아 본 적이 있나요?</span></div>
 </section>
 
 <section class="part" data-part>
- <h2>8. 마지막으로</h2>
+ <h2>8. 12/12 회의에서 정할 것</h2>
+ <p class="intro">정채는 12월 12일 회의에서 아래를 정합니다. 시공하시는 분 눈으로 보신 생각을 한 줄씩만 적어 주세요. 정답은 없고, 안 적으셔도 됩니다.</p>
+ <div class="q" data-t="d1"><span class="l">타깃 단지</span><span class="h">12/12 회의에서 정할 것: 첫 타깃 단지 2~3곳</span><label class="sub" for="q_d1a">지금 생각하는 안 (한 줄)</label><input type="text" id="q_d1a" name="d1 안" maxlength="200" placeholder="예: 지은 지 10년 넘은 단지 두세 곳, 이름은 적지 않으셔도 됩니다"><label class="sub" for="q_d1b">그렇게 보는 까닭 (한 줄)</label><input type="text" id="q_d1b" name="d1 까닭" maxlength="300"></div>
+ <div class="q" data-t="d2"><span class="l">상품·금액</span><span class="h">12/12 회의에서 정할 것: 대표 상품의 범위와 금액대</span><label class="sub" for="q_d2a">지금 생각하는 안 (한 줄)</label><input type="text" id="q_d2a" name="d2 안" maxlength="200" placeholder="예: 무엇을 어디까지, 얼마쯤"><label class="sub" for="q_d2b">그렇게 보는 까닭 (한 줄)</label><input type="text" id="q_d2b" name="d2 까닭" maxlength="300"></div>
+ <div class="q" data-t="d3"><span class="l">한 문장</span><span class="h">12/12 회의에서 정할 것: 회사를 설명하는 한 문장</span><label class="sub" for="q_d3a">지금 생각하는 안 (한 줄)</label><input type="text" id="q_d3a" name="d3 안" maxlength="200" placeholder="예: 이 회사는 ○○을 잘한다"><label class="sub" for="q_d3b">그렇게 보는 까닭 (한 줄)</label><input type="text" id="q_d3b" name="d3 까닭" maxlength="300"></div>
+ <div class="q" data-t="d4"><span class="l">고객 통로</span><span class="h">12/12 회의에서 정할 것: 고객을 만나는 통로</span><label class="sub" for="q_d4a">지금 생각하는 안 (한 줄)</label><input type="text" id="q_d4a" name="d4 안" maxlength="200" placeholder="예: 가장 힘을 쓸 통로 하나"><label class="sub" for="q_d4b">그렇게 보는 까닭 (한 줄)</label><input type="text" id="q_d4b" name="d4 까닭" maxlength="300"></div>
+</section>
+
+<section class="part" data-part>
+ <h2>9. 마지막으로</h2>
  <div class="q" data-t="f5"><label class="l" for="q_t5">정채 같은 새 업체가 동탄에서 사장님들과 같이 일하려면 무엇이 가장 중요하다고 보세요?</label><textarea id="q_t5" name="정채에 바라는 것" maxlength="1500"></textarea></div>
  <div class="q"><label class="l" for="q_note">저희가 묻지 않았지만 꼭 알아 두면 좋을 것</label><textarea id="q_note" name="하고 싶은 말" maxlength="1500"></textarea></div>
 </section>
