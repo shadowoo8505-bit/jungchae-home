@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>정채 · 집을 고쳐 보신 분께 여쭙기</title>
+<link rel="stylesheet" href="../../fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<!--
+  메일 인터뷰 페이지 (2026-12-12). 대상: 삼성에 다니며 집을 고쳐 본 고객 한 분 (손님의 눈으로 답을 받는다).
+  마스터 지도 35판 무렵 고객 축(c1~c31)이 모두 '부분' 또는 '안 됨'이라, 칸마다 비어 있는 것(gap)을 모아 한 장에 물었다.
+  다른 응답자 한 사람에게만 맞춘 질문(예: 그분이 만난 두 곳)은 빼고, 누구에게나 물을 수 있는 꼴로 바꿨다.
+  질문마다 data-t 로 지도 주제 id 를 달아 payload.topics 로 보낸다. 호칭 칸은 비워 두고 직접 적게 한다.
+  주소를 아는 사람만 연다 (noindex, robots.txt 에서 /interview/ 막음). 답은 presurveys (kind 'interview'), 창구가 지도에 넣는다.
+  기본 구역(방향·취향)은 bd46d334 와 같은 꼴로 넣었다.
+-->
+<style>
+:root{--bg:#fff;--ink:#171717;--sub:#57534e;--rule:#d4d4d4;--faint:#ececec;--tint:#f7f7f5;--mark:#a16207;--ok:#166534}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--faint)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo small{font-weight:300;margin-left:6px;color:var(--sub)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;color:var(--sub)}
+.bar .track{flex:1;height:4px;background:var(--faint);border-radius:2px;overflow:hidden}.bar .track i{display:block;height:100%;width:0;background:var(--mark);transition:width .3s}
+.hero{padding:40px 0 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.25;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:15px}
+section.part{padding:36px 0 12px;border-top:1px solid var(--faint)}
+.part>.intro{color:var(--sub);margin-bottom:22px}
+.q{margin:0 0 28px}
+.q>.l{display:block;font-weight:600;margin-bottom:8px}
+.q>.h{display:block;font-size:14px;color:var(--sub);margin:-4px 0 8px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(161,98,7,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{justify-content:center;border-radius:10px;padding:8px 4px;text-align:center}
+.scale+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+.other{margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px;margin:0 0 24px;background:var(--tint)}
+.card b{display:block;margin-bottom:6px}
+.card ol,.card ul{margin:8px 0 0;padding-left:1.2em}.card li{margin-bottom:8px}
+.card strong{font-weight:700}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.send{padding:30px 0 60px;border-top:1px solid var(--faint)}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#f0fdf4;color:var(--ok)}
+.msg.err{display:block;background:#fef2f2;color:#991b1b}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 16px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.saved{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sub{margin:0 0 14px}.sub>.h{margin:0 0 6px}
+</style>
+<link rel="stylesheet" href="../taste/taste.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">正彩 <small>정채 인테리어 디자인</small></span></div></header>
+<div class="bar"><div class="wrap"><span id="pg">0 / 0</span><span class="track"><i id="pgb"></i></span><span class="saved" id="sv">자동 저장</span></div></div>
+
+<main class="wrap">
+<div class="hero">
+ <h1>집을 고쳐 보신 분께, 아직 모르는 것들을 여쭙고 싶습니다</h1>
+ <p>안녕하세요, 정채입니다. 지금까지 여러 고객분께 들은 이야기 가운데 아직 한두 분에게서만 나왔거나 비어 있는 것을 모았습니다.</p>
+ <p class="lead">회사 일을 잘 아시더라도, 이번에는 삼성에 다니며 집을 고쳐 본 한 분의 손님으로 답해 주세요. 그때 실제로 겪은 일을 떠올려 주시면 됩니다. 겪지 않은 것은 "해당 없다"를 고르거나 비워 두셔도 됩니다.</p>
+ <div class="facts"><span>20~25분쯤 걸립니다</span><span>모든 칸이 선택입니다</span><span>적는 대로 이 기기에 저장되어, 나중에 이어서 쓰실 수 있습니다</span></div>
+</div>
+
+<form id="f" novalidate>
+<section class="part" data-part>
+ <h2>1. 집과 공사를 결심한 때</h2>
+ <div class="q" data-t="c1"><label class="l" for="q_name">어떻게 불러 드리면 될까요?</label><input type="text" id="q_name" name="호칭" maxlength="40" placeholder="호칭 (직접 적어 주세요)"></div>
+ <div class="q" data-t="c1"><span class="l">고친 집은 어떤 집이었나요?</span>
+  <div class="sub" data-radio="집 평형" data-opts="20평대|30평대|40평대|50평 넘게"><span class="h">평형</span></div>
+  <div class="sub" data-radio="공사할 때 준공 연차" data-opts="5년 안|5~10년|10~15년|15~20년|20년 넘게"><span class="h">공사할 때 지은 지 몇 년 된 집이었나요</span></div>
+  <div class="sub" data-radio="공사 범위" data-opts="집 전체를 업체에 맡김|집 전체를 공정별로 직접 수배|일부만 업체에 맡김|일부를 셀프로|업체와 셀프를 섞어서"><span class="h">공사는 어떻게 하셨나요</span></div></div>
+ <div class="q" data-t="c1" data-radio="결심을 움직인 한 가지" data-opts="집을 사서 들어가면서|아이·가족이 늘어서|결로·곰팡이·누수|낡고 불편해서|팔 때를 생각해서|목돈이 생겨서" data-other="1"><span class="l">여러 까닭 가운데, 실제로 결심을 움직인 것 하나만 고르면요?</span></div>
+ <div class="q" data-t="c1" data-radio="누가 먼저 말을 꺼냈나" data-opts="내가 먼저|배우자가 먼저|둘이 같이|혼자 정했다"><span class="l">고치자는 말은 누가 먼저 꺼냈나요?</span></div>
+ <div class="q" data-t="c1" data-radio="결심에서 업체 알아보기까지" data-opts="1달 안|1~3개월|3~6개월|6개월 넘게"><span class="l">결심하고 업체를 알아보기 시작하기까지 얼마나 걸렸나요?</span></div>
+ <div class="q" data-t="c6" data-radio="수리비를 미리 계산했나" data-opts="집값과 같이 처음부터 계산했다|대충만 생각했다|사고 나서 생각했다"><span class="l">집을 살 때 수리비를 미리 계산에 넣으셨나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>2. 업체를 찾고 고를 때</h2>
+ <div class="q" data-t="c2" data-check="업체를 찾은 곳" data-opts="오늘의집|숨고|셀인카페·맘카페|입주민 카페·단톡방|블로그·유튜브|인스타그램|회사 동료 소개|사내 게시판·블라인드|부동산 소개|아는 사람 소개" data-other="1"><span class="l">업체는 어디서 찾으셨나요? (여러 개 골라도 됩니다)</span></div>
+ <div class="q" data-t="c2" data-radio="만나 본 업체 수" data-opts="1곳|2곳|3곳|4~5곳|6곳 넘게"><span class="l">견적을 받으려고 만나 본 업체는 몇 곳이었나요?</span></div>
+ <div class="q" data-t="c2" data-radio="사무실 거리 영향" data-opts="가까운 곳만 봤다|조금 영향이 있었다|거의 영향이 없었다|사무실이 없는 곳이었다"><span class="l">업체 사무실이 가까운지가 고르는 데 영향을 줬나요?</span></div>
+ <div class="q" data-t="c2"><label class="l" for="q_pick">마지막에 고른 까닭과, 안 고른 업체를 뺀 까닭은 무엇이었나요?</label><textarea id="q_pick" name="고른 까닭과 뺀 까닭" maxlength="1000"></textarea></div>
+ <div class="q" data-t="c18" data-radio="업체 소개에서 먼저 본 것" data-opts="시공 사례 사진|경력·업력|후기|가격대|대표 얼굴·이야기|AS·보증 약속"><span class="l">업체 소개에서 가장 먼저 본 것은 무엇이었나요?</span></div>
+ <div class="q" data-t="c18"><label class="l" for="q_as">AS·보증 이야기는 어떤 말을 들었을 때 믿음이 갔나요? 반대로 믿음이 안 간 말은요?</label><textarea id="q_as" name="AS·보증에서 믿음이 간 말" maxlength="800"></textarea></div>
+ <div class="q" data-t="c18" data-radio="새 업체·문 닫는 업체 걱정" data-opts="크게 걱정했다|조금 걱정했다|생각해 보지 않았다"><span class="l">새로 생기고 금방 문 닫는 업체가 많다는 걱정을 하셨나요?</span></div>
+ <div class="q" data-t="c27" data-radio="공사를 나눠 맡겼나" data-opts="한 곳에 다 맡겼다|주방이나 욕실만 따로 맡겼다|공정마다 따로 맡겼다|해당 없다"><span class="l">공사를 한 곳에 다 맡기셨나요, 나눠 맡기셨나요?</span></div>
+ <div class="q" data-t="c27"><label class="l" for="q_split">나눠 맡기셨다면, 무엇을 어디에 맡겼고 일정이나 책임이 헷갈린 적이 있었나요?</label><textarea id="q_split" name="나눠 맡긴 것과 불편" maxlength="800"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>3. 견적과 돈</h2>
+ <div class="q" data-t="c3" data-radio="견적 견주기" data-opts="항목이 같아 바로 견줄 수 있었다|항목이 달라 견주기 어려웠다|한 곳만 자세했다|금액만 견줬다|한 곳만 받았다"><span class="l">받은 견적들은 서로 견줘 볼 수 있었나요?</span></div>
+ <div class="q" data-t="c3" data-radio="항목별과 포함" data-opts="항목마다 금액을 다 보는 쪽|큰 묶음에 '포함'으로 보는 쪽|어느 쪽이든 상관없다"><span class="l">어느 견적에 더 믿음이 가나요?</span></div>
+ <div class="q" data-t="c3" data-radio="업체 수익을 들었나" data-opts="몇 %라고 들었다|금액으로 들었다|듣지 못했다|물어보지 않았다"><span class="l">업체가 자기 몫(이윤·공사잡비)을 알려 줬나요?</span></div>
+ <div class="q" data-t="c3"><label class="l" for="q_margin">들으셨다면 몇 %였나요? 그 숫자가 적당하다고 느끼셨나요?</label><input type="text" id="q_margin" name="들은 업체 수익" maxlength="200"></div>
+ <div class="q" data-t="c3" data-check="공사 중 돈이 늘어난 공정" data-opts="철거|설비·배관|전기|목공|타일|도배·도장|주방|창·샷시|늘어나지 않았다" data-other="1"><span class="l">공사 중에 돈이 늘어난 곳은 어디였나요?</span></div>
+ <div class="q" data-t="c6" data-check="공사비 마련" data-opts="모아 둔 돈|성과급|자사주·주식|주택담보대출|회사 대출·사내 대출|신용대출|부모님 도움" data-other="1"><span class="l">공사비는 어떻게 마련하셨나요?</span></div>
+ <div class="q" data-t="c6" data-radio="처음 예산과 실제" data-opts="예산 안에서 끝났다|10% 안쪽으로 넘었다|10~30% 넘었다|30% 넘게 넘었다"><span class="l">처음 예산과 실제 낸 돈은 얼마나 달랐나요?</span></div>
+ <div class="q" data-t="c23" data-radio="돈·시간 때문에 뺀 공정" data-opts="있다|없다"><span class="l">돈이나 시간 때문에 빼고 넘어간 공사가 있나요?</span></div>
+ <div class="q" data-t="c23"><label class="l" for="q_drop">있다면 무엇을 왜 뺐고, 나중에 문제가 생겨 따로 고쳤나요? 그때 얼마가 들었고, 처음 같이 했다면 얼마쯤 아꼈을 것 같나요?</label><textarea id="q_drop" name="뺀 공정과 그 뒤" maxlength="1000"></textarea></div>
+ <div class="q" data-t="c24" data-radio="최소 예산 응대" data-opts="예산이 적다고 손사래 친 곳이 있었다|최소 금액을 먼저 말한 곳이 있었다|예산에 맞춰 범위를 줄여 준 곳이 있었다|그런 일은 없었다"><span class="l">예산 때문에 업체에서 겪은 일이 있나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>4. 집 상태를 알게 된 길</h2>
+ <div class="q" data-t="c5" data-radio="공사 전 집 상태를 어떻게 봤나" data-opts="업체가 눈으로만 봤다|업체가 재거나 기계로 확인했다|사진·숫자로 받았다|따로 점검 업체를 불렀다|따로 보지 않았다"><span class="l">공사 전에 집 상태(누수·결로·배관·단열)는 어떻게 확인됐나요?</span></div>
+ <div class="q" data-t="c5" data-scale="눈으로만 본 것에 대한 불안" data-ends="전혀 불안하지 않았다|아주 불안했다"><span class="l">업체가 눈으로만 보고 "괜찮다"고 했을 때 얼마나 불안하셨나요? (겪어 보셨다면)</span></div>
+ <div class="q" data-t="c5" data-radio="진단 한 장에 낼 돈" data-opts="돈을 내고라도 받겠다|계약하면 빼 준다면 내겠다|무료라면 받겠다|필요 없다"><span class="l">견적 전에 집 상태를 재서 한 장으로 정리해 준다면요?</span></div>
+ <div class="q" data-t="c5"><label class="l" for="q_honest">업체에게 들은 말 가운데 가장 솔직하다고 느낀 말은 무엇이었나요?</label><textarea id="q_honest" name="가장 솔직하다고 느낀 말" maxlength="800"></textarea></div>
+ <div class="q" data-t="c14" data-check="수리 이력과 기록" data-opts="집을 살 때 수리 이력을 물어봤다|이전 공사 기록을 받았다|내 공사 기록을 따로 모아 두었다|업체가 공사 사진·기록을 넘겨줬다|기록이 없어 곤란한 적이 있다|해당 없다"><span class="l">수리 이력과 기록에 대해 해당하는 것을 골라 주세요</span></div>
+ <div class="q" data-t="c14"><label class="l" for="q_open">벽·천장·바닥을 뜯어 본 적이 있다면, 어디였고 무엇이 나왔고 며칠 걸렸나요?</label><textarea id="q_open" name="뜯어 본 경험" maxlength="800"></textarea></div>
+ <div class="q" data-t="c25"><label class="l" for="q_unknown">몰라서 못 물어본 것, 끝나고 나서 "미리 알았어야 했다" 싶은 것은 무엇이었나요?</label><textarea id="q_unknown" name="몰라서 못 물어본 것" maxlength="1000"></textarea></div>
+ <div class="q" data-t="c25" data-check="미리 알았으면 좋았을 것" data-opts="공정 순서와 공정별 기간|자재 등급에 따른 값 차이|추가금이 생기는 조건|하자 보수 기간과 범위|콘센트·스위치 자리|공사 중 집에 와 봐도 되는지|견적서 항목의 뜻"><span class="l">아래에서 미리 알았으면 좋았을 것을 골라 주세요</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>5. 미팅, 일정, 이웃</h2>
+ <div class="q" data-t="c4" data-radio="계약까지 미팅 횟수" data-opts="1~2번|3~4번|5번 넘게"><span class="l">고른 업체와 계약까지 몇 번 만나셨나요?</span></div>
+ <div class="q" data-t="c4" data-check="미팅에서 본 것" data-opts="3D 그림|VR 설계도|평면도|자재 실물 샘플|비슷한 집 사진|항목별 견적서" data-other="1"><span class="l">미팅에서 본 것을 골라 주세요</span></div>
+ <div class="q" data-t="c4"><label class="l" for="q_3d">3D 그림이나 실물 샘플을 보고 마음이 바뀐 것이 있었나요?</label><textarea id="q_3d" name="미팅에서 마음이 바뀐 것" maxlength="800"></textarea></div>
+ <div class="q" data-t="c17" data-radio="아이와 미팅" data-opts="자주 데려갔다|가끔 데려갔다|맡기고 갔다|아이가 없다"><span class="l">업체 미팅에 아이와 같이 가셨나요?</span></div>
+ <div class="q" data-t="c7" data-radio="공사 기간과 이사" data-opts="이사 날짜를 미뤘다|공사를 줄였다|그대로 진행했다|살면서 고쳤다|맞물린 일이 없었다"><span class="l">공사 기간과 이사 날짜가 안 맞았을 때 어떻게 하셨나요?</span></div>
+ <div class="q" data-t="c7" data-radio="공사 중 지낸 곳" data-opts="전에 살던 집|부모님·가족 집|단기 임대·호텔|보관이사 후 다른 곳|짐을 두고 살면서|해당 없다"><span class="l">공사하는 동안 어디서 지내셨나요?</span></div>
+ <div class="q" data-t="c15" data-radio="이웃 인사" data-opts="내가 직접 했다|업체가 대신 했다|관리사무소 공지만|하지 않았다"><span class="l">공사 전에 이웃 인사는 어떻게 하셨나요?</span></div>
+ <div class="q" data-t="c15"><label class="l" for="q_nb">공사 때 이웃과 불편한 일이 있었다면 무엇이었고, 이사 뒤에도 이어졌나요?</label><input type="text" id="q_nb" name="이웃과 겪은 일" maxlength="300"></div>
+</section>
+
+<section class="part" data-part>
+ <h2>6. 살아 보니</h2>
+ <div class="q" data-t="c8"><label class="l" for="q_three">지금 집에서 가장 불편한 것 세 가지는 무엇인가요?</label><textarea id="q_three" name="가장 불편한 것 세 가지" maxlength="800"></textarea></div>
+ <div class="q" data-t="c8"><label class="l" for="q_regret">공사하고 후회하는 것, 안 해서 후회하는 것은요?</label><textarea id="q_regret" name="한 것과 안 한 것의 후회" maxlength="800"></textarea></div>
+ <div class="q" data-t="c8" data-check="결로·곰팡이를 겪은 곳" data-opts="안방|아이 방|거실 창가|욕실|드레스룸·붙박이장 뒤|베란다|겪지 않았다"><span class="l">결로나 곰팡이를 겪은 곳은 어디인가요?</span></div>
+ <div class="q" data-t="c10" data-radio="요리 냄새가 남은 횟수" data-opts="거의 없다|한 달에 한두 번|일주일에 한 번쯤|구울 때마다"><span class="l">고기·생선을 구운 다음 날 냄새가 남은 일은 얼마나 되나요?</span></div>
+ <div class="q" data-t="c10" data-radio="후드를 켜도 남은 까닭" data-opts="후드 힘이 약해서|후드가 작아서|창을 못 열어서|후드를 늦게 켜거나 일찍 꺼서|잘 모르겠다|냄새가 남지 않는다"><span class="l">후드를 켜도 냄새가 남았다면, 까닭이 무엇이라고 보세요?</span></div>
+ <div class="q" data-t="c11" data-check="잠을 깨운 소리" data-opts="위층 발소리|배관·물 내려가는 소리|창 밖 차 소리|현관·복도 소리|옆집 벽 소리|없다" data-other="1"><span class="l">잠을 깨게 한 소리가 있었나요?</span></div>
+ <div class="q" data-t="c11"><label class="l" for="q_noise">소리 때문에 해 본 것이 있다면, 무엇이었고 효과가 있었나요? 얼마 들었나요?</label><input type="text" id="q_noise" name="소리 때문에 해 본 것" maxlength="300"></div>
+ <div class="q" data-t="c12" data-check="전기·인터넷·조명 불편" data-opts="차단기가 내려간 적 있다|콘센트가 모자란 곳|와이파이가 약한 방|조명이 어둡거나 눈부신 방|선이 어지러운 방|없다"><span class="l">전기·인터넷·조명에서 불편한 것을 골라 주세요</span></div>
+ <div class="q" data-t="c12"><label class="l" for="q_wifi">어느 방이 그랬고, 그 방에서 주로 무엇을 하시나요?</label><input type="text" id="q_wifi" name="불편한 방과 하는 일" maxlength="300"></div>
+ <div class="q" data-t="c13"><label class="l" for="q_keep">아끼는 물건(가방·옷·수집품·책)은 어디에 어떻게 두시나요? 습기로 상한 적이 있나요?</label><textarea id="q_keep" name="아끼는 물건 두는 곳" maxlength="800"></textarea></div>
+ <div class="q" data-t="c19" data-radio="창(샷시)" data-opts="공사 때 바꿨다|바꾸려고 견적을 받았다|말로만 알아봤다|바꿀 생각이 없다"><span class="l">창(샷시)은 어떻게 하셨나요?</span></div>
+ <div class="q" data-t="c19"><label class="l" for="q_win">창을 알아보셨다면, 계기와 몇 곳에서 얼마를 들었는지, 가장 걸린 것은 무엇이었나요?</label><input type="text" id="q_win" name="창 견적과 걸린 것" maxlength="300"></div>
+ <div class="q" data-t="c22" data-radio="하자 대응" data-opts="빨리 와서 고쳐 줬다|오긴 했지만 늦었다|돈을 따로 받았다|연락이 잘 안 됐다|하자가 없었다"><span class="l">하자가 났을 때 업체는 어떻게 했나요?</span></div>
+ <div class="q" data-t="c22" data-radio="끝난 뒤 다시 찾아옴" data-opts="먼저 찾아와 점검해 줬다|부르면 왔다|오지 않았다"><span class="l">공사가 끝난 뒤 업체가 다시 찾아온 적이 있나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>7. 회사 생활과 집</h2>
+ <p class="intro">같은 회사 사람들이 집을 어떻게 고치는지, 회사 생활이 집에 바라는 것을 바꾸는지 알고 싶습니다.</p>
+ <div class="q" data-t="c9" data-check="회사 사람과 집 정보 나누는 길" data-opts="점심·회식 자리 이야기|사내 게시판·동호회|블라인드|팀 단톡방|따로 나누지 않는다" data-other="1"><span class="l">집 수리 정보를 회사 사람들과 어떻게 나누시나요?</span></div>
+ <div class="q" data-t="c9" data-radio="동료 추천 업체" data-opts="훨씬 더 믿는다|조금 더 믿는다|별 차이 없다|오히려 조심한다"><span class="l">동료가 추천한 업체라면 더 믿게 되나요?</span></div>
+ <div class="q" data-t="c9" data-check="근무 때문에 집에 바라는 것" data-opts="낮에도 잘 수 있는 어두운 방|조용한 방|집에서 일할 자리|빠른 출근 동선(현관·드레스룸)|쉬는 날 오래 머무는 거실|없다" data-other="1"><span class="l">근무 형태(교대·야근·출장) 때문에 집에 바라는 것이 있나요?</span></div>
+ <div class="q" data-t="c30" data-radio="오래 앉아 하는 일" data-opts="게임|취미 작업|서재·공부|아이 공부 봐주기|재택 일|없다"><span class="l">집에서 오래 앉아 하는 일은 무엇인가요?</span></div>
+ <div class="q" data-t="c30"><label class="l" for="q_room">그 방에서 가장 불편한 것(소음·열·선·조명·의자)과, 편하게 하려고 따로 쓴 돈이 있다면 적어 주세요</label><textarea id="q_room" name="오래 머무는 방의 불편과 쓴 돈" maxlength="800"></textarea></div>
+ <div class="q" data-t="c30" data-radio="손님 맞이 횟수" data-opts="거의 없다|한 달에 1번쯤|한 달에 2~3번|매주"><span class="l">친구나 손님을 집에 부르는 일은 얼마나 되나요?</span></div>
+ <div class="q" data-t="c31" data-radio="일주일 요리 횟수" data-opts="거의 안 한다|1~2번|3~4번|거의 매일"><span class="l">집에서 요리는 일주일에 몇 번쯤 하세요?</span></div>
+ <div class="q" data-t="c31" data-check="주방에서 불편한 것" data-opts="놓을 자리가 모자란다|오가는 거리가 길다|기름때·냄새|설거지가 쌓인다|앉을 자리가 없다|수납이 모자란다|없다" data-other="1"><span class="l">요리할 때 주방에서 불편한 것은요?</span></div>
+ <div class="q" data-t="c30" data-radio="방 하나에 더 쓸 돈" data-opts="더 쓰지 않는다|공사비의 5% 안쪽|5~10%|10~20%|20% 넘게도"><span class="l">취미방·공부방·주방처럼 우리 집 사는 모습에 맞춘 방 하나에, 전체 공사비의 어느 정도까지 더 쓰실 수 있나요?</span></div>
+</section>
+
+<section class="part" data-part>
+ <h2>8. 자재, 마감, 주방을 고르는 방식</h2>
+ <div class="q" data-t="c16" data-check="자재를 고를 때 본 것" data-opts="매장에서 실물|작은 샘플|인터넷 사진|후기|업체 추천|가격 비교" data-other="1"><span class="l">자재는 무엇을 보고 고르셨나요?</span></div>
+ <div class="q" data-t="c16"><label class="l" for="q_mat">깔고 나서 샘플과 달랐던 것, 다시 고른다면 바꾸고 싶은 자재가 있나요?</label><textarea id="q_mat" name="샘플과 다른 것과 바꾸고 싶은 자재" maxlength="800"></textarea></div>
+ <div class="q" data-t="c16"><label class="l" for="q_stop">업체가 말린 자재가 있었나요? 무엇이었고 까닭은요?</label><input type="text" id="q_stop" name="업체가 말린 자재" maxlength="300"></div>
+ <div class="q" data-t="c21" data-radio="무몰딩·마이너스 몰딩" data-opts="우리 집에 했다|직접 본 적 있다|사진으로만 봤다|잘 모른다"><span class="l">몰딩을 없애거나 벽 안으로 숨긴 마감(무몰딩·마이너스 몰딩)을 아시나요?</span></div>
+ <div class="q" data-t="c21" data-radio="숨기는 마감에 더 낼 돈" data-opts="안 낸다|100만 원 안쪽|100만~300만 원|300만~500만 원|500만 원 넘게도"><span class="l">집 전체 몰딩을 숨기는 데 돈이 더 든다면, 얼마까지 내실 수 있나요?</span></div>
+ <div class="q" data-t="c28" data-card="1"><div class="card" style="margin-bottom:12px"><b>가정 하나</b>주방 몸통은 이케아든 제작이든 함께 고르고, 물건값은 목록·영수증 그대로 내시고, 업체에는 설치와 현장 맞춤 공임만 따로 내는 방식이 있다고 해 보겠습니다.</div>
+  <div class="sub" data-radio="주방 나눠 내는 방식" data-opts="이쪽이 더 마음이 간다|주방 회사에 통째로 맡기는 쪽이 낫다|비슷하다|잘 모르겠다"><span class="h">지금까지 받아 본 주방 견적과 견주면</span></div></div>
+ <div class="q" data-t="c28"><label class="l" for="q_kit">그렇게 고르신 까닭은요?</label><input type="text" id="q_kit" name="주방 방식 까닭" maxlength="300"></div>
+ <div class="q" data-t="c29" data-radio="직접 사서 넘긴 경험" data-opts="가구·자재를 직접 사서 시공자에게 넘겼다|업체가 다 사 줬다|섞어서 했다"><span class="l">가구나 자재를 직접 사서 시공하시는 분께 넘겨 본 적이 있나요?</span></div>
+ <div class="q" data-t="c29"><label class="l" for="q_buy">해 보셨다면 무엇이 번거로웠고, 잘못 사거나 늦게 와서 공사가 밀린 일이 있었나요?</label><textarea id="q_buy" name="직접 산 경험의 번거로움" maxlength="800"></textarea></div>
+ <div class="q" data-t="c20" data-radio="다시 고친다면" data-opts="전체를 한 곳에 맡기겠다|바탕 공사만 맡기고 마감은 직접|일부만 맡기겠다|다시 직접 수배하겠다"><span class="l">다시 집을 고친다면 어떻게 하시겠어요?</span></div>
+</section>
+
+<section class="part" data-part data-jc-base="방향·취향">
+ <h2>9. 정채가 가려는 방향, 그리고 취향 찾기</h2>
+ <div class="card"><b>공사비를 두 갈래로 나눠 보여 드립니다</b>정채라는 이름의 두 글자가 곧 일하는 방식입니다.
+  <ul><li><strong>正 바르게</strong>: 철거·설비·전기·목공. 집을 재서 정하고, 계약 때 값을 묶습니다.</li>
+  <li><strong>彩 아름답게</strong>: 마감재·조명·가구. 기본안 값을 먼저 보여 드리고, 고르시는 만큼만 오르내립니다.</li>
+  <li><strong>빼지 않는 원칙</strong>: 예산이 모자라도 바르게 쪽(방수·배관·전기·단열)은 빼지 않고, 아름답게 쪽에서 줄입니다.</li></ul>
+  <figure class="cost" aria-label="공사비 구조: 바르게는 계약 때 묶고, 아름답게는 기본안에서 고르시는 만큼 오르내림"><div class="cbar"><div class="cseg cfix"><span class="ct"><i>正</i>바르게</span><span class="cw">철거·설비·전기·목공</span><span class="cv">계약 때 값을 묶음</span></div><div class="cseg cbase"><span class="ct"><i>彩</i>아름답게</span><span class="cw">마감재·조명·가구</span><span class="cv">기본안 값</span></div><div class="cseg cflex"><span class="cv">− 고르시는 만큼 +</span></div></div><div class="cnote"><span class="cli"><span class="ckey cfixk"></span>여기까지는 계약 금액 그대로</span><span class="cli"><span class="ckey cflexk"></span>고르실 때마다 합계를 보여 드림</span></div><figcaption>뜯어 봐야 아는 일(방수층·배관·바닥 들뜸)은 바르게 쪽에 항목·단가·많아야 얼마까지를 계약 전에 적어 둡니다.</figcaption></figure></div>
+ <div class="q" data-t="c26" data-scale="바르게·아름답게로 나눈 견적" data-ends="별로|아주 좋다"><span class="l">공사비를 이렇게 둘로 나눠 보여 드리는 것은 어떠세요?</span></div>
+ <div class="q" data-t="c26" data-radio="빼지 않는 원칙" data-opts="맞다, 그렇게 해 주면 좋겠다|원칙은 맞지만 예산이 안 될 때가 문제다|내 돈이니 내가 고르고 싶다|잘 모르겠다"><span class="l">'빼지 않는 원칙'은 어떻게 느껴지세요?</span></div>
+ <div class="q" data-t="c26" data-radio="공사 때 돈이 늘어난 쪽" data-opts="바르게 쪽 (철거·설비·전기·목공)|아름답게 쪽 (마감재·조명·가구)|둘 다 비슷하게|늘어나지 않았다"><span class="l">집을 고치실 때 생각보다 돈이 더 든 쪽은 어디였나요?</span></div>
+ <div class="q" data-t="c26"><label class="l" for="q_jc_split">처음 읽고 걸리거나 다르게 읽힌 말이 있었나요?</label><textarea id="q_jc_split" name="바르게·아름답게 의견" maxlength="800"></textarea></div>
+ <p class="intro" style="margin-top:26px"><b>취향 찾기, 한번 해 보세요.</b> 상담 때는 공간마다 수십 장의 사진으로 합니다. 여기서는 거실 사진 가운데 분위기 8가지를 2장씩, 16장으로 줄였습니다. 세 번만 골라 보세요. 사진은 여러 인테리어 업체가 시공한 참고 사진입니다.</p>
+ <div class="demo" id="demo" aria-live="polite"></div>
+ <div class="q" data-t="c16" data-scale="취향 찾기가 도움이 될까" data-ends="별로|아주 도움"><span class="l">이런 방식이 내 취향을 정리하는 데 도움이 될 것 같으세요?</span></div>
+ <div class="q" data-t="c16" data-radio="취향 찾기가 업체 고르기에 주는 영향" data-opts="이런 상담을 하는 업체를 고르겠다|조금 끌리지만 결정은 다른 것으로|별 영향 없다"><span class="l">업체를 고를 때 이런 상담이 있다면</span></div>
+ <div class="q" data-t="c16"><label class="l" for="q_jc_taste">아쉽거나 불편할 것 같은 점</label><textarea id="q_jc_taste" name="취향 찾기 의견" maxlength="1000"></textarea></div>
+</section>
+
+<section class="part" data-part>
+ <h2>10. 마지막으로</h2>
+ <div class="q" data-t="etc"><label class="l" for="q_note">그때 업체에 가장 바랐던 것, 또는 더 하고 싶은 말이 있다면</label><textarea id="q_note" name="하고 싶은 말" maxlength="2000"></textarea></div>
+</section>
+
+<div class="send">
+ <label class="consent"><input type="checkbox" id="agree"><span>적은 답은 정채가 회사 방향을 정하는 데에만 씁니다. 이름은 밖에 내지 않고, 다른 곳에 넘기지 않습니다. 이에 동의합니다.</span></label>
+ <button class="btn" type="submit" id="go">답 보내기</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+</form>
+</main>
+
+<script>
+{
+const URL_ = 'https://ovfwranulqnuxtwuqqdw.supabase.co', KEY = 'sb_publishable_mBt4vdtprHIskTYw4jxuEg_lxl5XgEA';
+const WHO = '2579a5e5', STORE = 'jc-iv-' + WHO;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let n = 0;
+const opt = (type, name, v) => { const id = 'o' + (++n); return '<label for="' + id + '"><input type="' + type + '" id="' + id + '" name="' + esc(name) + '" value="' + esc(v) + '">' + esc(v) + '</label>'; };
+for (const q of $$('[data-radio]')) q.insertAdjacentHTML('beforeend', '<div class="opts" role="radiogroup">' + q.dataset.opts.split('|').map((v) => opt('radio', q.dataset.radio, v)).join('') + '</div>'
+  + (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(q.dataset.radio) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : ''));
+for (const q of $$('[data-check]')) q.insertAdjacentHTML('beforeend', '<div class="opts">' + q.dataset.opts.split('|').map((v) => opt('checkbox', q.dataset.check, v)).join('') + '</div>'
+  + (q.dataset.other ? '<input class="other" type="text" maxlength="200" name="' + esc(q.dataset.check) + ' (그 밖)" placeholder="그 밖에 (직접 적기)">' : ''));
+for (const q of $$('[data-scale]')) {
+  const e = q.dataset.ends.split('|');
+  q.insertAdjacentHTML('beforeend', '<div class="opts scale" role="radiogroup">' + [1, 2, 3, 4, 5].map((v) => opt('radio', q.dataset.scale, String(v))).join('') + '</div><div class="ends"><span>1 ' + esc(e[0]) + '</span><span>5 ' + esc(e[1]) + '</span></div>');
+}
+
+/* 질문 → 지도 주제 */
+const TOPIC = {};
+for (const q of $$('.q[data-t]')) for (const el of $$('input,textarea', q)) if (el.name) TOPIC[el.name] = q.dataset.t;
+TOPIC['취향 찾기 체험 결과'] = 'c16';
+
+const form = $('#f');
+function answers() {
+  const a = {};
+  for (const el of form.elements) {
+    if (!el.name || el.id === 'agree') continue;
+    if (el.type === 'radio' || el.type === 'checkbox') { if (el.checked) a[el.name] = a[el.name] ? a[el.name] + '|' + el.value : el.value; }
+    else if (el.value.trim()) a[el.name] = el.value.trim();
+  }
+  if (window.jcTaste && window.jcTaste.done) a['취향 찾기 체험 결과'] = window.jcTaste.say;
+  return a;
+}
+function progress() {
+  const qs = $$('.q', form), done = qs.filter((q) => $$('input,textarea', q).some((el) => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim())).length;
+  $('#pg').textContent = done + ' / ' + qs.length; $('#pgb').style.width = (100 * done / qs.length) + '%';
+}
+let t = 0;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify({ a: answers(), at: Date.now() })); $('#sv').textContent = '저장됨'; } catch (e) { $('#sv').textContent = ''; } }, 400); progress(); }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { s = null; }
+  if (!s || !s.a) return;
+  for (const el of form.elements) {
+    if (!el.name || !(el.name in s.a)) continue;
+    const v = s.a[el.name];
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = String(v).split('|').includes(el.value); else el.value = v;
+  }
+}
+form.addEventListener('input', save); form.addEventListener('change', save);
+load(); progress();
+
+/* 보내기: presurveys 에 넣기만 한다 (읽기는 관리자만). 창구가 보면 알리고 인터뷰 지도에 넣는다 */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#msg'), go = $('#go');
+  if (!$('#agree').checked) { m.className = 'msg err'; m.textContent = '보내시기 전에 위의 동의 칸을 눌러 주세요.'; $('#agree').focus(); return; }
+  const a = answers();
+  if (Object.keys(a).length < 3) { m.className = 'msg err'; m.textContent = '답이 거의 비어 있습니다. 몇 가지만 골라 주셔도 큰 도움이 됩니다.'; return; }
+  go.disabled = true; go.textContent = '보내는 중…';
+  const cid = 'iv-' + WHO + '-' + Date.now().toString(36);
+  const topics = {}; for (const k of Object.keys(a)) if (TOPIC[k]) topics[k] = TOPIC[k];
+  const rec = { client_id: cid, name: ('[인터뷰] ' + (a['호칭'] || '메일 인터뷰')).slice(0, 60), phone: '메일 인터뷰', complex: '집을 고쳐 본 고객', home_type: null, unit: null,
+    payload: { kind: 'interview', id: cid, who: WHO, from: 'interview-' + WHO, sent_at: new Date().toISOString(), ans: a, topics, note: a['하고 싶은 말'] || '' } };
+  try {
+    const r = await fetch(URL_ + '/rest/v1/presurveys', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rec) });
+    if (!r.ok) throw new Error(r.status);
+    m.className = 'msg ok'; m.textContent = '잘 받았습니다. 시간 내어 적어 주셔서 정말 감사합니다. 고치시고 싶은 답이 있으면 다시 보내셔도 됩니다.';
+    go.textContent = '다시 보내기'; go.disabled = false;
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적으신 답은 이 기기에 남아 있습니다.';
+    go.textContent = '답 보내기'; go.disabled = false;
+  }
+});
+}
+</script>
+<script src="../taste/taste.js" defer></script>
+</body>
+</html>
